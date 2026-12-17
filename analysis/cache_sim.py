@@ -15,9 +15,14 @@ Usage:
   python3 analysis/cache_sim.py --trace trace.csv               # a real routing trace
   python3 analysis/cache_sim.py --trace t.csv --cache-mb 1000,1500,2107 --skip-steps 20
 
-Trace format: CSV with columns step (or token / t), layer (or l), expert (or e),
-or JSON lines {"step": .., "layer": .., "expert": ..}, in the order the engine
-asked for them.
+Trace format: bmoe-cli's --route-trace CSV (route_trace v1: '#' header lines, then
+turn,phase,step,layer,slot,expert,weight,residency,expert_bytes,dropped; phase 0 =
+prefill, 1 = decode), or any CSV/JSON-lines file with step, layer and expert columns,
+in the order the engine asked for them.
+
+With a bmoe-cli trace, prefill is used as warm-up and the hit rate is measured on
+decode only. The engine's own hit rate (from the trace's residency column) is
+printed next to the simulated LRU as a check that the simulator matches the engine.
 """
 import argparse
 import csv
@@ -31,6 +36,10 @@ EXPERT_MIB = 4158 / (22 * 32)
 
 # ---------------------------------------------------------------- traces
 def load_trace(path):
+    """Returns (trace, decode_start, engine) where trace is [(step, layer, expert)],
+    decode_start is the index of the first decode row (0 if the file has no phases)
+    and engine is {"hits": .., "uses": ..} for decode rows when the file says what
+    was resident, else None."""
     names = {"step": ("step", "token", "t", "tok"), "layer": ("layer", "l", "blk"), "expert": ("expert", "e", "exp", "id")}
 
     def pick(row, key):
@@ -39,14 +48,23 @@ def load_trace(path):
                 return int(row[n])
         raise KeyError(f"no column for '{key}' in {list(row)}")
 
-    out = []
+    out, decode_start, hits, uses, seq, last = [], None, 0, 0, -1, None
     with open(path, newline="") as f:
-        first = f.readline()
-        f.seek(0)
-        rows = (json.loads(l) for l in f if l.strip()) if first.lstrip().startswith("{") else csv.DictReader(f)
-        for r in rows:
-            out.append((pick(r, "step"), pick(r, "layer"), pick(r, "expert")))
-    return out
+        lines = [l for l in f if l.strip() and not l.startswith("#")]
+    rows = (json.loads(l) for l in lines) if lines[0].lstrip().startswith("{") else csv.DictReader(lines)
+    for r in rows:
+        phase = int(r.get("phase") or 0)
+        key = (r.get("turn"), phase, r.get("step"))
+        if key != last:            # step numbers restart per phase, so give every step its own id
+            seq, last = seq + 1, key
+        if phase == 1 and decode_start is None:
+            decode_start = len(out)
+        if phase == 1 and "residency" in r:
+            uses += 1
+            hits += r["residency"] == "1"
+        out.append((seq, pick(r, "layer"), pick(r, "expert")))
+    engine = {"hits": hits, "uses": uses} if uses else None
+    return out, decode_start or 0, engine
 
 
 def synthetic(n_tokens=300, layers=22, experts=32, k=4, zipf_s=1.1, reuse=0.35, seed=0):
@@ -143,10 +161,18 @@ def main():
     ap.add_argument("--skip-steps", type=int, default=0, help="warm-up steps left out of the hit rate")
     args = ap.parse_args()
 
-    trace = synthetic() if args.synthetic else load_trace(args.trace)
+    if args.synthetic:
+        trace, decode_start, engine = synthetic(), 0, None
+    else:
+        trace, decode_start, engine = load_trace(args.trace)
     keys = [(l, e) for _, l, e in trace]
-    steps = sorted({s for s, _, _ in trace})
-    start = next((i for i, (s, _, _) in enumerate(trace) if s >= steps[0] + args.skip_steps), len(trace))
+    steps = sorted({s for s, _, _ in trace[decode_start:]})
+    start = next((i for i, (s, _, _) in enumerate(trace) if i >= decode_start and s >= steps[0] + args.skip_steps), len(trace))
+    if decode_start:
+        print(f"prefill: {decode_start} expert uses (warm-up, not measured)")
+    if engine:
+        print(f"engine's own decode hit rate in this trace: {100 * engine['hits'] / engine['uses']:.1f}% "
+              f"({engine['uses']} uses) -> compare with the LRU column at the engine's cache size")
     measured = len(keys) - start
     n_steps = len({s for s, _, _ in trace[start:]})
     uniq = len(set(keys))

@@ -11,6 +11,8 @@
 #   RUNS=1 PROMPTS=en_fridge bash scripts/bench.sh         # 5-minute check
 #   CONFIGS="stream1500 stream1500ov" RUNS=1 bash scripts/bench.sh
 #   DRY=1 bash scripts/bench.sh                            # print what would run
+#   TRACE=1 CONFIGS=stream1500 PROMPTS=px_monsoon_en RUNS=1 bash scripts/bench.sh
+#                                                          # also record which experts each token used
 #
 # Writes only new files: results/run_<timestamp>/ on the laptop and
 # /data/local/tmp/bmoe/p1/ on the phone. Nothing is deleted.
@@ -28,6 +30,7 @@ MAX_WAIT="${MAX_WAIT:-600}"       # longest wait for cooldown / free memory / re
 FIXED_MIB="${FIXED_MIB:-723}"     # always-resident weights + context, from bmoe-cli --plan
 MARGIN_MIB="${MARGIN_MIB:-500}"   # RAM to leave for Android
 DRY="${DRY:-0}"
+TRACE="${TRACE:-0}"               # 1 = write bmoe-cli's routing trace (slows decode a little)
 
 # config -> "tokens|timeout_s|cache_mib|flags|core mask"
 # Core mask c0 = the two Cortex-A76 cores (6, 7) on a Helio G95. ff = all eight.
@@ -163,10 +166,11 @@ for r in $(seq 1 "$RUNS"); do      # repeat index outermost, so slow drift (heat
 
       # Small runner script for the phone. "$(cat f; echo x)" + "${pr%x}" keeps the prompt's trailing newline.
       rid="${STAMP}_${tag}"
+      TFLAG=""; [ "$TRACE" = 1 ] && TFLAG="--route-trace p1/$rid.trace.csv"
       {
         echo "cd $PDIR || exit 1"
         echo "pr=\"\$(cat p1/$p.txt; echo x)\"; pr=\"\${pr%x}\""
-        echo "LD_LIBRARY_PATH=. taskset $MASK timeout $TO ./bmoe-cli -m $MODEL --threads 2 $FLAGS -n $N --csv p1/$rid.csv -p \"\$pr\" > p1/$rid.out 2>&1"
+        echo "LD_LIBRARY_PATH=. taskset $MASK timeout $TO ./bmoe-cli -m $MODEL --threads 2 $FLAGS $TFLAG -n $N --csv p1/$rid.csv -p \"\$pr\" > p1/$rid.out 2>&1"
         echo "echo EXIT=\$? >> p1/$rid.out"
         echo "echo done > p1/$rid.done"
       } > "$OUT/wrapped/run_$tag.sh"
@@ -184,6 +188,10 @@ for r in $(seq 1 "$RUNS"); do      # repeat index outermost, so slow drift (heat
       t1="$(battery_temp)"; s1="$(thermal_status)"
       { echo; echo "META wall_s=$wall mem_before=$m0 memavail_before=$k0 temp_before=$t0 temp_after=$t1 thermal_before=$s0 thermal_after=$s1 config=$c prompt=$p run=$r n_predict=$N"; } >> "$OUT/logs/$tag.log"
       pull_retry "$PDIR/p1/$rid.csv" "$OUT/csv/$tag.csv" || echo "  [warn] per-token CSV not pulled"
+      if [ "$TRACE" = 1 ]; then
+        mkdir -p "$OUT/trace"
+        pull_retry "$PDIR/p1/$rid.trace.csv" "$OUT/trace/$tag.csv" || echo "  [warn] routing trace not pulled"
+      fi
       grep -E '^generation:|^moe-cache: [0-9.]+% hit|^EXIT=' "$OUT/logs/$tag.log" | sed 's/^/  /'
       echo "  wall ${wall}s, temp ${t0}C -> ${t1}C"
     done

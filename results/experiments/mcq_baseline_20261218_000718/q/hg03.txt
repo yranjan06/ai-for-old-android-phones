@@ -1,0 +1,13 @@
+<|im_start|>user
+Kaunsa vitamin dhoop (sunlight) se milta hai?
+
+(A) Vitamin C
+(B) Vitamin D
+(C) Vitamin A
+(D) Vitamin B12
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

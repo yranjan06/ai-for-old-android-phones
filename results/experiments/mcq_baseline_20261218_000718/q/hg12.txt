@@ -1,0 +1,13 @@
+<|im_start|>user
+Agar aaj 28 February 2027 hai, toh kal kaunsi date hogi?
+
+(A) 29 February
+(B) 30 February
+(C) 31 February
+(D) 1 March
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

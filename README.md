@@ -111,6 +111,50 @@ A plain sequential read of the model file runs at up to 493 MB/s. The engine's s
 reads get about 214 MB/s, and four scattered streams at once drop to 139 MB/s.
 Details in [`flash_read_probe.md`](results/experiments/flash_read_probe.md).
 
+### 6. What the routing trace shows
+
+`bmoe-cli --route-trace` logs which 4 experts every layer picked for every token, and whether each
+one was already cached. I recorded the monsoon question in all three languages (256 tokens each) and
+replayed the traces through a cache simulator ([`analysis/cache_sim.py`](analysis/cache_sim.py)).
+First check: the simulator's LRU matches the engine's own decode hit rate within 0.1 points
+(English 74.0 vs 74.1, Hindi 82.3 vs 82.3, Hinglish 82.0 vs 82.1), so its other numbers can be trusted.
+
+| 1.5 GB cache, decode only | Engine today (LRU) | Best possible (Belady) | Flash read per token, LRU → Belady |
+|---|---|---|---|
+| English | 74% | 89% | 135 MB → 55 MB |
+| Hindi | 82% | 93% | 92 MB → 38 MB |
+| Hinglish (answered in Devanagari) | 82% | 93% | 93 MB → 39 MB |
+
+Belady needs to know the future, so no real cache gets there. But the gap is large: a cache that
+guessed the next experts well could cut flash reads by more than half.
+
+A few more things from the same traces:
+
+- In each layer, about 10–12 of the 32 experts handle 80% of the work (Hindi 10, English 12).
+- The busy experts are different per language. Per layer, English and Hindi share only 4 of their
+  top 8 experts, while Hindi and Hinglish-answered-in-Devanagari share 7. That is the direct evidence
+  behind result 2: the model routes by the language it is writing in.
+- Over 768 decode tokens in three languages, 61 of the 704 experts were never used and 45 only 1–5 times.
+- If every expert were ~3 bits instead of 4 (4.5 MB instead of 5.9 MB), the same 1.5 GB would hold
+  332 experts instead of 253, and the simulated hit rate goes to 85% (English) and 89% (Hindi).
+  That is the case for lower-bit experts, which is what I'm trying next.
+
+### 7. Quality baseline
+
+40 multiple-choice questions ([`eval/mcq.jsonl`](eval/mcq.jsonl)), scored by the probability the
+model gives each letter ([`scripts/eval_mcq.sh`](scripts/eval_mcq.sh), [`analysis/score_mcq.py`](analysis/score_mcq.py)).
+
+| | Questions | Correct |
+|---|---|---|
+| English | 8 | 7 (88%) |
+| Hindi | 20 | 12 (60%) |
+| Hinglish | 12 | 5 (42%) |
+
+Read the Hindi and Hinglish numbers with care: the model picked "A" 25 times out of 40 although the
+right answers are spread evenly, and 15 of its 16 wrong answers are "A". When it isn't sure in Hindi,
+it falls back to the first option. This run is the reference point for comparing lower-bit models on
+the exact same questions. A version that rotates the option order to cancel the bias is next.
+
 ### Smaller things
 
 - **Prefill reads every expert once.** A 30–50 token prompt touches nearly all experts in every layer,
@@ -154,8 +198,8 @@ The core mask in `scripts/bench.sh` (`c0` = cores 6 and 7) is for the Helio G95.
 
 | Folder | What's in it |
 |---|---|
-| [`scripts/`](scripts) | `setup_check.sh` checks the phone and installs the engine · `bench.sh` runs the benchmark · `monitor.sh` live view |
-| [`analysis/`](analysis) | `summarize.py` turns logs into tables · `cache_sim.py` compares cache policies (LRU, LFU, Belady) on a routing trace |
+| [`scripts/`](scripts) | `setup_check.sh` checks the phone and installs the engine · `bench.sh` runs the benchmark (`TRACE=1` also records routing) · `eval_mcq.sh` quality test · `monitor.sh` live view |
+| [`analysis/`](analysis) | `summarize.py` turns logs into tables · `cache_sim.py` replays a routing trace through LRU, LFU and Belady caches · `score_mcq.py` scores the quality test |
 | [`prompts/`](prompts) | the test prompts, including the same five questions in English, Hindi and Hinglish |
 | [`eval/`](eval) | 40 multiple-choice and 15 open questions (Hindi, Hinglish, English) for checking answer quality |
 | [`results/`](results) | every run: raw log, per-token CSV, summary. `phase1/` is the main benchmark, `experiments/` the follow-ups |
@@ -163,8 +207,10 @@ The core mask in `scripts/bench.sh` (`c0` = cores 6 and 7) is for the Helio G95.
 
 ## What's next
 
-- Lower-bit experts (about 3 bits instead of 4), so roughly 30% more of them fit in the same cache
-- Log which experts each token uses, and see how close LRU gets to the best possible cache
+- Lower-bit experts (about 3 bits instead of 4), so roughly 30% more of them fit in the same cache,
+  with the importance matrix calibrated on Hindi and Hinglish as well as English
+- Measure how fast the low-bit formats (IQ3, IQ2, Q3_K) decode on this CPU before committing to one
+- The quality test with rotated option order
 - Try a file layout that keeps a layer's experts together, to get closer to the sequential read speed
 - A small offline Hindi chat demo on a faster model
 

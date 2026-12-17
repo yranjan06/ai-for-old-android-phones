@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Multiple-choice quality check: how often does the model pick the right letter?
+#
+#   bash scripts/eval_mcq.sh                     # all questions in eval/mcq.jsonl
+#   LIMIT=2 bash scripts/eval_mcq.sh             # first 2 questions only (format check)
+#   EXTRA="--cache-mb 1000 --force-cache" bash scripts/eval_mcq.sh
+#
+# Each question is written as a chat turn that asks for one letter, followed by an
+# empty think block and an opening "(". bmoe-cli loads the model once (--ppl-list) and reports the
+# log-probability of A, B, C and D as the first answer token (--ppl-choices).
+# No text is generated, so the score does not depend on sampling.
+#
+# Writes results/mcq_<timestamp>/ on the laptop and p1/mcq_<timestamp>/ on the phone.
+
+set -u
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PDIR="${PDIR:-/data/local/tmp/bmoe}"
+MODEL="${MODEL:-LFM2.5-8B-A1B-Q4_0.gguf}"
+LIMIT="${LIMIT:-0}"
+EXTRA="${EXTRA:---cache-mb 1500 --cache-pin-fit}"
+STAMP="$(date +%Y%m%d_%H%M%S)"
+OUT="$ROOT/results/mcq_$STAMP"
+REMOTE="p1/mcq_$STAMP"
+mkdir -p "$OUT/q"
+
+python3 - "$ROOT/eval/mcq.jsonl" "$OUT/q" "$LIMIT" <<'PY'
+import json, sys
+from pathlib import Path
+src, out, limit = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3])
+qs = [json.loads(l) for l in open(src, encoding="utf-8") if l.strip()]
+if limit:
+    qs = qs[:limit]
+for q in qs:
+    # The answer is pre-filled up to "(" so the very next token has to be a letter.
+    # Without that the model wants to open with something else ("**", "The answer"),
+    # and the letter scores only measure a habit, not the answer.
+    opts = "\n".join(f"({k}) {v}" for k, v in q["choices"].items())
+    text = (f"<|im_start|>user\n{q['q']}\n\n{opts}\n\nReply in the form (X), where X is the letter of the correct answer."
+            f"<|im_end|>\n<|im_start|>assistant\n<think>\n</think>\n(")
+    (out / f"{q['id']}.txt").write_text(text, encoding="utf-8")
+print(f"{len(qs)} questions written")
+PY
+
+adb shell pidof bmoe-cli >/dev/null 2>&1 && { echo "[STOP] bmoe-cli is already running on the phone"; exit 1; }
+adb shell mkdir -p "$PDIR/$REMOTE"
+adb push "$OUT/q/." "$PDIR/$REMOTE/" >/dev/null
+( cd "$OUT/q" && ls *.txt | sed "s#^#$REMOTE/#" ) > "$OUT/list.txt"
+adb push "$OUT/list.txt" "$PDIR/$REMOTE/list.txt" >/dev/null
+
+# Run detached on the phone, like bench.sh, so a USB drop does not kill it.
+adb shell "cd $PDIR && setsid nohup sh -c 'LD_LIBRARY_PATH=. taskset c0 ./bmoe-cli -m $MODEL --threads 2 --moe-stream --dense-weights pinned $EXTRA --ppl-list $REMOTE/list.txt --ppl-choices A,B,C,D > $REMOTE/out.txt 2>&1; echo EXIT=\$? >> $REMOTE/out.txt; echo done > $REMOTE/done' </dev/null >/dev/null 2>&1 &"
+echo "running on the phone: $PDIR/$REMOTE/out.txt"
+until [ -n "$(adb shell "cat $PDIR/$REMOTE/done 2>/dev/null" 2>/dev/null | tr -d '\r')" ]; do sleep 15; done
+adb pull "$PDIR/$REMOTE/out.txt" "$OUT/out.txt" >/dev/null
+tail -5 "$OUT/out.txt"
+echo "=== Done: $OUT ==="

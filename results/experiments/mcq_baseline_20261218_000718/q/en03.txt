@@ -1,0 +1,13 @@
+<|im_start|>user
+Which gas do humans need to breathe in to survive?
+
+(A) Oxygen
+(B) Nitrogen
+(C) Carbon dioxide
+(D) Helium
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

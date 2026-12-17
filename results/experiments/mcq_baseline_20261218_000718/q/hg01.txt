@@ -1,0 +1,13 @@
+<|im_start|>user
+Agar ek shirt 500 rupaye ki hai aur us par 20% discount hai, toh price kitna hoga?
+
+(A) 400 rupaye
+(B) 450 rupaye
+(C) 480 rupaye
+(D) 300 rupaye
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

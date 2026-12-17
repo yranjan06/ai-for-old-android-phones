@@ -1,0 +1,5 @@
+<|im_start|>user
+Bharat mein monsoon kaise aata hai? Simple bhasha mein detail se samjhao.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>

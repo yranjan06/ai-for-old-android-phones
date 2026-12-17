@@ -1,0 +1,313 @@
+load_backend: loaded CPU backend from /data/local/tmp/bmoe/libggml-cpu-android_armv8.2_2.so
+llama_model_loader: loaded meta data with 39 key-value pairs and 256 tensors from LFM2.5-8B-A1B-Q4_0.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = lfm2moe
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Feb5E04Da4910Dd56D33F0Cd03747Ff298C1E801
+llama_model_loader: - kv   3:                         general.size_label str              = 32x959M
+llama_model_loader: - kv   4:                            general.license str              = other
+llama_model_loader: - kv   5:                       general.license.name str              = lfm1.0
+llama_model_loader: - kv   6:                       general.license.link str              = LICENSE
+llama_model_loader: - kv   7:                   general.base_model.count u32              = 1
+llama_model_loader: - kv   8:                  general.base_model.0.name str              = LFM2.5 8B A1B Base
+llama_model_loader: - kv   9:          general.base_model.0.organization str              = LiquidAI
+llama_model_loader: - kv  10:              general.base_model.0.repo_url str              = https://huggingface.co/LiquidAI/LFM2....
+llama_model_loader: - kv  11:                               general.tags arr[str,4]       = ["liquid", "lfm2.5", "edge", "text-ge...
+llama_model_loader: - kv  12:                          general.languages arr[str,9]       = ["en", "ar", "zh", "fr", "de", "ja", ...
+llama_model_loader: - kv  13:                        lfm2moe.block_count u32              = 24
+llama_model_loader: - kv  14:                     lfm2moe.context_length u32              = 128000
+llama_model_loader: - kv  15:                   lfm2moe.embedding_length u32              = 2048
+llama_model_loader: - kv  16:                lfm2moe.feed_forward_length u32              = 7168
+llama_model_loader: - kv  17:               lfm2moe.attention.head_count u32              = 32
+llama_model_loader: - kv  18:            lfm2moe.attention.head_count_kv arr[i32,24]      = [0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 8, 0, ...
+llama_model_loader: - kv  19:                     lfm2moe.rope.freq_base f32              = 5000000.000000
+llama_model_loader: - kv  20:   lfm2moe.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  21:                       lfm2moe.expert_count u32              = 32
+llama_model_loader: - kv  22:                  lfm2moe.expert_used_count u32              = 4
+llama_model_loader: - kv  23:         lfm2moe.expert_feed_forward_length u32              = 1792
+llama_model_loader: - kv  24:          lfm2moe.leading_dense_block_count u32              = 2
+llama_model_loader: - kv  25:                 lfm2moe.expert_gating_func u32              = 2
+llama_model_loader: - kv  26:                         lfm2moe.vocab_size u32              = 128000
+llama_model_loader: - kv  27:                  lfm2moe.shortconv.l_cache u32              = 3
+llama_model_loader: - kv  28:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  29:                         tokenizer.ggml.pre str              = lfm2
+llama_model_loader: - kv  30:                      tokenizer.ggml.tokens arr[str,128000]  = ["ĊĊĊĊĊĊĊĊĊĊ", "ĊĊĊĊĊ�...
+llama_model_loader: - kv  31:                  tokenizer.ggml.token_type arr[i32,128000]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  32:                      tokenizer.ggml.merges arr[str,293320]  = ["ĊĊĊĊĊĊĊĊĊ Ċ", "ĊĊĊĊĊ...
+llama_model_loader: - kv  33:                tokenizer.ggml.bos_token_id u32              = 124894
+llama_model_loader: - kv  34:                tokenizer.ggml.eos_token_id u32              = 124900
+llama_model_loader: - kv  35:            tokenizer.ggml.padding_token_id u32              = 124893
+llama_model_loader: - kv  36:                    tokenizer.chat_template str              = {{- bos_token -}}\n{%- set preserve_th...
+llama_model_loader: - kv  37:               general.quantization_version u32              = 2
+llama_model_loader: - kv  38:                          general.file_type u32              = 2
+llama_model_loader: - type  f32:  123 tensors
+llama_model_loader: - type q4_0:  132 tensors
+llama_model_loader: - type q6_K:    1 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_0
+print_info: file size   = 4.50 GiB (4.57 BPW) 
+load: 0 unused tokens
+load: printing all EOG tokens:
+load:   - 124895 ('<|endoftext|>')
+load:   - 124900 ('<|im_end|>')
+load: special tokens cache size = 124
+load: token to piece cache size = 0.7666 MB
+print_info: arch                  = lfm2moe
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 128000
+print_info: n_embd_inp            = 2048
+print_info: n_embd                = 2048
+print_info: n_embd_out            = 2048
+print_info: n_layer               = 24
+print_info: n_layer_all           = 24
+print_info: n_head                = 32
+print_info: n_head_kv             = [0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 8, 0, 0]
+print_info: n_rot                 = 64
+print_info: n_swa                 = 0
+print_info: is_swa_any            = 0
+print_info: non_causal_type       = 0
+print_info: n_embd_head_k         = 64
+print_info: n_embd_head_v         = 64
+print_info: n_gqa                 = [0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 4, 0, 0]
+print_info: n_embd_k_gqa          = [0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 512, 0, 0]
+print_info: n_embd_v_gqa          = [0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 512, 0, 0]
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-05
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 0.0e+00
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 7168
+print_info: n_expert              = 32
+print_info: n_expert_used         = 4
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 1
+print_info: pooling type          = -1
+print_info: rope type             = 2
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 5000000.0
+print_info: freq_scale_train      = 1
+print_info: n_ctx_orig_yarn       = 128000
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: model type            = 8B.A1B
+print_info: model params          = 8.47 B
+print_info: general.name          = Feb5E04Da4910Dd56D33F0Cd03747Ff298C1E801
+print_info: n_ff_exp              = 1792
+print_info: expert_gating_func    = sigmoid
+print_info: vocab type            = BPE
+print_info: n_vocab               = 128000
+print_info: n_merges              = 293320
+print_info: BOS token             = 124894 '<|startoftext|>'
+print_info: EOS token             = 124900 '<|im_end|>'
+print_info: EOT token             = 124900 '<|im_end|>'
+print_info: PAD token             = 124893 '<|pad|>'
+print_info: LF token              = 207 'Ċ'
+print_info: EOG token             = 124895 '<|endoftext|>'
+print_info: EOG token             = 124900 '<|im_end|>'
+print_info: max token length      = 386
+load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+load_tensors:   CPU_Mapped model buffer size =  4612.39 MiB
+.........................................................................
+bmoe: memory: phase=model-loaded process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=3178.426 compressed_or_swap_mib=0.000 system_available_mib=3510.223
+llama_init_from_model: enabling flash_attn since it is required for quantized V cache
+llama_context: constructing llama_context
+llama_context: n_seq_max             = 1
+llama_context: n_ctx                 = 2048
+llama_context: n_ctx_seq             = 2048
+llama_context: n_batch               = 2048
+llama_context: n_ubatch              = 2048
+llama_context: causal_attn           = 1
+llama_context: flash_attn            = enabled
+llama_context: kv_unified            = false
+llama_context: freq_base             = 5000000.0
+llama_context: freq_scale            = 1
+llama_context: n_rs_seq              = 0
+llama_context: n_outputs_max         = 128
+llama_context: n_outputs_max_per_seq = 1
+llama_context: n_ctx_seq (2048) < n_ctx_train (128000) -- the full capacity of the model will not be utilized
+llama_context:        CPU  output buffer size =     0.49 MiB
+llama_kv_cache:        CPU KV buffer size =    12.75 MiB
+llama_kv_cache: size =   12.75 MiB (  2048 cells,   6 layers,  1/1 seqs), K (q8_0):    6.38 MiB, V (q8_0):    6.38 MiB
+llama_kv_cache: n_rot_k = 64, n_embd_head_k_all = 64
+llama_kv_cache: n_rot_v = 64, n_embd_head_k_all = 64
+llama_memory_recurrent:        CPU RS buffer size =     0.28 MiB
+llama_memory_recurrent: size =    0.28 MiB (     1 cells,  24 layers,  1 seqs  0 rs_seq), R (f32):    0.28 MiB, S (f32):    0.00 MiB, P (f32):    0.00 MiB
+sched_reserve: reserving ...
+resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+resolve_fused_ops: fused DeepSeek V4 HC post enabled
+sched_reserve:        CPU compute buffer size =   256.10 MiB
+sched_reserve: graph: nodes = 1365, splits = 1, input objects = 4, input tensors = 12
+sched_reserve: reserve took 22.76 ms, sched copies = 1
+bmoe: dense-weights=pinned — 454 MiB in 190 pinned buffers
+bmoe: dense-weights=pinned — dropped 453 MiB of now-unused mmap pages
+bmoe: expert streaming ON  n_expert=32 o_direct=1 io_threads=4 cache=1500 MiB shards=1
+bmoe: page cache: the model files' read-ahead handed back (1 file(s))
+bmoe: memory: phase=session-ready process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=2063.492 compressed_or_swap_mib=45.594 system_available_mib=3054.801
+bmoe: expert cache pinned in RAM
+ppl-file: p1/mcq_20261218_000718/en01.txt
+ppl: 14.9885  nll: 2.70728  next-token hits: 35/58 (60.3%)  31.66 s
+ppl-choices: A=-10.6324 B=-2.2160 C=-16.6882 D=-14.4980
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/en02.txt
+ppl: 12.1874  nll: 2.50041  next-token hits: 34/61 (55.7%)  31.34 s
+ppl-choices: A=-8.5839 B=-0.6554 C=-11.9617 D=-9.4711
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/en03.txt
+ppl: 16.5786  nll: 2.80812  next-token hits: 34/64 (53.1%)  31.60 s
+ppl-choices: A=-0.5787 B=-13.0093 C=-15.0568 D=-14.4154
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/en04.txt
+ppl: 15.5027  nll: 2.74101  next-token hits: 31/57 (54.4%)  30.90 s
+ppl-choices: A=-12.6380 B=-14.9814 C=-18.3482 D=-6.1833
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/en05.txt
+ppl: 21.7649  nll: 3.08030  next-token hits: 34/69 (49.3%)  34.54 s
+ppl-choices: A=-14.5200 B=-16.7538 C=-6.9441 D=-18.1198
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/en06.txt
+ppl: 14.0589  nll: 2.64325  next-token hits: 35/61 (57.4%)  31.42 s
+ppl-choices: A=-6.5886 B=-4.0627 C=-8.5520 D=-4.2126
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/en07.txt
+ppl: 22.8697  nll: 3.12981  next-token hits: 28/56 (50.0%)  29.87 s
+ppl-choices: A=-0.7499 B=-15.2047 C=-16.9229 D=-16.0607
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/en08.txt
+ppl: 12.4214  nll: 2.51942  next-token hits: 32/60 (53.3%)  32.24 s
+ppl-choices: A=-13.6173 B=-16.7937 C=-8.7782 D=-19.0809
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hg01.txt
+ppl: 21.3934  nll: 3.06308  next-token hits: 45/88 (51.1%)  35.76 s
+ppl-choices: A=-0.8464 B=-7.9634 C=-9.3204 D=-9.7498
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hg02.txt
+ppl: 50.5744  nll: 3.92345  next-token hits: 38/85 (44.7%)  33.59 s
+ppl-choices: A=-2.1994 B=-6.8088 C=-5.6083 D=-4.5159
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hg03.txt
+ppl: 25.6838  nll: 3.24586  next-token hits: 37/70 (52.9%)  31.46 s
+ppl-choices: A=-7.3759 B=-4.1484 C=-17.8059 D=-15.0366
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hg04.txt
+ppl: 72.1872  nll: 4.27926  next-token hits: 39/105 (37.1%)  34.83 s
+ppl-choices: A=-0.9130 B=-4.5826 C=-3.9297 D=-0.7836
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hg05.txt
+ppl: 57.6415  nll: 4.05424  next-token hits: 30/77 (39.0%)  33.93 s
+ppl-choices: A=-0.1862 B=-6.7782 C=-10.2980 D=-9.3102
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hg06.txt
+ppl: 29.7794  nll: 3.39382  next-token hits: 34/64 (53.1%)  32.32 s
+ppl-choices: A=-3.8794 B=-4.4734 C=-7.4460 D=-5.1433
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hg07.txt
+ppl: 67.5936  nll: 4.21351  next-token hits: 33/95 (34.7%)  34.50 s
+ppl-choices: A=-1.0215 B=-6.7458 C=-8.8988 D=-7.9428
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hg08.txt
+ppl: 28.9364  nll: 3.36510  next-token hits: 39/77 (50.6%)  33.12 s
+ppl-choices: A=-2.7850 B=-8.8610 C=-12.5764 D=-9.9555
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hg09.txt
+ppl: 37.3956  nll: 3.62155  next-token hits: 33/81 (40.7%)  33.67 s
+ppl-choices: A=-2.4336 B=-4.1633 C=-6.7288 D=-4.1591
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hg10.txt
+ppl: 31.7818  nll: 3.45889  next-token hits: 33/69 (47.8%)  30.54 s
+ppl-choices: A=-0.8402 B=-0.9579 C=-4.7129 D=-3.3603
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hg11.txt
+ppl: 43.2152  nll: 3.76619  next-token hits: 40/101 (39.6%)  33.83 s
+ppl-choices: A=-1.0342 B=-1.7781 C=-7.6074 D=-7.6701
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hg12.txt
+ppl: 30.3766  nll: 3.41367  next-token hits: 37/79 (46.8%)  32.01 s
+ppl-choices: A=-1.0380 B=-7.4273 C=-11.5796 D=-10.9249
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi01.txt
+ppl: 11.7443  nll: 2.46337  next-token hits: 36/75 (48.0%)  30.19 s
+ppl-choices: A=-5.4840 B=-1.7324 C=-13.1738 D=-9.9418
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi02.txt
+ppl: 13.6355  nll: 2.61267  next-token hits: 40/71 (56.3%)  30.48 s
+ppl-choices: A=-0.5884 B=-1.9192 C=-4.6759 D=-5.3866
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi03.txt
+ppl: 8.7929  nll: 2.17394  next-token hits: 46/73 (63.0%)  31.40 s
+ppl-choices: A=-0.0048 B=-11.6571 C=-13.7670 D=-13.8757
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi04.txt
+ppl: 9.3696  nll: 2.23747  next-token hits: 47/73 (64.4%)  31.75 s
+ppl-choices: A=-3.4449 B=-3.4818 C=-7.1452 D=-5.0133
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi05.txt
+ppl: 18.6346  nll: 2.92502  next-token hits: 37/66 (56.1%)  30.55 s
+ppl-choices: A=-1.4535 B=-1.5693 C=-3.7112 D=-2.5991
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi06.txt
+ppl: 18.2826  nll: 2.90595  next-token hits: 34/72 (47.2%)  30.08 s
+ppl-choices: A=-1.5110 B=-3.7180 C=-4.6628 D=-2.2595
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi07.txt
+ppl: 13.2958  nll: 2.58745  next-token hits: 42/80 (52.5%)  31.71 s
+ppl-choices: A=-0.4862 B=-9.8716 C=-9.7420 D=-11.1958
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi08.txt
+ppl: 14.7934  nll: 2.69418  next-token hits: 40/82 (48.8%)  33.72 s
+ppl-choices: A=-4.9718 B=-6.7592 C=-6.6941 D=-0.0342
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi09.txt
+ppl: 16.2602  nll: 2.78872  next-token hits: 40/74 (54.1%)  33.59 s
+ppl-choices: A=-0.8420 B=-2.7804 C=-10.4060 D=-9.4347
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi10.txt
+ppl: 12.8880  nll: 2.55629  next-token hits: 45/88 (51.1%)  32.90 s
+ppl-choices: A=-8.4735 B=-13.7219 C=-16.2758 D=-0.0062
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi11.txt
+ppl: 10.6761  nll: 2.36801  next-token hits: 46/75 (61.3%)  32.92 s
+ppl-choices: A=-3.5963 B=-6.1857 C=-4.5224 D=-8.9524
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi12.txt
+ppl: 24.0129  nll: 3.17859  next-token hits: 34/72 (47.2%)  30.24 s
+ppl-choices: A=-1.1311 B=-2.2880 C=-7.9228 D=-7.4676
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi13.txt
+ppl: 9.2863  nll: 2.22854  next-token hits: 54/92 (58.7%)  33.89 s
+ppl-choices: A=-6.0264 B=-0.0044 C=-13.4872 D=-11.7435
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi14.txt
+ppl: 8.8282  nll: 2.17795  next-token hits: 56/88 (63.6%)  34.55 s
+ppl-choices: A=-2.1395 B=-7.6287 C=-7.8487 D=-8.0608
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi15.txt
+ppl: 13.8788  nll: 2.63036  next-token hits: 54/106 (50.9%)  34.99 s
+ppl-choices: A=-0.2520 B=-2.6270 C=-6.2507 D=-2.1337
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi16.txt
+ppl: 16.4172  nll: 2.79833  next-token hits: 39/66 (59.1%)  30.22 s
+ppl-choices: A=-1.4108 B=-2.0172 C=-4.4058 D=-3.0335
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi17.txt
+ppl: 15.7573  nll: 2.75730  next-token hits: 35/72 (48.6%)  30.92 s
+ppl-choices: A=-0.1050 B=-5.5345 C=-7.4060 D=-6.8833
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi18.txt
+ppl: 13.8527  nll: 2.62848  next-token hits: 61/118 (51.7%)  38.13 s
+ppl-choices: A=-2.8238 B=-0.2036 C=-11.6035 D=-10.2082
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi19.txt
+ppl: 15.5462  nll: 2.74381  next-token hits: 44/82 (53.7%)  33.63 s
+ppl-choices: A=-4.8355 B=-8.9557 C=-0.1097 D=-10.4949
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_000718/hi20.txt
+ppl: 14.3912  nll: 2.66662  next-token hits: 38/71 (53.5%)  30.67 s
+ppl-choices: A=-2.6754 B=-2.8769 C=-5.2789 D=-0.5357
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+EXIT=0

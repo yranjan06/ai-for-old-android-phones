@@ -3,13 +3,13 @@
 # deletes anything on the phone.
 #
 #   bash scripts/monitor.sh              # refresh every 10 s, Ctrl+C to quit
-#   INTERVAL=20 HOURS=12 bash scripts/monitor.sh
+#   INTERVAL=20 SHOW=4 bash scripts/monitor.sh
 #
 # One adb call per refresh: ps, /proc/<pid>/io, /proc/meminfo, cpufreq,
 # dumpsys battery and the tail of the live output file.
 
 INTERVAL="${INTERVAL:-10}"
-HOURS="${HOURS:-6}"                  # show result folders touched in the last N hours
+SHOW="${SHOW:-2}"                    # how many of the newest result folders to list
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PDIR="${PDIR:-/data/local/tmp/bmoe}/p1"
 prev_rb=""; prev_t=""; prev_pid=""
@@ -78,7 +78,10 @@ while :; do
 
   echo
   printf '%-6s %-40s %7s %7s %6s  %s\n' "#" "config__prompt__run" "tok/s" "hit%" "wall" "status / temp"
-  DRVS="$(find "$ROOT"/results -maxdepth 3 -name phase1_driver.txt -mmin -$((HOURS * 60)) 2>/dev/null | sort)"
+  # newest folders by the timestamp in their name (…_YYYYMMDD_HHMMSS), not by file time
+  DRVS="$(find "$ROOT"/results -maxdepth 3 -name phase1_driver.txt 2>/dev/null \
+          | awk '{ n = split($0, p, "/"); s = p[n-1]; print substr(s, length(s) - 14) "\t" $0 }' \
+          | sort | tail -n "$SHOW" | cut -f2)"
   LAST="$(printf '%s\n' "$DRVS" | tail -1)"
   for drv in $DRVS; do
     awk -v folder="$(basename "$(dirname "$drv")")" -v live="$([ "$drv" = "$LAST" ] && echo 1 || echo 0)" '
