@@ -11,3 +11,5 @@ setup_log.txt
 # generated
 __pycache__/
 *.pyc
+# llama.cpp source + build, used only for llama-quantize
+llama.cpp/

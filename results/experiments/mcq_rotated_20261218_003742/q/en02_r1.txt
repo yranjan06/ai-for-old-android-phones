@@ -1,0 +1,13 @@
+<|im_start|>user
+What is 12 × 12?
+
+(A) 144
+(B) 132
+(C) 154
+(D) 124
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

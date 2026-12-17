@@ -26,6 +26,11 @@ phone_snapshot() {
     echo "f_little=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq)"
     echo "f_big=$(cat /sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq)"
     dumpsys battery | awk -F": " "/ level:/{print \"bat=\" \$2} /temperature/{print \"temp=\" \$2/10}"
+    m=$(ls -td '"$PDIR"'/mcq_* 2>/dev/null | head -1)
+    if [ -n "$m" ]; then
+      echo "mcq_dir=${m##*/}"; echo "mcq_done=$(grep -c "^ppl-choices" $m/out.txt 2>/dev/null)"
+      echo "mcq_total=$(wc -l < $m/list.txt 2>/dev/null)"; [ -f $m/done ] && echo "mcq_finished=1"
+    fi
     o=$(ls -t '"$PDIR"'/*.out 2>/dev/null | head -1); echo "outfile=${o##*/}"
     echo "@@TAIL@@"
     [ -n "$o" ] && tail -c 4000 $o
@@ -62,8 +67,23 @@ while :; do
     fi
   fi
 
+  # quality test (scripts/eval_mcq.sh): progress through its prompts
+  if [ -n "$(get mcq_dir)" ]; then
+    md="$(get mcq_done)"; mt="$(get mcq_total)"
+    if [ -n "$(get mcq_finished)" ]; then mst="finished"; else mst="running"; fi
+    echo
+    echo "quality ${mst}: $(get mcq_dir)  ${md:-0}/${mt:-?} prompts scored  (~32 s each)"
+  fi
+
+  # laptop: llama.cpp build progress, if a build log is there
+  if [ -f "$ROOT/local/llama_build.log" ]; then
+    pct="$(grep -o '^\[ *[0-9]*%\]' "$ROOT/local/llama_build.log" | tail -1 | tr -d '[] ')"
+    [ -x "$ROOT/llama.cpp/build/bin/llama-quantize" ] && pct="done"
+    echo "laptop  llama-quantize build: ${pct:-starting}"
+  fi
+
   of="$(get outfile)"
-  if [ -n "$of" ]; then
+  if [ -n "$of" ] && [ -z "$(get mcq_dir)" -o -n "$(get mcq_finished)" ]; then
     stage="loading model"
     printf '%s\n' "$TAIL" | grep -q '^bmoe: expert' && stage="prefill / generating"
     printf '%s\n' "$TAIL" | grep -q '^generation:' && stage="finished"

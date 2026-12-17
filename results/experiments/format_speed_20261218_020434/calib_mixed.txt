@@ -1,0 +1,182 @@
+Write a Python function that checks whether a string is a palindrome, ignoring spaces and case. Add comments and two example calls.
+
+Explain how a refrigerator keeps food cold, step by step, in simple words.
+
+Write a short story about a small robot who learns to cook dinner for an old man.
+
+भारत में मानसून कैसे आता है? सरल भाषा में विस्तार से समझाइए।
+
+Mujhe 20,000 rupaye monthly salary mein ek simple budget plan banana hai. Rent, khana, travel aur savings ke liye step by step batao.
+
+I want to make a simple budget plan on a monthly salary of 20,000 rupees. Explain step by step for rent, food, travel and savings.
+
+Mujhe 20,000 rupaye monthly salary mein ek simple budget plan banana hai. Rent, khana, travel aur savings ke liye step by step batao.
+
+मुझे 20,000 रुपये की मासिक सैलरी में एक आसान बजट प्लान बनाना है। किराया, खाना, यात्रा और बचत के लिए कदम-दर-कदम बताइए।
+
+Give a student four tips to prepare for exams, and explain each tip briefly.
+
+Ek student ko exam ki taiyari ke liye chaar tips do, aur har tip ko thoda samjhao.
+
+एक छात्र को परीक्षा की तैयारी के लिए चार सुझाव दीजिए, और हर सुझाव को थोड़ा समझाइए।
+
+Explain how a refrigerator keeps food cold, step by step, in simple words.
+
+Fridge khane ko thanda kaise rakhta hai? Simple shabdon mein step by step samjhao.
+
+फ्रिज खाने को ठंडा कैसे रखता है? सरल शब्दों में एक-एक कदम करके समझाइए।
+
+How does the monsoon come to India? Explain in detail in simple language.
+
+Bharat mein monsoon kaise aata hai? Simple bhasha mein detail se samjhao.
+
+भारत में मानसून कैसे आता है? सरल भाषा में विस्तार से समझाइए।
+
+Write a short story about a small robot who learns to cook dinner for an old man.
+
+Ek chhote robot ke baare mein ek chhoti kahani likho, jo ek boodhe aadmi ke liye raat ka khana banana seekhta hai.
+
+एक छोटे रोबोट के बारे में एक छोटी कहानी लिखिए, जो एक बूढ़े आदमी के लिए रात का खाना बनाना सीखता है।
+
+मानसून भारत में कब और क्यों आता है? सरल भाषा में समझाइए।
+
+भारत में मानसून आम तौर पर जून से सितंबर तक रहता है। गर्मियों में ज़मीन समुद्र से ज़्यादा गर्म हो जाती है, जिससे ज़मीन के ऊपर कम दबाव बनता है। इसलिए समुद्र से नमी भरी दक्षिण-पश्चिमी हवाएँ ज़मीन की ओर आती हैं और बारिश लाती हैं।
+
+स्वस्थ रहने के लिए तीन अच्छी आदतें बताइए।
+
+संतुलित और पौष्टिक भोजन करना, रोज़ व्यायाम करना, 7–8 घंटे की पूरी नींद लेना, और पर्याप्त पानी पीना।
+
+प्रकाश संश्लेषण क्या है? सरल शब्दों में समझाइए।
+
+प्रकाश संश्लेषण वह प्रक्रिया है जिसमें हरे पौधे क्लोरोफिल की मदद से सूर्य के प्रकाश, पानी और कार्बन डाइऑक्साइड से अपना भोजन (ग्लूकोज़) बनाते हैं और ऑक्सीजन छोड़ते हैं।
+
+एक छात्र को परीक्षा की तैयारी कैसे करनी चाहिए? चार सुझाव दीजिए।
+
+पढ़ाई का टाइम टेबल बनाना, पढ़े हुए को नियमित रूप से दोहराना, पिछले वर्षों के प्रश्नपत्र हल करना, और पूरी नींद व बीच-बीच में ब्रेक लेना।
+
+पानी बचाने के तीन तरीके बताइए।
+
+इस्तेमाल न होने पर नल बंद रखना, बारिश का पानी इकट्ठा करना (वर्षा जल संचयन), लीक हो रहे नल या पाइप ठीक करवाना, और शॉवर की जगह बाल्टी से नहाना।
+
+"जल ही जीवन है" — इस वाक्य का अर्थ समझाइए।
+
+इसका अर्थ है कि पानी के बिना जीवन संभव नहीं है। इंसान, जानवर, पेड़-पौधे और खेती, सभी को पानी चाहिए, इसलिए हमें पानी को बचाना चाहिए।
+
+भारत के स्वतंत्रता दिवस के बारे में दो वाक्य लिखिए।
+
+15 अगस्त 1947 को भारत को अंग्रेज़ी शासन से आज़ादी मिली। हर साल 15 अगस्त को स्वतंत्रता दिवस मनाया जाता है और प्रधानमंत्री दिल्ली के लाल किले पर तिरंगा फहराते हैं।
+
+एक दोस्त को जन्मदिन की बधाई का छोटा संदेश लिखिए।
+
+(खुला जवाब) छोटा, गर्मजोशी भरा संदेश, हिंदी में, जिसमें जन्मदिन की शुभकामना हो।
+
+Mujhe 15,000 rupaye monthly salary mein har mahine 3,000 save karne hain. Ek simple plan batao.
+
+Salary aate hi pehle 3,000 alag kar do (RD/SIP ya alag savings account). Baaki 12,000 mein rent, khana, travel aur bills ka budget banao. Har kharcha likho aur bahar khana, shopping jaise unnecessary kharche kam karo.
+
+Online fraud se bachne ke 3 tareeke batao.
+
+OTP, PIN ya password kisi ko mat batao. Unknown links aur apps mat kholo. Sirf official app ya website use karo. Fraud ho jaaye toh turant bank ko batao aur 1930 helpline ya cybercrime.gov.in pe report karo.
+
+Job interview ke liye kaise prepare karein?
+
+Company ke baare mein research karo, apna resume achhe se padho, common sawaalon (apne baare mein batao, strengths/weaknesses) ki practice karo, saaf kapde pehno aur time se pehle pahuncho.
+
+Laptop slow chal raha hai, kya kar sakte hain?
+
+Startup apps band karo, faltu files hata ke storage free karo, malware scan karo, system update karo, restart karo. Zaroorat ho toh RAM badhao ya SSD lagwao.
+
+2 cup chai banane ka simple tareeka batao.
+
+1 cup paani ubaalo, usme 2 chammach chai patti, cheeni aur chaho toh adrak ya elaichi daalo. Phir 1 cup doodh daal ke 2–3 minute ubaalo aur chhaan lo.
+
+Explain why we have day and night.
+
+The Earth rotates on its axis about once every 24 hours. The side facing the Sun has day, and the side facing away from the Sun has night.
+
+Write a Python function that returns the sum of the even numbers in a list.
+
+def sum_even(nums):
+    return sum(n for n in nums if n % 2 == 0)
+
+# sum_even([1, 2, 3, 4]) -> 6
+
+भारत की राजधानी क्या है? मुंबई नई दिल्ली कोलकाता चेन्नई
+
+एक सप्ताह में कितने दिन होते हैं? पाँच छह सात आठ
+
+पानी का रासायनिक सूत्र क्या है? H2O CO2 O2 NaCl
+
+सूर्य किस दिशा में उगता है? पश्चिम उत्तर दक्षिण पूर्व
+
+15 + 27 कितना होता है? 42 32 52 41
+
+भारत का राष्ट्रीय पशु कौन सा है? शेर हाथी बाघ मोर
+
+"पुस्तक" का पर्यायवाची शब्द क्या है? किताब कलम कागज़ मेज़
+
+पृथ्वी सूर्य का एक चक्कर लगभग कितने दिनों में लगाती है? 30 100 24 365
+
+"गर्म" का विलोम शब्द क्या है? तेज़ ठंडा बड़ा मीठा
+
+मनुष्य के शरीर में रक्त को पंप करने वाला अंग कौन सा है? फेफड़े यकृत गुर्दा हृदय
+
+1 किलोग्राम में कितने ग्राम होते हैं? 100 10 1000 10000
+
+ताजमहल किस शहर में स्थित है? आगरा जयपुर दिल्ली लखनऊ
+
+पौधे भोजन बनाने के लिए किस प्रक्रिया का उपयोग करते हैं? वाष्पीकरण प्रकाश संश्लेषण श्वसन पाचन
+
+अगर आज सोमवार है, तो दो दिन बाद कौन सा दिन होगा? मंगलवार गुरुवार बुधवार शुक्रवार
+
+भारत का राष्ट्रगान "जन गण मन" किसने लिखा? बंकिम चंद्र चट्टोपाध्याय सुभाष चंद्र बोस महात्मा गांधी रवींद्रनाथ टैगोर
+
+9 × 8 कितना होता है? 64 72 81 63
+
+इंद्रधनुष में कितने रंग होते हैं? सात पाँच छह नौ
+
+"आसमान से गिरा, खजूर में अटका" मुहावरे का अर्थ क्या है? बहुत खुश होना एक मुसीबत से निकलकर दूसरी में फँसना ऊँचाई से डरना पेड़ पर चढ़ना
+
+भारत में सबसे लंबी नदी कौन सी मानी जाती है? यमुना गोदावरी गंगा नर्मदा
+
+एक घंटे में कितने मिनट होते हैं? 100 30 24 60
+
+Agar ek shirt 500 rupaye ki hai aur us par 20% discount hai, toh price kitna hoga? 400 rupaye 450 rupaye 480 rupaye 300 rupaye
+
+Ek train 60 km/h ki speed se 3 ghante chalti hai. Woh kitni doori tay karegi? 120 km 200 km 180 km 63 km
+
+Kaunsa vitamin dhoop (sunlight) se milta hai? Vitamin C Vitamin D Vitamin A Vitamin B12
+
+Phone ki battery jaldi khatam ho rahi ho toh sabse sahi kya hai? Phone ko fridge mein rakhna Phone ko paani se saaf karna Charger hamesha laga rehne dena Brightness kam karna aur background apps band karna
+
+UPI payment ka PIN kisko batana chahiye? Bank se call karne wale ko Dost ko Kisi ko nahi Delivery boy ko
+
+Ek dozen mein kitne items hote hain? 10 20 6 12
+
+Agar bukhaar 104°F ho aur 3 din se na utre, toh kya karna chahiye? Doctor ko dikhana Kuch nahi karna Sirf thanda paani peena Gym jaana
+
+Diwali aam taur par kis mahine ke aas-paas aati hai? January–February October–November June–July March–April
+
+Tumhare paas 1000 rupaye hain aur tum 350 rupaye kharch karte ho. Kitne bache? 750 550 650 600
+
+Cricket mein ek over mein kitni legal balls hoti hain? 6 5 8 10
+
+Khana banane ke baad gas ka regulator band karna kyun zaroori hai? Khana garam rehta hai Gas leak aur aag ka khatra kam hota hai Bill zyada aata hai Bartan saaf rehte hain
+
+Agar aaj 28 February 2027 hai, toh kal kaunsi date hogi? 29 February 30 February 31 February 1 March
+
+Which planet is known as the Red Planet? Venus Mars Jupiter Saturn
+
+What is 12 × 12? 124 144 132 154
+
+Which gas do humans need to breathe in to survive? Oxygen Nitrogen Carbon dioxide Helium
+
+Which is the largest ocean on Earth? Atlantic Indian Arctic Pacific
+
+All cats are animals. Tom is a cat. Therefore, Tom is: a plant not an animal an animal a bird
+
+How many continents are there on Earth? 5 6 8 7
+
+What does a thermometer measure? Temperature Weight Speed Time
+
+Which of these numbers is prime? 21 15 17 27

@@ -1,0 +1,13 @@
+<|im_start|>user
+पानी का रासायनिक सूत्र क्या है?
+
+(A) CO2
+(B) O2
+(C) NaCl
+(D) H2O
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

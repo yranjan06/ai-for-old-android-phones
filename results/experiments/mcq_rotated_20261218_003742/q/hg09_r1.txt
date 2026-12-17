@@ -1,0 +1,13 @@
+<|im_start|>user
+Tumhare paas 1000 rupaye hain aur tum 350 rupaye kharch karte ho. Kitne bache?
+
+(A) 550
+(B) 650
+(C) 600
+(D) 750
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

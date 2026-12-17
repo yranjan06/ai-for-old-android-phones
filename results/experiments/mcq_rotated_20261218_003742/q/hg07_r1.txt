@@ -1,0 +1,13 @@
+<|im_start|>user
+Agar bukhaar 104°F ho aur 3 din se na utre, toh kya karna chahiye?
+
+(A) Kuch nahi karna
+(B) Sirf thanda paani peena
+(C) Gym jaana
+(D) Doctor ko dikhana
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

@@ -1,0 +1,13 @@
+<|im_start|>user
+Khana banane ke baad gas ka regulator band karna kyun zaroori hai?
+
+(A) Bill zyada aata hai
+(B) Bartan saaf rehte hain
+(C) Khana garam rehta hai
+(D) Gas leak aur aag ka khatra kam hota hai
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

@@ -1,0 +1,13 @@
+<|im_start|>user
+15 + 27 कितना होता है?
+
+(A) 42
+(B) 32
+(C) 52
+(D) 41
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

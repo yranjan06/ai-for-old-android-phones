@@ -1,0 +1,13 @@
+<|im_start|>user
+Which is the largest ocean on Earth?
+
+(A) Indian
+(B) Arctic
+(C) Pacific
+(D) Atlantic
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

@@ -1,0 +1,13 @@
+<|im_start|>user
+"गर्म" का विलोम शब्द क्या है?
+
+(A) ठंडा
+(B) बड़ा
+(C) मीठा
+(D) तेज़
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

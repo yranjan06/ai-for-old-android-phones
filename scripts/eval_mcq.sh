@@ -4,6 +4,8 @@
 #   bash scripts/eval_mcq.sh                     # all questions in eval/mcq.jsonl
 #   LIMIT=2 bash scripts/eval_mcq.sh             # first 2 questions only (format check)
 #   EXTRA="--cache-mb 1000 --force-cache" bash scripts/eval_mcq.sh
+#   ROTATE=1 bash scripts/eval_mcq.sh            # ask each question 4 times, options shifted by one
+#                                                # each time, to cancel the model's bias towards "A"
 #
 # Each question is written as a chat turn that asks for one letter, followed by an
 # empty think block and an opening "(". bmoe-cli loads the model once (--ppl-list) and reports the
@@ -17,28 +19,37 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PDIR="${PDIR:-/data/local/tmp/bmoe}"
 MODEL="${MODEL:-LFM2.5-8B-A1B-Q4_0.gguf}"
 LIMIT="${LIMIT:-0}"
+ROTATE="${ROTATE:-0}"
 EXTRA="${EXTRA:---cache-mb 1500 --cache-pin-fit}"
 STAMP="$(date +%Y%m%d_%H%M%S)"
 OUT="$ROOT/results/mcq_$STAMP"
 REMOTE="p1/mcq_$STAMP"
 mkdir -p "$OUT/q"
 
-python3 - "$ROOT/eval/mcq.jsonl" "$OUT/q" "$LIMIT" <<'PY'
+python3 - "$ROOT/eval/mcq.jsonl" "$OUT/q" "$LIMIT" "$ROTATE" <<'PY'
 import json, sys
 from pathlib import Path
-src, out, limit = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3])
+src, out, limit, rotate = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3]), sys.argv[4] == "1"
 qs = [json.loads(l) for l in open(src, encoding="utf-8") if l.strip()]
 if limit:
     qs = qs[:limit]
+letters = "ABCD"
+mapping = {}                                   # file name -> {shown letter: original letter}
 for q in qs:
-    # The answer is pre-filled up to "(" so the very next token has to be a letter.
-    # Without that the model wants to open with something else ("**", "The answer"),
-    # and the letter scores only measure a habit, not the answer.
-    opts = "\n".join(f"({k}) {v}" for k, v in q["choices"].items())
-    text = (f"<|im_start|>user\n{q['q']}\n\n{opts}\n\nReply in the form (X), where X is the letter of the correct answer."
-            f"<|im_end|>\n<|im_start|>assistant\n<think>\n</think>\n(")
-    (out / f"{q['id']}.txt").write_text(text, encoding="utf-8")
-print(f"{len(qs)} questions written")
+    orig = list(q["choices"])                  # ["A", "B", "C", "D"]
+    for r in range(4 if rotate else 1):
+        order = orig[r:] + orig[:r]            # rotation r: shown A = original orig[r], ...
+        name = f"{q['id']}" if not rotate else f"{q['id']}_r{r}"
+        mapping[name] = {letters[i]: o for i, o in enumerate(order)}
+        # The answer is pre-filled up to "(" so the very next token has to be a letter.
+        # Without that the model wants to open with something else ("**", "The answer"),
+        # and the letter scores only measure a habit, not the answer.
+        opts = "\n".join(f"({letters[i]}) {q['choices'][o]}" for i, o in enumerate(order))
+        text = (f"<|im_start|>user\n{q['q']}\n\n{opts}\n\nReply in the form (X), where X is the letter of the correct answer."
+                f"<|im_end|>\n<|im_start|>assistant\n<think>\n</think>\n(")
+        (out / f"{name}.txt").write_text(text, encoding="utf-8")
+(out.parent / "mapping.json").write_text(json.dumps(mapping, indent=0))
+print(f"{len(qs)} questions, {len(mapping)} prompts written")
 PY
 
 adb shell pidof bmoe-cli >/dev/null 2>&1 && { echo "[STOP] bmoe-cli is already running on the phone"; exit 1; }

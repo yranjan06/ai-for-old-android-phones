@@ -1,0 +1,13 @@
+<|im_start|>user
+भारत की राजधानी क्या है?
+
+(A) कोलकाता
+(B) चेन्नई
+(C) मुंबई
+(D) नई दिल्ली
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

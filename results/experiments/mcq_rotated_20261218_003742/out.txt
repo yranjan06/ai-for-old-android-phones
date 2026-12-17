@@ -1,0 +1,793 @@
+load_backend: loaded CPU backend from /data/local/tmp/bmoe/libggml-cpu-android_armv8.2_2.so
+llama_model_loader: loaded meta data with 39 key-value pairs and 256 tensors from LFM2.5-8B-A1B-Q4_0.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = lfm2moe
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Feb5E04Da4910Dd56D33F0Cd03747Ff298C1E801
+llama_model_loader: - kv   3:                         general.size_label str              = 32x959M
+llama_model_loader: - kv   4:                            general.license str              = other
+llama_model_loader: - kv   5:                       general.license.name str              = lfm1.0
+llama_model_loader: - kv   6:                       general.license.link str              = LICENSE
+llama_model_loader: - kv   7:                   general.base_model.count u32              = 1
+llama_model_loader: - kv   8:                  general.base_model.0.name str              = LFM2.5 8B A1B Base
+llama_model_loader: - kv   9:          general.base_model.0.organization str              = LiquidAI
+llama_model_loader: - kv  10:              general.base_model.0.repo_url str              = https://huggingface.co/LiquidAI/LFM2....
+llama_model_loader: - kv  11:                               general.tags arr[str,4]       = ["liquid", "lfm2.5", "edge", "text-ge...
+llama_model_loader: - kv  12:                          general.languages arr[str,9]       = ["en", "ar", "zh", "fr", "de", "ja", ...
+llama_model_loader: - kv  13:                        lfm2moe.block_count u32              = 24
+llama_model_loader: - kv  14:                     lfm2moe.context_length u32              = 128000
+llama_model_loader: - kv  15:                   lfm2moe.embedding_length u32              = 2048
+llama_model_loader: - kv  16:                lfm2moe.feed_forward_length u32              = 7168
+llama_model_loader: - kv  17:               lfm2moe.attention.head_count u32              = 32
+llama_model_loader: - kv  18:            lfm2moe.attention.head_count_kv arr[i32,24]      = [0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 8, 0, ...
+llama_model_loader: - kv  19:                     lfm2moe.rope.freq_base f32              = 5000000.000000
+llama_model_loader: - kv  20:   lfm2moe.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  21:                       lfm2moe.expert_count u32              = 32
+llama_model_loader: - kv  22:                  lfm2moe.expert_used_count u32              = 4
+llama_model_loader: - kv  23:         lfm2moe.expert_feed_forward_length u32              = 1792
+llama_model_loader: - kv  24:          lfm2moe.leading_dense_block_count u32              = 2
+llama_model_loader: - kv  25:                 lfm2moe.expert_gating_func u32              = 2
+llama_model_loader: - kv  26:                         lfm2moe.vocab_size u32              = 128000
+llama_model_loader: - kv  27:                  lfm2moe.shortconv.l_cache u32              = 3
+llama_model_loader: - kv  28:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  29:                         tokenizer.ggml.pre str              = lfm2
+llama_model_loader: - kv  30:                      tokenizer.ggml.tokens arr[str,128000]  = ["ĊĊĊĊĊĊĊĊĊĊ", "ĊĊĊĊĊ�...
+llama_model_loader: - kv  31:                  tokenizer.ggml.token_type arr[i32,128000]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  32:                      tokenizer.ggml.merges arr[str,293320]  = ["ĊĊĊĊĊĊĊĊĊ Ċ", "ĊĊĊĊĊ...
+llama_model_loader: - kv  33:                tokenizer.ggml.bos_token_id u32              = 124894
+llama_model_loader: - kv  34:                tokenizer.ggml.eos_token_id u32              = 124900
+llama_model_loader: - kv  35:            tokenizer.ggml.padding_token_id u32              = 124893
+llama_model_loader: - kv  36:                    tokenizer.chat_template str              = {{- bos_token -}}\n{%- set preserve_th...
+llama_model_loader: - kv  37:               general.quantization_version u32              = 2
+llama_model_loader: - kv  38:                          general.file_type u32              = 2
+llama_model_loader: - type  f32:  123 tensors
+llama_model_loader: - type q4_0:  132 tensors
+llama_model_loader: - type q6_K:    1 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_0
+print_info: file size   = 4.50 GiB (4.57 BPW) 
+load: 0 unused tokens
+load: printing all EOG tokens:
+load:   - 124895 ('<|endoftext|>')
+load:   - 124900 ('<|im_end|>')
+load: special tokens cache size = 124
+load: token to piece cache size = 0.7666 MB
+print_info: arch                  = lfm2moe
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 128000
+print_info: n_embd_inp            = 2048
+print_info: n_embd                = 2048
+print_info: n_embd_out            = 2048
+print_info: n_layer               = 24
+print_info: n_layer_all           = 24
+print_info: n_head                = 32
+print_info: n_head_kv             = [0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 8, 0, 0]
+print_info: n_rot                 = 64
+print_info: n_swa                 = 0
+print_info: is_swa_any            = 0
+print_info: non_causal_type       = 0
+print_info: n_embd_head_k         = 64
+print_info: n_embd_head_v         = 64
+print_info: n_gqa                 = [0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 4, 0, 0]
+print_info: n_embd_k_gqa          = [0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 512, 0, 0]
+print_info: n_embd_v_gqa          = [0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 512, 0, 0]
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-05
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 0.0e+00
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 7168
+print_info: n_expert              = 32
+print_info: n_expert_used         = 4
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 1
+print_info: pooling type          = -1
+print_info: rope type             = 2
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 5000000.0
+print_info: freq_scale_train      = 1
+print_info: n_ctx_orig_yarn       = 128000
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: model type            = 8B.A1B
+print_info: model params          = 8.47 B
+print_info: general.name          = Feb5E04Da4910Dd56D33F0Cd03747Ff298C1E801
+print_info: n_ff_exp              = 1792
+print_info: expert_gating_func    = sigmoid
+print_info: vocab type            = BPE
+print_info: n_vocab               = 128000
+print_info: n_merges              = 293320
+print_info: BOS token             = 124894 '<|startoftext|>'
+print_info: EOS token             = 124900 '<|im_end|>'
+print_info: EOT token             = 124900 '<|im_end|>'
+print_info: PAD token             = 124893 '<|pad|>'
+print_info: LF token              = 207 'Ċ'
+print_info: EOG token             = 124895 '<|endoftext|>'
+print_info: EOG token             = 124900 '<|im_end|>'
+print_info: max token length      = 386
+load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+load_tensors:   CPU_Mapped model buffer size =  4612.39 MiB
+.........................................................................
+bmoe: memory: phase=model-loaded process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=2978.691 compressed_or_swap_mib=0.000 system_available_mib=3232.090
+llama_init_from_model: enabling flash_attn since it is required for quantized V cache
+llama_context: constructing llama_context
+llama_context: n_seq_max             = 1
+llama_context: n_ctx                 = 2048
+llama_context: n_ctx_seq             = 2048
+llama_context: n_batch               = 2048
+llama_context: n_ubatch              = 2048
+llama_context: causal_attn           = 1
+llama_context: flash_attn            = enabled
+llama_context: kv_unified            = false
+llama_context: freq_base             = 5000000.0
+llama_context: freq_scale            = 1
+llama_context: n_rs_seq              = 0
+llama_context: n_outputs_max         = 128
+llama_context: n_outputs_max_per_seq = 1
+llama_context: n_ctx_seq (2048) < n_ctx_train (128000) -- the full capacity of the model will not be utilized
+llama_context:        CPU  output buffer size =     0.49 MiB
+llama_kv_cache:        CPU KV buffer size =    12.75 MiB
+llama_kv_cache: size =   12.75 MiB (  2048 cells,   6 layers,  1/1 seqs), K (q8_0):    6.38 MiB, V (q8_0):    6.38 MiB
+llama_kv_cache: n_rot_k = 64, n_embd_head_k_all = 64
+llama_kv_cache: n_rot_v = 64, n_embd_head_k_all = 64
+llama_memory_recurrent:        CPU RS buffer size =     0.28 MiB
+llama_memory_recurrent: size =    0.28 MiB (     1 cells,  24 layers,  1 seqs  0 rs_seq), R (f32):    0.28 MiB, S (f32):    0.00 MiB, P (f32):    0.00 MiB
+sched_reserve: reserving ...
+resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+resolve_fused_ops: fused DeepSeek V4 HC post enabled
+sched_reserve:        CPU compute buffer size =   256.10 MiB
+sched_reserve: graph: nodes = 1365, splits = 1, input objects = 4, input tensors = 12
+sched_reserve: reserve took 15.39 ms, sched copies = 1
+bmoe: dense-weights=pinned — 454 MiB in 190 pinned buffers
+bmoe: dense-weights=pinned — dropped 453 MiB of now-unused mmap pages
+bmoe: expert streaming ON  n_expert=32 o_direct=1 io_threads=4 cache=1500 MiB shards=1
+bmoe: page cache: the model files' read-ahead handed back (1 file(s))
+bmoe: memory: phase=session-ready process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=2255.719 compressed_or_swap_mib=0.000 system_available_mib=2943.828
+bmoe: expert cache pinned in RAM
+ppl-file: p1/mcq_20261218_003742/en01_r0.txt
+ppl: 14.9885  nll: 2.70728  next-token hits: 35/58 (60.3%)  31.29 s
+ppl-choices: A=-10.6324 B=-2.2160 C=-16.6882 D=-14.4980
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en01_r1.txt
+ppl: 14.3539  nll: 2.66402  next-token hits: 33/58 (56.9%)  28.67 s
+ppl-choices: A=-2.2876 B=-15.5225 C=-17.2629 D=-13.9711
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en01_r2.txt
+ppl: 16.0451  nll: 2.77540  next-token hits: 33/58 (56.9%)  31.22 s
+ppl-choices: A=-16.7673 B=-18.5589 C=-17.4445 D=-6.7180
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en01_r3.txt
+ppl: 16.0232  nll: 2.77404  next-token hits: 34/58 (58.6%)  29.21 s
+ppl-choices: A=-14.4872 B=-16.3053 C=-7.6050 D=-16.4740
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en02_r0.txt
+ppl: 12.1874  nll: 2.50041  next-token hits: 34/61 (55.7%)  30.30 s
+ppl-choices: A=-8.5839 B=-0.6554 C=-11.9617 D=-9.4711
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en02_r1.txt
+ppl: 11.8525  nll: 2.47254  next-token hits: 36/61 (59.0%)  30.78 s
+ppl-choices: A=-0.3611 B=-7.9517 C=-10.1176 D=-7.4933
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en02_r2.txt
+ppl: 12.3355  nll: 2.51248  next-token hits: 37/61 (60.7%)  29.71 s
+ppl-choices: A=-5.2308 B=-4.4843 C=-5.0343 D=-0.5101
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en02_r3.txt
+ppl: 12.7393  nll: 2.54469  next-token hits: 34/61 (55.7%)  29.46 s
+ppl-choices: A=-10.9499 B=-11.5738 C=-4.7959 D=-11.6571
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en03_r0.txt
+ppl: 16.5786  nll: 2.80812  next-token hits: 34/64 (53.1%)  30.03 s
+ppl-choices: A=-0.5787 B=-13.0093 C=-15.0568 D=-14.4154
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en03_r1.txt
+ppl: 17.8806  nll: 2.88372  next-token hits: 34/64 (53.1%)  30.01 s
+ppl-choices: A=-8.3213 B=-10.2499 C=-12.9939 D=-0.0102
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en03_r2.txt
+ppl: 16.1843  nll: 2.78404  next-token hits: 37/64 (57.8%)  31.06 s
+ppl-choices: A=-7.9101 B=-11.1493 C=-2.8192 D=-14.4940
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en03_r3.txt
+ppl: 16.5302  nll: 2.80519  next-token hits: 35/64 (54.7%)  31.34 s
+ppl-choices: A=-7.5859 B=-0.2527 C=-14.5570 D=-12.5008
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en04_r0.txt
+ppl: 15.5027  nll: 2.74101  next-token hits: 31/57 (54.4%)  28.14 s
+ppl-choices: A=-12.6380 B=-14.9814 C=-18.3482 D=-6.1833
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en04_r1.txt
+ppl: 17.6228  nll: 2.86919  next-token hits: 31/57 (54.4%)  28.85 s
+ppl-choices: A=-16.5266 B=-18.5353 C=-11.6723 D=-18.2750
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en04_r2.txt
+ppl: 17.0331  nll: 2.83516  next-token hits: 31/57 (54.4%)  28.92 s
+ppl-choices: A=-13.5623 B=-7.7208 C=-19.9339 D=-15.3439
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en04_r3.txt
+ppl: 15.4671  nll: 2.73872  next-token hits: 32/57 (56.1%)  28.31 s
+ppl-choices: A=-5.4213 B=-16.8167 C=-20.0397 D=-15.8975
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en05_r0.txt
+ppl: 21.7649  nll: 3.08030  next-token hits: 34/69 (49.3%)  30.17 s
+ppl-choices: A=-14.5200 B=-16.7538 C=-6.9441 D=-18.1198
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en05_r1.txt
+ppl: 20.5346  nll: 3.02211  next-token hits: 35/69 (50.7%)  31.50 s
+ppl-choices: A=-9.8320 B=-2.0232 C=-16.9001 D=-13.8724
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en05_r2.txt
+ppl: 20.1770  nll: 3.00454  next-token hits: 36/69 (52.2%)  29.91 s
+ppl-choices: A=-0.4462 B=-17.2823 C=-19.8126 D=-15.6009
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en05_r3.txt
+ppl: 22.4886  nll: 3.11301  next-token hits: 36/69 (52.2%)  30.53 s
+ppl-choices: A=-12.9704 B=-17.1499 C=-18.7954 D=-3.8064
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en06_r0.txt
+ppl: 14.0589  nll: 2.64325  next-token hits: 35/61 (57.4%)  30.04 s
+ppl-choices: A=-6.5886 B=-4.0627 C=-8.5520 D=-4.2126
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en06_r1.txt
+ppl: 15.2883  nll: 2.72709  next-token hits: 35/61 (57.4%)  29.63 s
+ppl-choices: A=-10.1744 B=-8.0305 C=-5.3305 D=-11.1052
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en06_r2.txt
+ppl: 13.8292  nll: 2.62679  next-token hits: 35/61 (57.4%)  36.69 s
+ppl-choices: A=-9.1716 B=-3.1173 C=-13.6808 D=-10.1929
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en06_r3.txt
+ppl: 13.5185  nll: 2.60406  next-token hits: 34/61 (55.7%)  32.19 s
+ppl-choices: A=-1.8917 B=-7.0110 C=-9.4425 D=-7.7214
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en07_r0.txt
+ppl: 22.8697  nll: 3.12981  next-token hits: 28/56 (50.0%)  29.91 s
+ppl-choices: A=-0.7499 B=-15.2047 C=-16.9229 D=-16.0607
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en07_r1.txt
+ppl: 22.0025  nll: 3.09116  next-token hits: 28/56 (50.0%)  28.71 s
+ppl-choices: A=-13.4996 B=-16.2334 C=-18.5392 D=-6.2487
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en07_r2.txt
+ppl: 23.3614  nll: 3.15109  next-token hits: 30/56 (53.6%)  28.68 s
+ppl-choices: A=-10.5704 B=-14.4361 C=-5.3255 D=-15.8810
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en07_r3.txt
+ppl: 23.5907  nll: 3.16085  next-token hits: 28/56 (50.0%)  29.88 s
+ppl-choices: A=-7.7860 B=-3.6270 C=-16.7561 D=-13.8502
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en08_r0.txt
+ppl: 12.4214  nll: 2.51942  next-token hits: 32/60 (53.3%)  30.42 s
+ppl-choices: A=-13.6173 B=-16.7937 C=-8.7782 D=-19.0809
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en08_r1.txt
+ppl: 13.3121  nll: 2.58867  next-token hits: 31/60 (51.7%)  30.36 s
+ppl-choices: A=-13.6351 B=-8.3761 C=-19.0923 D=-18.3368
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en08_r2.txt
+ppl: 12.1166  nll: 2.49458  next-token hits: 32/60 (53.3%)  29.76 s
+ppl-choices: A=-3.1999 B=-12.7029 C=-14.6236 D=-13.5900
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/en08_r3.txt
+ppl: 12.7515  nll: 2.54565  next-token hits: 33/60 (55.0%)  29.49 s
+ppl-choices: A=-8.0188 B=-11.2546 C=-13.0687 D=-5.8432
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg01_r0.txt
+ppl: 21.3934  nll: 3.06308  next-token hits: 45/88 (51.1%)  33.15 s
+ppl-choices: A=-0.8464 B=-7.9634 C=-9.3204 D=-9.7498
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg01_r1.txt
+ppl: 24.6607  nll: 3.20521  next-token hits: 44/88 (50.0%)  33.08 s
+ppl-choices: A=-0.4196 B=-11.5752 C=-16.6710 D=-11.8626
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg01_r2.txt
+ppl: 26.1139  nll: 3.26247  next-token hits: 42/88 (47.7%)  34.43 s
+ppl-choices: A=-0.3363 B=-12.3664 C=-12.3924 D=-9.6294
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg01_r3.txt
+ppl: 22.5738  nll: 3.11679  next-token hits: 44/88 (50.0%)  33.20 s
+ppl-choices: A=-5.0927 B=-8.8530 C=-10.6431 D=-10.2873
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg02_r0.txt
+ppl: 50.5744  nll: 3.92345  next-token hits: 38/85 (44.7%)  33.31 s
+ppl-choices: A=-2.1994 B=-6.8088 C=-5.6083 D=-4.5159
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg02_r1.txt
+ppl: 54.1721  nll: 3.99217  next-token hits: 37/85 (43.5%)  32.24 s
+ppl-choices: A=-3.9868 B=-4.6462 C=-6.0919 D=-4.5976
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg02_r2.txt
+ppl: 50.2827  nll: 3.91766  next-token hits: 38/85 (44.7%)  32.25 s
+ppl-choices: A=-1.9161 B=-6.3806 C=-8.7393 D=-7.1769
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg02_r3.txt
+ppl: 49.3941  nll: 3.89983  next-token hits: 39/85 (45.9%)  34.67 s
+ppl-choices: A=-0.6732 B=-7.6950 C=-10.7129 D=-5.2315
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg03_r0.txt
+ppl: 25.6838  nll: 3.24586  next-token hits: 37/70 (52.9%)  31.32 s
+ppl-choices: A=-7.3759 B=-4.1484 C=-17.8059 D=-15.0366
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg03_r1.txt
+ppl: 27.5784  nll: 3.31703  next-token hits: 34/70 (48.6%)  30.66 s
+ppl-choices: A=-3.3888 B=-13.2526 C=-17.2609 D=-15.5289
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg03_r2.txt
+ppl: 26.4921  nll: 3.27685  next-token hits: 37/70 (52.9%)  30.58 s
+ppl-choices: A=-9.7104 B=-14.7266 C=-18.7937 D=-5.2429
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg03_r3.txt
+ppl: 26.1074  nll: 3.26222  next-token hits: 36/70 (51.4%)  30.43 s
+ppl-choices: A=-9.9278 B=-15.1013 C=-5.2105 D=-16.6285
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg04_r0.txt
+ppl: 72.1872  nll: 4.27926  next-token hits: 39/105 (37.1%)  34.86 s
+ppl-choices: A=-0.9130 B=-4.5826 C=-3.9297 D=-0.7836
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg04_r1.txt
+ppl: 64.0049  nll: 4.15896  next-token hits: 40/105 (38.1%)  35.52 s
+ppl-choices: A=-0.0648 B=-7.1726 C=-5.5947 D=-9.2889
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg04_r2.txt
+ppl: 65.6833  nll: 4.18484  next-token hits: 40/105 (38.1%)  34.74 s
+ppl-choices: A=-0.3617 B=-2.3996 C=-9.6165 D=-7.1254
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg04_r3.txt
+ppl: 71.8603  nll: 4.27472  next-token hits: 39/105 (37.1%)  34.47 s
+ppl-choices: A=-0.0078 B=-12.6002 C=-14.2843 D=-11.9788
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg05_r0.txt
+ppl: 57.6415  nll: 4.05424  next-token hits: 30/77 (39.0%)  31.29 s
+ppl-choices: A=-0.1862 B=-6.7782 C=-10.2980 D=-9.3102
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg05_r1.txt
+ppl: 64.4264  nll: 4.16552  next-token hits: 35/77 (45.5%)  32.29 s
+ppl-choices: A=-0.3700 B=-5.6158 C=-9.7036 D=-7.9669
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg05_r2.txt
+ppl: 56.9471  nll: 4.04212  next-token hits: 31/77 (40.3%)  32.74 s
+ppl-choices: A=-0.5815 B=-7.0709 C=-8.3921 D=-9.8777
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg05_r3.txt
+ppl: 60.4817  nll: 4.10234  next-token hits: 32/77 (41.6%)  32.30 s
+ppl-choices: A=-0.6293 B=-3.9201 C=-6.4629 D=-7.5988
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg06_r0.txt
+ppl: 29.7794  nll: 3.39382  next-token hits: 34/64 (53.1%)  30.22 s
+ppl-choices: A=-3.8794 B=-4.4734 C=-7.4460 D=-5.1433
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg06_r1.txt
+ppl: 30.1328  nll: 3.40561  next-token hits: 34/64 (53.1%)  30.10 s
+ppl-choices: A=-4.9121 B=-3.7548 C=-6.0735 D=-5.4994
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg06_r2.txt
+ppl: 28.5563  nll: 3.35188  next-token hits: 34/64 (53.1%)  30.13 s
+ppl-choices: A=-2.4672 B=-2.5786 C=-6.3355 D=-4.8102
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg06_r3.txt
+ppl: 32.2160  nll: 3.47246  next-token hits: 34/64 (53.1%)  29.45 s
+ppl-choices: A=-2.6931 B=-4.2283 C=-7.7616 D=-5.8087
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg07_r0.txt
+ppl: 67.5936  nll: 4.21351  next-token hits: 33/95 (34.7%)  35.81 s
+ppl-choices: A=-1.0215 B=-6.7458 C=-8.8988 D=-7.9428
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg07_r1.txt
+ppl: 76.1508  nll: 4.33272  next-token hits: 29/95 (30.5%)  34.62 s
+ppl-choices: A=-0.5713 B=-5.0515 C=-7.2177 D=-8.1902
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg07_r2.txt
+ppl: 77.9079  nll: 4.35553  next-token hits: 31/95 (32.6%)  33.51 s
+ppl-choices: A=-0.8304 B=-5.8514 C=-6.7479 D=-4.4522
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg07_r3.txt
+ppl: 75.7871  nll: 4.32793  next-token hits: 31/95 (32.6%)  33.81 s
+ppl-choices: A=-1.1344 B=-7.4333 C=-9.9262 D=-9.3739
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg08_r0.txt
+ppl: 28.9364  nll: 3.36510  next-token hits: 39/77 (50.6%)  33.29 s
+ppl-choices: A=-2.7850 B=-8.8610 C=-12.5764 D=-9.9555
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg08_r1.txt
+ppl: 28.0000  nll: 3.33220  next-token hits: 38/77 (49.4%)  31.52 s
+ppl-choices: A=-1.4572 B=-13.5701 C=-12.9029 D=-13.6856
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg08_r2.txt
+ppl: 27.5416  nll: 3.31570  next-token hits: 37/77 (48.1%)  32.16 s
+ppl-choices: A=-1.1940 B=-12.0175 C=-17.8182 D=-14.1752
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg08_r3.txt
+ppl: 28.6288  nll: 3.35441  next-token hits: 38/77 (49.4%)  30.91 s
+ppl-choices: A=-0.8370 B=-11.5710 C=-13.1308 D=-13.5504
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg09_r0.txt
+ppl: 37.3956  nll: 3.62155  next-token hits: 33/81 (40.7%)  32.46 s
+ppl-choices: A=-2.4336 B=-4.1633 C=-6.7288 D=-4.1591
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg09_r1.txt
+ppl: 38.7840  nll: 3.65801  next-token hits: 34/81 (42.0%)  32.53 s
+ppl-choices: A=-3.5559 B=-5.2734 C=-7.1175 D=-6.5825
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg09_r2.txt
+ppl: 38.7894  nll: 3.65815  next-token hits: 33/81 (40.7%)  31.96 s
+ppl-choices: A=-3.3260 B=-6.8395 C=-8.1907 D=-6.1552
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg09_r3.txt
+ppl: 38.4473  nll: 3.64929  next-token hits: 34/81 (42.0%)  32.63 s
+ppl-choices: A=-3.7094 B=-5.2556 C=-6.7852 D=-5.7162
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg10_r0.txt
+ppl: 31.7818  nll: 3.45889  next-token hits: 33/69 (47.8%)  31.62 s
+ppl-choices: A=-0.8402 B=-0.9579 C=-4.7129 D=-3.3603
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg10_r1.txt
+ppl: 29.9425  nll: 3.39928  next-token hits: 34/69 (49.3%)  31.88 s
+ppl-choices: A=-1.1660 B=-0.7816 C=-5.9009 D=-3.5489
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg10_r2.txt
+ppl: 29.6118  nll: 3.38817  next-token hits: 34/69 (49.3%)  31.51 s
+ppl-choices: A=-1.2605 B=-0.6955 C=-3.6946 D=-3.1229
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg10_r3.txt
+ppl: 29.6660  nll: 3.39000  next-token hits: 34/69 (49.3%)  30.66 s
+ppl-choices: A=-1.9097 B=-0.7940 C=-2.4064 D=-3.8600
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg11_r0.txt
+ppl: 43.2152  nll: 3.76619  next-token hits: 40/101 (39.6%)  34.10 s
+ppl-choices: A=-1.0342 B=-1.7781 C=-7.6074 D=-7.6701
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg11_r1.txt
+ppl: 36.9889  nll: 3.61062  next-token hits: 41/101 (40.6%)  37.56 s
+ppl-choices: A=-0.2533 B=-6.4996 C=-8.1769 D=-9.3651
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg11_r2.txt
+ppl: 39.7156  nll: 3.68174  next-token hits: 41/101 (40.6%)  33.93 s
+ppl-choices: A=-1.3554 B=-5.5739 C=-7.5891 D=-3.9317
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg11_r3.txt
+ppl: 40.9524  nll: 3.71241  next-token hits: 38/101 (37.6%)  34.01 s
+ppl-choices: A=-1.1400 B=-6.8228 C=-3.5069 D=-10.3099
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg12_r0.txt
+ppl: 30.3766  nll: 3.41367  next-token hits: 37/79 (46.8%)  31.62 s
+ppl-choices: A=-1.0380 B=-7.4273 C=-11.5796 D=-10.9249
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg12_r1.txt
+ppl: 25.3471  nll: 3.23266  next-token hits: 36/79 (45.6%)  32.30 s
+ppl-choices: A=-1.5534 B=-11.6724 C=-12.1185 D=-6.6690
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg12_r2.txt
+ppl: 27.8361  nll: 3.32633  next-token hits: 36/79 (45.6%)  32.13 s
+ppl-choices: A=-1.7206 B=-9.1111 C=-7.9818 D=-9.6497
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hg12_r3.txt
+ppl: 26.3794  nll: 3.27258  next-token hits: 38/79 (48.1%)  33.90 s
+ppl-choices: A=-4.9772 B=-4.1307 C=-12.0956 D=-10.6788
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi01_r0.txt
+ppl: 11.7443  nll: 2.46337  next-token hits: 36/75 (48.0%)  30.68 s
+ppl-choices: A=-5.4840 B=-1.7324 C=-13.1738 D=-9.9418
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi01_r1.txt
+ppl: 13.8846  nll: 2.63078  next-token hits: 37/75 (49.3%)  30.88 s
+ppl-choices: A=-1.2455 B=-10.7470 C=-13.8722 D=-10.7557
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi01_r2.txt
+ppl: 11.5465  nll: 2.44638  next-token hits: 39/76 (51.3%)  30.50 s
+ppl-choices: A=-8.3341 B=-12.7622 C=-11.0025 D=-4.7596
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi01_r3.txt
+ppl: 10.3161  nll: 2.33371  next-token hits: 41/76 (53.9%)  30.74 s
+ppl-choices: A=-8.8679 B=-12.1702 C=-3.6497 D=-13.7686
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi02_r0.txt
+ppl: 13.6355  nll: 2.61267  next-token hits: 40/71 (56.3%)  30.54 s
+ppl-choices: A=-0.5884 B=-1.9192 C=-4.6759 D=-5.3866
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi02_r1.txt
+ppl: 13.3705  nll: 2.59305  next-token hits: 39/71 (54.9%)  30.62 s
+ppl-choices: A=-0.7535 B=-1.8065 C=-7.4665 D=-6.6169
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi02_r2.txt
+ppl: 14.8724  nll: 2.69951  next-token hits: 36/71 (50.7%)  31.61 s
+ppl-choices: A=-0.1594 B=-5.0506 C=-6.3691 D=-5.5515
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi02_r3.txt
+ppl: 13.4982  nll: 2.60255  next-token hits: 38/71 (53.5%)  30.54 s
+ppl-choices: A=-1.6225 B=-4.4970 C=-3.0141 D=-5.6587
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi03_r0.txt
+ppl: 8.7929  nll: 2.17394  next-token hits: 46/73 (63.0%)  30.41 s
+ppl-choices: A=-0.0048 B=-11.6571 C=-13.7670 D=-13.8757
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi03_r1.txt
+ppl: 10.8664  nll: 2.38567  next-token hits: 43/73 (58.9%)  30.72 s
+ppl-choices: A=-8.6228 B=-10.2147 C=-13.0629 D=-0.0684
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi03_r2.txt
+ppl: 11.9230  nll: 2.47847  next-token hits: 42/73 (57.5%)  31.55 s
+ppl-choices: A=-7.2510 B=-8.9858 C=-0.0478 D=-12.0475
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi03_r3.txt
+ppl: 9.4620  nll: 2.24728  next-token hits: 45/73 (61.6%)  30.85 s
+ppl-choices: A=-6.2525 B=-0.0197 C=-12.4435 D=-11.0725
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi04_r0.txt
+ppl: 9.3696  nll: 2.23747  next-token hits: 47/73 (64.4%)  30.59 s
+ppl-choices: A=-3.4449 B=-3.4818 C=-7.1452 D=-5.0133
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi04_r1.txt
+ppl: 9.8944  nll: 2.29197  next-token hits: 47/73 (64.4%)  31.56 s
+ppl-choices: A=-2.7794 B=-9.3346 C=-5.7314 D=-9.9106
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi04_r2.txt
+ppl: 8.7775  nll: 2.17219  next-token hits: 45/73 (61.6%)  31.75 s
+ppl-choices: A=-4.1604 B=-2.2166 C=-11.4651 D=-7.4009
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi04_r3.txt
+ppl: 9.8372  nll: 2.28617  next-token hits: 47/73 (64.4%)  31.39 s
+ppl-choices: A=-0.1593 B=-11.4011 C=-12.6916 D=-12.3360
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi05_r0.txt
+ppl: 18.6346  nll: 2.92502  next-token hits: 37/66 (56.1%)  30.29 s
+ppl-choices: A=-1.4535 B=-1.5693 C=-3.7112 D=-2.5991
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi05_r1.txt
+ppl: 19.7615  nll: 2.98374  next-token hits: 37/66 (56.1%)  30.60 s
+ppl-choices: A=-3.3764 B=-2.2812 C=-2.6711 D=-3.0772
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi05_r2.txt
+ppl: 19.5262  nll: 2.97175  next-token hits: 36/66 (54.5%)  30.02 s
+ppl-choices: A=-0.9207 B=-2.5944 C=-2.6745 D=-3.7693
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi05_r3.txt
+ppl: 20.6843  nll: 3.02937  next-token hits: 36/66 (54.5%)  30.20 s
+ppl-choices: A=-1.1567 B=-1.2836 C=-5.7366 D=-3.3124
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi06_r0.txt
+ppl: 18.2826  nll: 2.90595  next-token hits: 34/72 (47.2%)  30.08 s
+ppl-choices: A=-1.5110 B=-3.7180 C=-4.6628 D=-2.2595
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi06_r1.txt
+ppl: 18.2816  nll: 2.90589  next-token hits: 34/72 (47.2%)  30.31 s
+ppl-choices: A=-0.6826 B=-4.5056 C=-5.6283 D=-4.4081
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi06_r2.txt
+ppl: 17.4329  nll: 2.85836  next-token hits: 35/73 (47.9%)  30.34 s
+ppl-choices: A=-2.2712 B=-4.0350 C=-5.1064 D=-3.2095
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi06_r3.txt
+ppl: 18.6930  nll: 2.92815  next-token hits: 35/72 (48.6%)  31.11 s
+ppl-choices: A=-0.7115 B=-3.8764 C=-6.1729 D=-3.9341
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi07_r0.txt
+ppl: 13.2958  nll: 2.58745  next-token hits: 42/80 (52.5%)  33.21 s
+ppl-choices: A=-0.4862 B=-9.8716 C=-9.7420 D=-11.1958
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi07_r1.txt
+ppl: 11.4927  nll: 2.44171  next-token hits: 45/80 (56.2%)  31.11 s
+ppl-choices: A=-3.8953 B=-2.5540 C=-9.8573 D=-1.1830
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi07_r2.txt
+ppl: 13.5161  nll: 2.60388  next-token hits: 41/80 (51.2%)  31.66 s
+ppl-choices: A=-0.2951 B=-8.1315 C=-4.8927 D=-8.7326
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi07_r3.txt
+ppl: 12.9869  nll: 2.56394  next-token hits: 46/80 (57.5%)  32.12 s
+ppl-choices: A=-2.2807 B=-1.1626 C=-8.2217 D=-2.7571
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi08_r0.txt
+ppl: 14.7934  nll: 2.69418  next-token hits: 40/82 (48.8%)  32.39 s
+ppl-choices: A=-4.9718 B=-6.7592 C=-6.6941 D=-0.0342
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi08_r1.txt
+ppl: 13.0808  nll: 2.57115  next-token hits: 42/82 (51.2%)  32.27 s
+ppl-choices: A=-3.8681 B=-5.4466 C=-0.0885 D=-7.0950
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi08_r2.txt
+ppl: 12.2834  nll: 2.50825  next-token hits: 44/82 (53.7%)  32.00 s
+ppl-choices: A=-4.5073 B=-0.0698 C=-9.1367 D=-6.5705
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi08_r3.txt
+ppl: 14.0749  nll: 2.64439  next-token hits: 42/82 (51.2%)  31.85 s
+ppl-choices: A=-0.0242 B=-7.7041 C=-9.8017 D=-8.4162
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi09_r0.txt
+ppl: 16.2602  nll: 2.78872  next-token hits: 40/74 (54.1%)  31.31 s
+ppl-choices: A=-0.8420 B=-2.7804 C=-10.4060 D=-9.4347
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi09_r1.txt
+ppl: 18.9182  nll: 2.94013  next-token hits: 39/73 (53.4%)  31.43 s
+ppl-choices: A=-0.0350 B=-10.5829 C=-12.9401 D=-13.4593
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi09_r2.txt
+ppl: 17.9438  nll: 2.88725  next-token hits: 40/74 (54.1%)  31.66 s
+ppl-choices: A=-0.7775 B=-6.7468 C=-9.4877 D=-2.3728
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi09_r3.txt
+ppl: 18.7191  nll: 2.92954  next-token hits: 39/73 (53.4%)  31.26 s
+ppl-choices: A=-2.9547 B=-6.6877 C=-1.9717 D=-8.5840
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi10_r0.txt
+ppl: 12.8880  nll: 2.55629  next-token hits: 45/88 (51.1%)  35.90 s
+ppl-choices: A=-8.4735 B=-13.7219 C=-16.2758 D=-0.0062
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi10_r1.txt
+ppl: 12.2734  nll: 2.50743  next-token hits: 46/88 (52.3%)  33.77 s
+ppl-choices: A=-6.9824 B=-10.7198 C=-0.0322 D=-13.2086
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi10_r2.txt
+ppl: 10.5067  nll: 2.35202  next-token hits: 47/88 (53.4%)  32.38 s
+ppl-choices: A=-6.5183 B=-0.0076 C=-14.6142 D=-13.2127
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi10_r3.txt
+ppl: 9.8717  nll: 2.28967  next-token hits: 47/89 (52.8%)  32.93 s
+ppl-choices: A=-0.0060 B=-14.6242 C=-16.4209 D=-15.4367
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi11_r0.txt
+ppl: 10.6761  nll: 2.36801  next-token hits: 46/75 (61.3%)  31.86 s
+ppl-choices: A=-3.5963 B=-6.1857 C=-4.5224 D=-8.9524
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi11_r1.txt
+ppl: 10.8190  nll: 2.38131  next-token hits: 44/75 (58.7%)  31.40 s
+ppl-choices: A=-4.9694 B=-2.0106 C=-9.5313 D=-3.7240
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi11_r2.txt
+ppl: 10.5567  nll: 2.35676  next-token hits: 46/75 (61.3%)  31.21 s
+ppl-choices: A=-0.9165 B=-5.4788 C=-6.2009 D=-6.7536
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi11_r3.txt
+ppl: 11.9941  nll: 2.48441  next-token hits: 43/75 (57.3%)  31.57 s
+ppl-choices: A=-3.5637 B=-4.4688 C=-6.0876 D=-2.9673
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi12_r0.txt
+ppl: 24.0129  nll: 3.17859  next-token hits: 34/72 (47.2%)  32.07 s
+ppl-choices: A=-1.1311 B=-2.2880 C=-7.9228 D=-7.4676
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi12_r1.txt
+ppl: 22.0399  nll: 3.09285  next-token hits: 36/73 (49.3%)  30.91 s
+ppl-choices: A=-2.2246 B=-11.4142 C=-14.5428 D=-13.3935
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi12_r2.txt
+ppl: 25.5428  nll: 3.24035  next-token hits: 33/72 (45.8%)  30.89 s
+ppl-choices: A=-0.9483 B=-9.8311 C=-13.5100 D=-10.6112
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi12_r3.txt
+ppl: 25.6549  nll: 3.24473  next-token hits: 33/73 (45.2%)  31.86 s
+ppl-choices: A=-1.3250 B=-9.7936 C=-6.5393 D=-9.9196
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi13_r0.txt
+ppl: 9.2863  nll: 2.22854  next-token hits: 54/92 (58.7%)  32.93 s
+ppl-choices: A=-6.0264 B=-0.0044 C=-13.4872 D=-11.7435
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi13_r1.txt
+ppl: 9.2142  nll: 2.22075  next-token hits: 53/92 (57.6%)  32.50 s
+ppl-choices: A=-0.0003 B=-14.6230 C=-15.8550 D=-16.1901
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi13_r2.txt
+ppl: 9.1644  nll: 2.21532  next-token hits: 52/92 (56.5%)  32.63 s
+ppl-choices: A=-8.6405 B=-6.9583 C=-14.6973 D=-0.0015
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi13_r3.txt
+ppl: 9.7271  nll: 2.27491  next-token hits: 54/92 (58.7%)  32.50 s
+ppl-choices: A=-4.5966 B=-11.5655 C=-0.0120 D=-14.0295
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi14_r0.txt
+ppl: 8.8282  nll: 2.17795  next-token hits: 56/88 (63.6%)  33.01 s
+ppl-choices: A=-2.1395 B=-7.6287 C=-7.8487 D=-8.0608
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi14_r1.txt
+ppl: 8.0009  nll: 2.07956  next-token hits: 52/88 (59.1%)  33.46 s
+ppl-choices: A=-3.2368 B=-6.5288 C=-9.7004 D=-8.1669
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi14_r2.txt
+ppl: 8.1478  nll: 2.09775  next-token hits: 56/88 (63.6%)  33.42 s
+ppl-choices: A=-2.2384 B=-7.6159 C=-8.3413 D=-8.5445
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi14_r3.txt
+ppl: 8.7169  nll: 2.16526  next-token hits: 52/88 (59.1%)  32.40 s
+ppl-choices: A=-5.0338 B=-4.8981 C=-9.5644 D=-6.4545
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi15_r0.txt
+ppl: 13.8788  nll: 2.63036  next-token hits: 54/106 (50.9%)  33.98 s
+ppl-choices: A=-0.2520 B=-2.6270 C=-6.2507 D=-2.1337
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi15_r1.txt
+ppl: 15.3020  nll: 2.72798  next-token hits: 53/106 (50.0%)  33.95 s
+ppl-choices: A=-0.0290 B=-3.8800 C=-5.4778 D=-9.9530
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi15_r2.txt
+ppl: 13.9341  nll: 2.63434  next-token hits: 57/106 (53.8%)  34.69 s
+ppl-choices: A=-0.0012 B=-10.4383 C=-14.8879 D=-14.4399
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi15_r3.txt
+ppl: 13.7517  nll: 2.62116  next-token hits: 58/107 (54.2%)  36.88 s
+ppl-choices: A=-0.0433 B=-11.0698 C=-12.4803 D=-12.2236
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi16_r0.txt
+ppl: 16.4172  nll: 2.79833  next-token hits: 39/66 (59.1%)  33.50 s
+ppl-choices: A=-1.4108 B=-2.0172 C=-4.4058 D=-3.0335
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi16_r1.txt
+ppl: 16.0107  nll: 2.77325  next-token hits: 38/66 (57.6%)  36.91 s
+ppl-choices: A=-0.8557 B=-2.1631 C=-3.4432 D=-3.2237
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi16_r2.txt
+ppl: 16.6221  nll: 2.81074  next-token hits: 38/66 (57.6%)  30.49 s
+ppl-choices: A=-1.9447 B=-2.0021 C=-2.8975 D=-3.2718
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi16_r3.txt
+ppl: 16.6154  nll: 2.81033  next-token hits: 38/66 (57.6%)  30.43 s
+ppl-choices: A=-1.5501 B=-1.2677 C=-4.2550 D=-2.9573
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi17_r0.txt
+ppl: 15.7573  nll: 2.75730  next-token hits: 35/72 (48.6%)  31.02 s
+ppl-choices: A=-0.1050 B=-5.5345 C=-7.4060 D=-6.8833
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi17_r1.txt
+ppl: 15.8448  nll: 2.76284  next-token hits: 34/72 (47.2%)  30.59 s
+ppl-choices: A=-0.1070 B=-6.8008 C=-6.8888 D=-6.4480
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi17_r2.txt
+ppl: 15.6275  nll: 2.74903  next-token hits: 36/72 (50.0%)  30.58 s
+ppl-choices: A=-0.1415 B=-6.2478 C=-6.3704 D=-7.5316
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi17_r3.txt
+ppl: 15.4511  nll: 2.73768  next-token hits: 34/72 (47.2%)  31.60 s
+ppl-choices: A=-0.4406 B=-3.4163 C=-2.2187 D=-5.9598
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi18_r0.txt
+ppl: 13.8527  nll: 2.62848  next-token hits: 61/118 (51.7%)  36.04 s
+ppl-choices: A=-2.8238 B=-0.2036 C=-11.6035 D=-10.2082
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi18_r1.txt
+ppl: 16.3281  nll: 2.79289  next-token hits: 57/118 (48.3%)  35.51 s
+ppl-choices: A=-0.0160 B=-14.4181 C=-17.8307 D=-14.8872
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi18_r2.txt
+ppl: 14.9344  nll: 2.70367  next-token hits: 62/118 (52.5%)  35.54 s
+ppl-choices: A=-6.1954 B=-11.6006 C=-14.4883 D=-0.1363
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi18_r3.txt
+ppl: 15.8717  nll: 2.76454  next-token hits: 59/118 (50.0%)  35.68 s
+ppl-choices: A=-8.0770 B=-10.9114 C=-1.3996 D=-12.9516
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi19_r0.txt
+ppl: 15.5462  nll: 2.74381  next-token hits: 44/82 (53.7%)  31.97 s
+ppl-choices: A=-4.8355 B=-8.9557 C=-0.1097 D=-10.4949
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi19_r1.txt
+ppl: 14.5435  nll: 2.67715  next-token hits: 43/82 (52.4%)  31.91 s
+ppl-choices: A=-1.9354 B=-0.2824 C=-9.3454 D=-8.6867
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi19_r2.txt
+ppl: 15.7347  nll: 2.75587  next-token hits: 43/82 (52.4%)  32.54 s
+ppl-choices: A=-0.0025 B=-11.3603 C=-14.5766 D=-13.3141
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi19_r3.txt
+ppl: 15.1846  nll: 2.72028  next-token hits: 46/82 (56.1%)  32.28 s
+ppl-choices: A=-0.1762 B=-8.5270 C=-10.8170 D=-1.9940
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi20_r0.txt
+ppl: 14.3912  nll: 2.66662  next-token hits: 38/71 (53.5%)  35.30 s
+ppl-choices: A=-2.6754 B=-2.8769 C=-5.2789 D=-0.5357
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi20_r1.txt
+ppl: 14.8575  nll: 2.69851  next-token hits: 38/71 (53.5%)  34.69 s
+ppl-choices: A=-2.2607 B=-5.1616 C=-1.0670 D=-7.2624
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi20_r2.txt
+ppl: 14.5551  nll: 2.67794  next-token hits: 39/71 (54.9%)  32.34 s
+ppl-choices: A=-1.9547 B=-0.9876 C=-5.9441 D=-3.3587
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+ppl-file: p1/mcq_20261218_003742/hi20_r3.txt
+ppl: 13.9758  nll: 2.63733  next-token hits: 38/71 (53.5%)  31.98 s
+ppl-choices: A=-0.8533 B=-4.7555 C=-5.3019 D=-5.4826
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted
+EXIT=0

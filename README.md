@@ -141,19 +141,52 @@ A few more things from the same traces:
 
 ### 7. Quality baseline
 
-40 multiple-choice questions ([`eval/mcq.jsonl`](eval/mcq.jsonl)), scored by the probability the
-model gives each letter ([`scripts/eval_mcq.sh`](scripts/eval_mcq.sh), [`analysis/score_mcq.py`](analysis/score_mcq.py)).
+40 school-level multiple-choice questions ([`eval/mcq.jsonl`](eval/mcq.jsonl)), scored by the
+probability the model gives each letter ([`scripts/eval_mcq.sh`](scripts/eval_mcq.sh),
+[`analysis/score_mcq.py`](analysis/score_mcq.py)). No text is generated, so the score doesn't
+depend on sampling.
 
-| | Questions | Correct |
-|---|---|---|
-| English | 8 | 7 (88%) |
-| Hindi | 20 | 12 (60%) |
-| Hinglish | 12 | 5 (42%) |
+The first run had a problem: the model picked "A" 25 times out of 40, although the right answers
+are spread evenly, and 15 of its 16 wrong answers were "A". When it wasn't sure in Hindi, it fell
+back to the first option. So every question was asked again four times, with the options shifted
+one place each time, and the probabilities averaged per option. That cancels any preference for a
+position.
 
-Read the Hindi and Hinglish numbers with care: the model picked "A" 25 times out of 40 although the
-right answers are spread evenly, and 15 of its 16 wrong answers are "A". When it isn't sure in Hindi,
-it falls back to the first option. This run is the reference point for comparing lower-bit models on
-the exact same questions. A version that rotates the option order to cancel the bias is next.
+| | Questions | First run | **Rotated (bias removed)** |
+|---|---|---|---|
+| English | 8 | 7 (88%) | **8 (100%)** |
+| Hindi | 20 | 12 (60%) | **14 (70%)** |
+| Hinglish | 12 | 5 (42%) | **9 (75%)** |
+| Picks per letter (right: 10/10/10/10) | | A 25, B 7, C 3, D 5 | A 10, B 12, C 8, D 10 |
+
+On easy questions the model is perfect in English and loses about a quarter of them in Hindi and
+Hinglish. On Hinglish it also wins by small margins (the right letter gets 0.34 probability on
+average), so that's where a lower-bit model will show damage first. The rotated run is the
+baseline for everything that follows.
+
+### 8. Which low-bit formats are fast on this CPU
+
+Lower-bit experts only help if the CPU can still decode them quickly. Some newer llama.cpp formats
+(the "IQ" family) unpack weights through a lookup table, which is known to be slow on some ARM chips.
+So before building a low-bit version of the big model, I converted a small dense model (LFM2-350M,
+fits in RAM, no streaming) to each format and timed it on the phone
+([`scripts/format_speed.sh`](scripts/format_speed.sh), [details](results/experiments/format_speed_20261218_020434)).
+
+| Format | Bits per weight | Decode speed | vs Q4_0 |
+|---|---|---|---|
+| Q4_K | 4.5 | 42.3 tok/s | **110%** |
+| Q4_0 (what the model uses now) | 4.5 | 38.4 tok/s | 100% |
+| Q2_K | 2.56 | 35.6 tok/s | 93% |
+| IQ4_XS | 4.25 | 35.3 tok/s | 92% |
+| Q3_K | 3.44 | 32.4 tok/s | 84% |
+| IQ2_S | 2.5 | 23.4 tok/s | 61% |
+| IQ3_XXS | 3.06 | 18.4 tok/s | 48% |
+| IQ3_S | 3.44 | 12.8 tok/s | **33%** |
+
+On this Cortex-A76 the IQ3 formats are two to three times slower than Q4_0. IQ3_S is often
+recommended as the best quality for its size, but here it would cost more compute than it saves in
+flash reads. The K formats keep their speed: Q3_K loses 16%, Q2_K only 7%. So the low-bit experts
+for this phone will be Q3_K (and maybe Q2_K for experts that are rarely used), not IQ.
 
 ### Smaller things
 
@@ -198,7 +231,7 @@ The core mask in `scripts/bench.sh` (`c0` = cores 6 and 7) is for the Helio G95.
 
 | Folder | What's in it |
 |---|---|
-| [`scripts/`](scripts) | `setup_check.sh` checks the phone and installs the engine · `bench.sh` runs the benchmark (`TRACE=1` also records routing) · `eval_mcq.sh` quality test · `monitor.sh` live view |
+| [`scripts/`](scripts) | `setup_check.sh` checks the phone and installs the engine · `bench.sh` runs the benchmark (`TRACE=1` also records routing) · `eval_mcq.sh` quality test (`ROTATE=1` cancels position bias) · `format_speed.sh` speed of each quantization format · `monitor.sh` live view |
 | [`analysis/`](analysis) | `summarize.py` turns logs into tables · `cache_sim.py` replays a routing trace through LRU, LFU and Belady caches · `score_mcq.py` scores the quality test |
 | [`prompts/`](prompts) | the test prompts, including the same five questions in English, Hindi and Hinglish |
 | [`eval/`](eval) | 40 multiple-choice and 15 open questions (Hindi, Hinglish, English) for checking answer quality |
@@ -207,10 +240,8 @@ The core mask in `scripts/bench.sh` (`c0` = cores 6 and 7) is for the Helio G95.
 
 ## What's next
 
-- Lower-bit experts (about 3 bits instead of 4), so roughly 30% more of them fit in the same cache,
-  with the importance matrix calibrated on Hindi and Hinglish as well as English
-- Measure how fast the low-bit formats (IQ3, IQ2, Q3_K) decode on this CPU before committing to one
-- The quality test with rotated option order
+- Lower-bit experts in Q3_K (about 30% more of them fit in the same cache), with the importance
+  matrix calibrated on Hindi and Hinglish as well as English, then the same speed and quality tests
 - Try a file layout that keeps a layer's experts together, to get closer to the sequential read speed
 - A small offline Hindi chat demo on a faster model
 

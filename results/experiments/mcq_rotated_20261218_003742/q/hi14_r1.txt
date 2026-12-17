@@ -1,0 +1,13 @@
+<|im_start|>user
+अगर आज सोमवार है, तो दो दिन बाद कौन सा दिन होगा?
+
+(A) गुरुवार
+(B) बुधवार
+(C) शुक्रवार
+(D) मंगलवार
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

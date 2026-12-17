@@ -1,0 +1,13 @@
+<|im_start|>user
+"आसमान से गिरा, खजूर में अटका" मुहावरे का अर्थ क्या है?
+
+(A) बहुत खुश होना
+(B) एक मुसीबत से निकलकर दूसरी में फँसना
+(C) ऊँचाई से डरना
+(D) पेड़ पर चढ़ना
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

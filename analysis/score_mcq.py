@@ -7,6 +7,11 @@
 The model's pick is the letter with the highest log-probability. Also reports the
 average probability given to the right letter, which moves before accuracy does
 and is the better number for spotting a small loss in quality.
+
+If the run was made with ROTATE=1, each question was asked 4 times with the options
+shifted. Every option then sits once in every position, so a preference for a
+position (like "always A") cancels out: the probabilities are mapped back to the
+original options and averaged over the 4 rotations before picking.
 """
 import json
 import math
@@ -32,12 +37,21 @@ def load(run_dir):
             cur = m.group(1)
         elif (m := CHOICES.match(line)) and cur:
             scores[cur] = {k: float(v) for k, v in (kv.split("=") for kv in m.group(1).split())}
-    rows = []
-    for qid, s in scores.items():
-        q = answers[qid]
+    mfile = Path(run_dir) / "mapping.json"
+    mapping = json.loads(mfile.read_text()) if mfile.exists() else {}
+    probs = defaultdict(lambda: defaultdict(list))     # question -> original letter -> [p per rotation]
+    for name, s in scores.items():
         z = sum(math.exp(v) for v in s.values())
+        shown_to_orig = mapping.get(name, {k: k for k in s})
+        qid = name.split("_r")[0]
+        for shown, lp in s.items():
+            probs[qid][shown_to_orig[shown]].append(math.exp(lp) / z)
+    rows = []
+    for qid, per in probs.items():
+        q = answers[qid]
+        avg = {k: sum(v) / len(v) for k, v in per.items()}
         rows.append({"id": qid, "lang": q["lang"], "cat": q["cat"], "answer": q["answer"],
-                     "pick": max(s, key=s.get), "p_right": math.exp(s[q["answer"]]) / z})
+                     "pick": max(avg, key=avg.get), "p_right": avg[q["answer"]]})
     return rows
 
 

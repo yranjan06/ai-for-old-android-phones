@@ -1,0 +1,13 @@
+<|im_start|>user
+एक घंटे में कितने मिनट होते हैं?
+
+(A) 30
+(B) 24
+(C) 60
+(D) 100
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(
