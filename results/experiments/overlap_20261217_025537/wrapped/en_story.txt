@@ -1,0 +1,5 @@
+<|im_start|>user
+Write a short story about a small robot who learns to cook dinner for an old man.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>

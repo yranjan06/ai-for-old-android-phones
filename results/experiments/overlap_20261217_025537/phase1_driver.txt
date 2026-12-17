@@ -1,0 +1,6 @@
+=== Phase 1 run 20261217_025537 ===
+CONFIGS=[stream1500ov] PROMPTS=[en_fridge en_story hi_monsoon hinglish_budget code_palindrome] RUNS=1 MAX_TEMP=36.0 DRY=0
+
+Checklist (phone): airplane mode ON, baaki apps band, screen unlocked/stay-awake, phone thanda.
+
+[1/5] stream1500ov__en_fridge__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)

@@ -1,0 +1,12 @@
+=== Phase 1 run 20261216_143328 ===
+CONFIGS=[stream2107 stream0] PROMPTS=[hi_monsoon] RUNS=1 MAX_TEMP=36.0 DRY=1
+
+Checklist (phone): airplane mode ON, baaki apps band, screen unlocked/stay-awake, phone thanda.
+
+[DRY] adb shell mkdir -p /data/local/tmp/bmoe/p1
+[1/2] stream2107__hi_monsoon__r1  (n=256, timeout=900s)
+[DRY] adb shell 'cd /data/local/tmp/bmoe && pr="$(cat p1/hi_monsoon.txt; echo x)"; pr="${pr%x}"; LD_LIBRARY_PATH=. taskset c0 timeout 900 ./bmoe-cli -m LFM2.5-8B-A1B-Q4_0.gguf --threads 2 --moe-stream --cache-mb 2107 --dense-weights pinned --cache-pin-fit -n 256 --csv p1/stream2107__hi_monsoon__r1.csv -p "$pr"; echo EXIT=$?'
+[2/2] stream0__hi_monsoon__r1  (n=64, timeout=900s)
+[DRY] adb shell 'cd /data/local/tmp/bmoe && pr="$(cat p1/hi_monsoon.txt; echo x)"; pr="${pr%x}"; LD_LIBRARY_PATH=. taskset c0 timeout 900 ./bmoe-cli -m LFM2.5-8B-A1B-Q4_0.gguf --threads 2 --moe-stream --cache-mb 0 --dense-weights pinned -n 64 --csv p1/stream0__hi_monsoon__r1.csv -p "$pr"; echo EXIT=$?'
+
+=== Done. Summary: python3 ~/moe/phase1_summary.py ~/moe/results/phase1_20261216_143328 ===

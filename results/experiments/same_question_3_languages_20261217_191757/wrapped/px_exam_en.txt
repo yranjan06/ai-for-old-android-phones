@@ -1,0 +1,5 @@
+<|im_start|>user
+Give a student four tips to prepare for exams, and explain each tip briefly.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>

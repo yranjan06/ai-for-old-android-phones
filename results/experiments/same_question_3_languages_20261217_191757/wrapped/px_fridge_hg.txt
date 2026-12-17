@@ -1,0 +1,5 @@
+<|im_start|>user
+Fridge khane ko thanda kaise rakhta hai? Simple shabdon mein step by step samjhao.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>

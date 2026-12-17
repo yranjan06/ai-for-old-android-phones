@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# Live view of a benchmark while it runs. Read-only: it never starts, changes or
+# deletes anything on the phone.
+#
+#   bash scripts/monitor.sh              # refresh every 10 s, Ctrl+C to quit
+#   INTERVAL=20 HOURS=12 bash scripts/monitor.sh
+#
+# One adb call per refresh: ps, /proc/<pid>/io, /proc/meminfo, cpufreq,
+# dumpsys battery and the tail of the live output file.
+
+INTERVAL="${INTERVAL:-10}"
+HOURS="${HOURS:-6}"                  # show result folders touched in the last N hours
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PDIR="${PDIR:-/data/local/tmp/bmoe}/p1"
+prev_rb=""; prev_t=""; prev_pid=""
+
+phone_snapshot() {
+  adb shell '
+    p=$(pidof bmoe-cli)
+    echo "pid=$p"
+    if [ -n "$p" ]; then
+      set -- $(ps -o ETIME=,%CPU=,RSS= -p $p); echo "etime=$1"; echo "cpu=$2"; echo "rss_kb=$3"
+      echo "read_bytes=$(awk "/^read_bytes/{print \$2}" /proc/$p/io)"
+    fi
+    awk "/^MemAvailable:/{print \"memavail_mib=\" int(\$2/1024)}" /proc/meminfo
+    echo "f_little=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq)"
+    echo "f_big=$(cat /sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq)"
+    dumpsys battery | awk -F": " "/ level:/{print \"bat=\" \$2} /temperature/{print \"temp=\" \$2/10}"
+    o=$(ls -t '"$PDIR"'/*.out 2>/dev/null | head -1); echo "outfile=${o##*/}"
+    echo "@@TAIL@@"
+    [ -n "$o" ] && tail -c 4000 $o
+  ' 2>/dev/null | tr -d '\r'
+}
+
+while :; do
+  NOW="$(date +%H:%M:%S)"; now_s=$(date +%s)
+  if [ "$(adb get-state 2>/dev/null | tr -d '\r')" = device ]; then SNAP="$(phone_snapshot)"; CONNECTED=1; else SNAP=""; CONNECTED=0; fi
+  KV="$(printf '%s\n' "$SNAP" | sed '/^@@TAIL@@$/,$d')"
+  TAIL="$(printf '%s\n' "$SNAP" | sed '1,/^@@TAIL@@$/d')"
+  get() { printf '%s\n' "$KV" | awk -F= -v k="$1" '$1 == k {sub(/^[^=]*=/, ""); print; exit}'; }
+  pid="$(get pid)"; rb="$(get read_bytes)"
+
+  # flash read rate = change in the process's read_bytes over the refresh interval
+  rate="-"
+  if [ -n "$pid" ] && [ "$pid" = "$prev_pid" ] && [ -n "$rb" ] && [ -n "$prev_rb" ] && [ "$now_s" -gt "$prev_t" ]; then
+    rate=$(( (rb - prev_rb) / 1048576 / (now_s - prev_t) ))
+  fi
+  prev_rb="$rb"; prev_t="$now_s"; prev_pid="$pid"
+
+  clear
+  echo "=== benchmark monitor  $NOW  (every ${INTERVAL}s, Ctrl+C to quit) ==="
+  if [ "$CONNECTED" != 1 ]; then
+    echo "!!! phone not connected. A running benchmark keeps going on the phone; plug the cable back in."
+  else
+    printf 'phone   %sC | battery %s%% | MemAvailable %s MiB | CPU clock: A55 %s MHz, A76 %s MHz\n' \
+      "$(get temp)" "$(get bat)" "$(get memavail_mib)" "$(( $(get f_little || echo 0) / 1000 ))" "$(( $(get f_big || echo 0) / 1000 ))"
+    if [ -n "$pid" ]; then
+      printf 'run     pid %s | running %s | CPU %s%% (200%% = both A76 busy) | RAM %s MiB | flash read %s MiB/s\n' \
+        "$pid" "$(get etime)" "$(get cpu)" "$(( $(get rss_kb || echo 0) / 1024 ))" "$rate"
+    else
+      echo "run     no bmoe-cli right now (between runs, or finished)"
+    fi
+  fi
+
+  of="$(get outfile)"
+  if [ -n "$of" ]; then
+    stage="loading model"
+    printf '%s\n' "$TAIL" | grep -q '^bmoe: expert' && stage="prefill / generating"
+    printf '%s\n' "$TAIL" | grep -q '^generation:' && stage="finished"
+    ans="$(printf '%s\n' "$TAIL" | awk '/^bmoe:/{b=""; next} /^generation:/{exit} {b=b $0 "\n"} END{printf "%s", b}')"
+    echo
+    echo "now     ${of%.out}  [$stage]  $(printf '%s' "$ans" | wc -m) characters so far"
+    if [ -n "$ans" ]; then
+      # sed counts UTF-8 characters; cut -c would split Devanagari letters (3 bytes each)
+      printf '%s\n' "$ans" | grep -v '^[[:space:]]*$' | tail -4 | sed -E 's/^(.{150}).*/\1/; s/^/  | /'
+    fi
+  fi
+
+  echo
+  printf '%-6s %-40s %7s %7s %6s  %s\n' "#" "config__prompt__run" "tok/s" "hit%" "wall" "status / temp"
+  DRVS="$(find "$ROOT"/results -maxdepth 3 -name phase1_driver.txt -mmin -$((HOURS * 60)) 2>/dev/null | sort)"
+  LAST="$(printf '%s\n' "$DRVS" | tail -1)"
+  for drv in $DRVS; do
+    awk -v folder="$(basename "$(dirname "$drv")")" -v live="$([ "$drv" = "$LAST" ] && echo 1 || echo 0)" '
+      /^CONFIGS=/ { cfg = $0 }
+      /^\[[0-9]+\/[0-9]+\]/ { s = $1; gsub(/[\[\]]/, "", s); split(s, a, "/"); idx = a[1]; N = a[2]; tag = $2; tok = "-"; hit = "-"; ex = ""; open = 1 }
+      /generation:/ { for (k = 1; k <= NF; k++) if ($k ~ /^\(/) { tok = $k; gsub(/\(/, "", tok) } }
+      /moe-cache: [0-9.]+% hit/ { hit = $2; gsub(/%/, "", hit) }
+      /EXIT=/ { ex = $1; gsub(/EXIT=/, "", ex) }
+      /\[SKIP\]/ { printf "%-6s %-40s %7s %7s %6s  %s\n", idx "/" N, tag, "-", "-", "-", "skipped (memory)"; open = 0; done++ }
+      /wall [0-9]+s/ { w = $2; gsub(/,/, "", w); t2 = $0; sub(/.*temp /, "", t2)
+        st = (ex == "0") ? "ok" : (ex == "" ? "FAIL" : "FAIL/timeout")
+        printf "%-6s %-40s %7s %7s %6s  %s  %s\n", idx "/" N, tag, tok, hit, w, st, t2; open = 0; done++ }
+      END { if (open) printf "%-6s %-40s %7s %7s %6s  %s\n", idx "/" N, tag, "...", "...", "", (live ? "<- running / waiting" : "unfinished (stopped)")
+            printf "       [%s: %d/%d done | %s]\n", folder, done, N, cfg }' "$drv"
+  done
+  echo
+  echo "Hit rate is the same every run for a given prompt (greedy decoding). tok/s varies with cores, heat and timing."
+  sleep "$INTERVAL"
+done

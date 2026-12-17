@@ -1,0 +1,24 @@
+=== Phase 1 run 20261216_145919 ===
+CONFIGS=[stream1000] PROMPTS=[hi_monsoon] RUNS=1 MAX_TEMP=36.0 DRY=0
+
+Checklist (phone): airplane mode ON, baaki apps band, screen unlocked/stay-awake, phone thanda.
+
+[1/1] stream1000__hi_monsoon__r1  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)
+  generation: 256 tokens, 0.975 s/token (1.026 tok/s)
+  moe-cache: 70.8% hit, resident 998.2 MiB
+  EXIT=0
+  wall 299s, temp 31.4C -> 31.8C
+
+=== Done. Summary: python3 ~/moe/phase1_summary.py ~/moe/results/phase1_20261216_145919 ===
+| config | prompt | runs | ok | tok/s | hit % | flash I/O s/tok | compute s/tok | MiB/tok read | TTFT s | load s | peak RSS MiB | temp after C |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| stream1000 | hi_monsoon | 1 | 1 | 1.03 | 70.8 | 0.624 | 0.216 | 143.7 | 47.6 | 29.5 | 3117 | 31.8 |
+
+**Config median (saare prompts):**
+
+| config | runs | tok/s | hit % | flash I/O s/tok | TTFT s |
+|---|---|---|---|---|---|
+| stream1000 | 1 | 1.03 | 70.8 | 0.624 | 47.6 |
+
+-> ~/moe/results/phase1_20261216_145919/results.csv
+-> ~/moe/results/phase1_20261216_145919/summary.md

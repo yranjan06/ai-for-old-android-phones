@@ -1,0 +1,5 @@
+<|im_start|>user
+Ek student ko exam ki taiyari ke liye chaar tips do, aur har tip ko thoda samjhao.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>

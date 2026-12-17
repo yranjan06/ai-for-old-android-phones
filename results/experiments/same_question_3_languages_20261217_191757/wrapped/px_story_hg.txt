@@ -1,0 +1,5 @@
+<|im_start|>user
+Ek chhote robot ke baare mein ek chhoti kahani likho, jo ek boodhe aadmi ke liye raat ka khana banana seekhta hai.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>

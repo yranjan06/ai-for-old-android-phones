@@ -1,0 +1,185 @@
+load_backend: loaded CPU backend from /data/local/tmp/bmoe/libggml-cpu-android_armv8.2_2.so
+<|im_start|>user
+Explain how a refrigerator keeps food cold, step by step, in simple words.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+llama_model_loader: loaded meta data with 39 key-value pairs and 256 tensors from LFM2.5-8B-A1B-Q4_0.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = lfm2moe
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Feb5E04Da4910Dd56D33F0Cd03747Ff298C1E801
+llama_model_loader: - kv   3:                         general.size_label str              = 32x959M
+llama_model_loader: - kv   4:                            general.license str              = other
+llama_model_loader: - kv   5:                       general.license.name str              = lfm1.0
+llama_model_loader: - kv   6:                       general.license.link str              = LICENSE
+llama_model_loader: - kv   7:                   general.base_model.count u32              = 1
+llama_model_loader: - kv   8:                  general.base_model.0.name str              = LFM2.5 8B A1B Base
+llama_model_loader: - kv   9:          general.base_model.0.organization str              = LiquidAI
+llama_model_loader: - kv  10:              general.base_model.0.repo_url str              = https://huggingface.co/LiquidAI/LFM2....
+llama_model_loader: - kv  11:                               general.tags arr[str,4]       = ["liquid", "lfm2.5", "edge", "text-ge...
+llama_model_loader: - kv  12:                          general.languages arr[str,9]       = ["en", "ar", "zh", "fr", "de", "ja", ...
+llama_model_loader: - kv  13:                        lfm2moe.block_count u32              = 24
+llama_model_loader: - kv  14:                     lfm2moe.context_length u32              = 128000
+llama_model_loader: - kv  15:                   lfm2moe.embedding_length u32              = 2048
+llama_model_loader: - kv  16:                lfm2moe.feed_forward_length u32              = 7168
+llama_model_loader: - kv  17:               lfm2moe.attention.head_count u32              = 32
+llama_model_loader: - kv  18:            lfm2moe.attention.head_count_kv arr[i32,24]      = [0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 8, 0, ...
+llama_model_loader: - kv  19:                     lfm2moe.rope.freq_base f32              = 5000000.000000
+llama_model_loader: - kv  20:   lfm2moe.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  21:                       lfm2moe.expert_count u32              = 32
+llama_model_loader: - kv  22:                  lfm2moe.expert_used_count u32              = 4
+llama_model_loader: - kv  23:         lfm2moe.expert_feed_forward_length u32              = 1792
+llama_model_loader: - kv  24:          lfm2moe.leading_dense_block_count u32              = 2
+llama_model_loader: - kv  25:                 lfm2moe.expert_gating_func u32              = 2
+llama_model_loader: - kv  26:                         lfm2moe.vocab_size u32              = 128000
+llama_model_loader: - kv  27:                  lfm2moe.shortconv.l_cache u32              = 3
+llama_model_loader: - kv  28:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  29:                         tokenizer.ggml.pre str              = lfm2
+llama_model_loader: - kv  30:                      tokenizer.ggml.tokens arr[str,128000]  = ["ĊĊĊĊĊĊĊĊĊĊ", "ĊĊĊĊĊ�...
+llama_model_loader: - kv  31:                  tokenizer.ggml.token_type arr[i32,128000]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  32:                      tokenizer.ggml.merges arr[str,293320]  = ["ĊĊĊĊĊĊĊĊĊ Ċ", "ĊĊĊĊĊ...
+llama_model_loader: - kv  33:                tokenizer.ggml.bos_token_id u32              = 124894
+llama_model_loader: - kv  34:                tokenizer.ggml.eos_token_id u32              = 124900
+llama_model_loader: - kv  35:            tokenizer.ggml.padding_token_id u32              = 124893
+llama_model_loader: - kv  36:                    tokenizer.chat_template str              = {{- bos_token -}}\n{%- set preserve_th...
+llama_model_loader: - kv  37:               general.quantization_version u32              = 2
+llama_model_loader: - kv  38:                          general.file_type u32              = 2
+llama_model_loader: - type  f32:  123 tensors
+llama_model_loader: - type q4_0:  132 tensors
+llama_model_loader: - type q6_K:    1 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_0
+print_info: file size   = 4.50 GiB (4.57 BPW) 
+load: 0 unused tokens
+load: printing all EOG tokens:
+load:   - 124895 ('<|endoftext|>')
+load:   - 124900 ('<|im_end|>')
+load: special tokens cache size = 124
+load: token to piece cache size = 0.7666 MB
+print_info: arch                  = lfm2moe
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 128000
+print_info: n_embd_inp            = 2048
+print_info: n_embd                = 2048
+print_info: n_embd_out            = 2048
+print_info: n_layer               = 24
+print_info: n_layer_all           = 24
+print_info: n_head                = 32
+print_info: n_head_kv             = [0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 8, 0, 0]
+print_info: n_rot                 = 64
+print_info: n_swa                 = 0
+print_info: is_swa_any            = 0
+print_info: non_causal_type       = 0
+print_info: n_embd_head_k         = 64
+print_info: n_embd_head_v         = 64
+print_info: n_gqa                 = [0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 4, 0, 0]
+print_info: n_embd_k_gqa          = [0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 512, 0, 0]
+print_info: n_embd_v_gqa          = [0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 0, 512, 0, 0, 512, 0, 0]
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-05
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 0.0e+00
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 7168
+print_info: n_expert              = 32
+print_info: n_expert_used         = 4
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 1
+print_info: pooling type          = -1
+print_info: rope type             = 2
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 5000000.0
+print_info: freq_scale_train      = 1
+print_info: n_ctx_orig_yarn       = 128000
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: model type            = 8B.A1B
+print_info: model params          = 8.47 B
+print_info: general.name          = Feb5E04Da4910Dd56D33F0Cd03747Ff298C1E801
+print_info: n_ff_exp              = 1792
+print_info: expert_gating_func    = sigmoid
+print_info: vocab type            = BPE
+print_info: n_vocab               = 128000
+print_info: n_merges              = 293320
+print_info: BOS token             = 124894 '<|startoftext|>'
+print_info: EOS token             = 124900 '<|im_end|>'
+print_info: EOT token             = 124900 '<|im_end|>'
+print_info: PAD token             = 124893 '<|pad|>'
+print_info: LF token              = 207 'Ċ'
+print_info: EOG token             = 124895 '<|endoftext|>'
+print_info: EOG token             = 124900 '<|im_end|>'
+print_info: max token length      = 386
+load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+load_tensors:   CPU_Mapped model buffer size =  4612.39 MiB
+.........................................................................
+bmoe: memory: phase=model-loaded process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=3227.508 compressed_or_swap_mib=0.000 system_available_mib=3489.223
+llama_init_from_model: enabling flash_attn since it is required for quantized V cache
+llama_context: constructing llama_context
+llama_context: n_seq_max             = 1
+llama_context: n_ctx                 = 2048
+llama_context: n_ctx_seq             = 2048
+llama_context: n_batch               = 2048
+llama_context: n_ubatch              = 2048
+llama_context: causal_attn           = 1
+llama_context: flash_attn            = enabled
+llama_context: kv_unified            = false
+llama_context: freq_base             = 5000000.0
+llama_context: freq_scale            = 1
+llama_context: n_rs_seq              = 0
+llama_context: n_outputs_max         = 128
+llama_context: n_outputs_max_per_seq = 1
+llama_context: n_ctx_seq (2048) < n_ctx_train (128000) -- the full capacity of the model will not be utilized
+llama_context:        CPU  output buffer size =     0.49 MiB
+llama_kv_cache:        CPU KV buffer size =    12.75 MiB
+llama_kv_cache: size =   12.75 MiB (  2048 cells,   6 layers,  1/1 seqs), K (q8_0):    6.38 MiB, V (q8_0):    6.38 MiB
+llama_kv_cache: n_rot_k = 64, n_embd_head_k_all = 64
+llama_kv_cache: n_rot_v = 64, n_embd_head_k_all = 64
+llama_memory_recurrent:        CPU RS buffer size =     0.28 MiB
+llama_memory_recurrent: size =    0.28 MiB (     1 cells,  24 layers,  1 seqs  0 rs_seq), R (f32):    0.28 MiB, S (f32):    0.00 MiB, P (f32):    0.00 MiB
+sched_reserve: reserving ...
+resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+resolve_fused_ops: fused DeepSeek V4 HC post enabled
+sched_reserve:        CPU compute buffer size =   256.10 MiB
+sched_reserve: graph: nodes = 1365, splits = 1, input objects = 4, input tensors = 12
+sched_reserve: reserve took 21.38 ms, sched copies = 1
+bmoe: dense-weights=pinned — 454 MiB in 190 pinned buffers
+bmoe: dense-weights=pinned — dropped 453 MiB of now-unused mmap pages
+bmoe: expert streaming ON  n_expert=32 o_direct=1 io_threads=4 cache=1000 MiB shards=1
+bmoe: page cache: the model files' read-ahead handed back (1 file(s))
+bmoe: memory: phase=session-ready process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=2275.320 compressed_or_swap_mib=3.711 system_available_mib=3089.418
+bmoe: expert cache pinned in RAM
+<think>
+The user asks: "Explain how a refrigerator keeps food cold, step by step, in simple words." This is a straightforward request, no disallowed content. Provide a simple step-by-step explanation. No extra formatting unless requested. Should not use markdown? The instruction says avoid using formatting unless explicitly asked. So plain text, maybe numbered steps. Provide simple language. No extra commentary. Provide answer.
+
+We need to ensure we follow style: simple words, step-by-step. Provide maybe 6-8 steps. No bold. Provide plain text.
+
+Let's produce:
+
+1. The fridge has a cooling system with a compressor, refrigerant, evaporator, condenser, etc.
+
+But keep simple: "First, the fridge turns on the compressor..." etc.
+
+Will do plain text, numbered list. Ensure no markdown. Provide answer.
+</think>
+1. The fridge’s cooling system has a small pump called the compressor.  
+2. The compressor pushes a special liquid called refrigerant through a sealed loop of pipes.  
+3. When the refrigerant moves through a coil on the inside of the fridge (the evaporator), it absorbs heat from the food and air inside. This makes the refrigerant warm up.  
+4. The now‑w
+
+generation: 256 tokens, 1.561 s/token (0.641 tok/s)
+compute: 30.5% CPU occupancy (0.9521 cpu-s/token over 2 threads), 0.02 major faults/token
+prefill: 29 tokens, 18.606 s (1.6 tok/s) | model load 30.157 s | TTFT 48.763 s
+mode: expert streaming, cache 1000 MiB, dense pinned
+moe-stream: read 58516.9 MiB (228.58 MiB/token), decode 1.561 s/token (compute 0.203 + cache mgmt 0.216 + flash I/O 1.141 s/token, 200 MiB/s)
+moe-cache: 54.9% hit, resident 998.2 MiB
+moe-cache: 10210 evictions, 9730 re-reads (38.0/token) — bytes the cache had already paid for once
+EXIT=0
+
+META wall_s=450 mem_before=4230 memavail_before=3189 temp_before=31.1 temp_after=31.3 thermal_before=0 thermal_after=0 config=stream1000 prompt=en_fridge run=1 n_predict=256

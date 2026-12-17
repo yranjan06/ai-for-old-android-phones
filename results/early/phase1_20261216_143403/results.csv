@@ -1,0 +1,2 @@
+config,prompt,run,exit,n_gen,tok_s,s_per_tok,prefill_tok,prefill_tok_s,load_s,ttft_s,hit_pct,resident_mib,read_mib_tok,compute_s,cache_mgmt_s,flash_io_s,flash_mib_s,rereads_tok,cpu_pct,major_faults_tok,peak_rss_mib,min_sys_avail_mib,wall_s,temp_before,temp_after,thermal_before,thermal_after,log
+adhoc,stream2107__hi_monsoon__r1,1,,,,,,,,,,,,,,,,,,,2555,3020,,,,,,stream2107__hi_monsoon__r1.log

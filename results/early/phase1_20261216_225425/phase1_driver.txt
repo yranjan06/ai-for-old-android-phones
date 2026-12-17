@@ -1,0 +1,7 @@
+=== Phase 1 run 20261216_225425 ===
+CONFIGS=[stream1500 stream1000 stream0] PROMPTS=[en_fridge en_story hi_monsoon hinglish_budget code_palindrome] RUNS=3 MAX_TEMP=36.0 DRY=0
+
+Checklist (phone): airplane mode ON, baaki apps band, screen unlocked/stay-awake, phone thanda.
+
+[1/45] stream1500__en_fridge__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+[STOP] phone pe bmoe-cli pehle se chal raha hai (shayad doosre terminal se). Doosra run nahi chalaunga.

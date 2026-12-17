@@ -1,0 +1,11 @@
+=== Phase 1 run 20261217_024021 ===
+CONFIGS=[stream1000] PROMPTS=[en_fridge] RUNS=2 MAX_TEMP=36.0 DRY=0
+
+Checklist (phone): airplane mode ON, baaki apps band, screen unlocked/stay-awake, phone thanda.
+
+[1/2] stream1000__en_fridge__r1  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)
+  generation: 256 tokens, 1.561 s/token (0.641 tok/s)
+  moe-cache: 54.9% hit, resident 998.2 MiB
+  EXIT=0
+  wall 450s, temp 31.1C -> 31.3C
+[2/2] stream1000__en_fridge__r2  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)

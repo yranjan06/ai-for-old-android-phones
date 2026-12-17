@@ -1,0 +1,5 @@
+<|im_start|>user
+How does the monsoon come to India? Explain in detail in simple language.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>

@@ -1,0 +1,347 @@
+usage: ./bmoe-cli -m <model.gguf> [options]
+
+  -p, --prompt STR        prompt text
+      --progress          emit machine telemetry (one JSON line per token)
+      --describe-params   print every engine parameter (key, type, bounds, default, help) as
+                          JSON and exit: the schema a front-end renders its settings from
+      --show-config       print the resolved configuration (flags, env overrides and CLI
+                          defaults applied) as JSON with its validation result, and exit
+      --auto              resolve the streaming knobs from what this machine and this model
+                          report (the hardware planner). A knob you also pass by hand is left
+                          exactly as you set it, and nothing lossy is ever armed
+      --plan              print the plan, the fact behind each choice and the flags that
+                          reproduce it, then exit without loading the model (= --plan-only)
+      --plan-explain      with --auto: print the plan, then run it
+      --probe             --plan, plus the memory probe below
+      --no-probe-io       plan without the storage read probe (touches no drive)
+      --no-isolated-probes  probe compute devices in this process instead of a child each.
+                          The child exists so a driver that crashes or hangs costs the
+                          device, not the run
+      --probe-device D    internal: probe device D, print its facts, exit (the child above)
+      --probe-mem         measure how much memory this machine will let us KEEP, by holding
+                          it until the kernel takes some back. The one probe that puts a live
+                          machine under real pressure, so it is off unless asked
+      --session           keep the model loaded and serve JSON prompt requests from stdin
+      --csv PATH          also write per-token metrics as CSV
+      --routing-dir DIR   keep this model's recorded routing in DIR (one file per model,
+                          named by its content). A streamed run writes it; the next --auto
+                          plan of the same file sizes the cache on the hit rate it implies.
+                          With --auto, the first answer also measures the thread count and
+                          overlap, kept beside it; the next plan starts from the verdict
+      --route-trace PATH  diagnostics: write the per-step per-layer MoE routing trace
+                          (which experts each layer routed, their weight, cache state).
+                          Needs --moe-stream; costs speed — not for benchmark runs
+      --compute-trace PATH
+                          diagnostics: isolate and time EVERY graph node (per-op detail,
+                          major faults per node). Serializes the graph — proportions only
+      --compute-trace-layers PATH
+                          same trace at layer granularity: one barrier per layer, so
+                          coalescing and the expert prefetch survive and the numbers stay
+                          close to an untraced run. Rows aggregate per layer (op LAYER)
+      --io-trace PATH     diagnostics: one row per expert read — its (layer, expert,
+                          projection), size and latency. Needs --moe-stream; this is how a
+                          flash-bandwidth claim is checked against the reads that made it
+  -h, --help              show this text and exit
+      --version           print the engine version and exit
+
+  Perplexity (score a fixed text instead of generating):
+      --ppl FILE          measure teacher-forced perplexity of FILE instead of generating.
+                          Every cell scores the SAME fixed token sequence, so the number is
+                          a scale: comparing GENERATED text cannot price a lossy setting,
+                          because greedy output only moves when a perturbation happens to
+                          cross an argmax boundary, whatever its size
+      --ppl-skip N        leading tokens evaluated but not scored (default 8)
+      --ppl-step          score one token per decode, so a cache-dependent policy (dropping,
+                          substitution) is priced in the regime where it acts. A wide batch
+                          routes a layer before reading any of it, and finds almost nothing
+                          resident. Slower: one decode per token
+      --ppl-list FILE     score every text named in FILE (one path per line) in one session,
+                          so a benchmark of many short texts loads the model once
+      --ppl-choices A,B   after the text, report the log-probability of each choice's first
+                          token: the multiple-choice comparison, one pass per question
+
+  Model: The model file to run. A front-end with a model list chooses it there.
+  -m, --model PATH        The gguf to load. For a model split into shards, the first shard.
+
+  Generation: The answer and what it is computed with: its length, thinking, the context and the threads.
+  -n, --n-predict N       Tokens to generate per answer. (default 128)
+      --think | --no-think
+                          Render the chat template with reasoning enabled, so a reasoning model
+                          emits its thinking channel. Off (the default) suppresses reasoning at the
+                          source.
+  -c, --ctx-size N        Context size in tokens. The KV cache and the compute buffers are reserved
+                          for it, so a larger context takes RAM from the expert cache. (default
+                          2048)
+  -t, --threads N         Compute threads. (default 4)
+      --threads-batch N   Threads for prefill, which is compute-bound and scales with cores, while a
+                          streamed decode mostly waits on flash. 0 = the same as the compute
+                          threads. (default 0)
+      --trial-threads N[,M]
+                          EXPERIMENTAL: Decode thread counts to try against the compute threads on
+                          the first answer, one or two, comma-separated: decode windows alternate
+                          between them once the cache has settled, and one replaces the compute
+                          threads only if it decodes clearly faster. Changes no output; the plan
+                          sets it when the result is kept. (default )
+      --trial-window N    debug: Decoded tokens in each timed window of the knob measurement. Small
+                          values are for tests: a window of one token times one token's noise.
+                          (default 8)
+      --chatml            Wrap the prompt in the model family's own chat turn. A chat front-end
+                          always sets it; off sends the prompt as raw text.
+      --decide            With --session: accept decide requests (pick one of a list of choices from
+                          a single prefill, no decode).
+      --decide-prefix-cache auto|on|off
+                          With decide: keep the model state after a request's prefix and restore it
+                          when the next prefix extends it. auto turns it on where prefill cost
+                          scales with tokens. (default auto)
+
+  Sampling: Greedy and deterministic by default; a temperature above zero turns sampling on.
+      --temp F            Sampling temperature. 0 or below keeps greedy decoding (deterministic);
+                          above 0 enables the chain top-k -> top-p -> temperature. (default 0)
+      --top-k N           Top-k cutoff when sampling (0 disables the stage). (default 40)
+      --top-p F           Nucleus cutoff in (0, 1] when sampling. (default 0.95)
+      --seed N            RNG seed for sampling. 4294967295 draws a random seed per run. (default
+                          4294967295)
+
+  Expert streaming: How the routed experts are read from storage while a token is decoded.
+      --moe-stream        Stream only the routed experts per token from flash. Off, the engine is
+                          plain llama.cpp on mmap: a baseline, not this engine.
+      --io-threads N      Parallel expert-read lanes, including the calling thread. 1 is the serial
+                          baseline. (default 4)
+      --no-odirect        Turns off (on by default): Bypass the page cache for expert reads
+                          (O_DIRECT / FILE_FLAG_NO_BUFFERING).
+      --overlap           Overlap async expert reads with the FFN compute instead of blocking on
+                          them. Output is byte-identical. Needs the fork's expert-ready hook in this
+                          build.
+      --io-two-wave       EXPERIMENTAL: Publish a layer's first-projection reads before committing
+                          the rest, so the lanes start sooner. Needs overlap and the cache; pending
+                          the on-device A/B.
+      --trial-overlap     EXPERIMENTAL: Try the other overlap setting against this one on the first
+                          answer, in alternating decode windows, and keep it only if it decodes
+                          clearly faster. Changes no output; the plan sets it when the result is
+                          kept. Needs every layer on the host.
+      --release-mmap      Unmap the model file after load once nothing reads through it. On Windows
+                          a live mapping serialises the streamer's concurrent reads. Needs dense
+                          weights anon or pinned.
+
+  Prefill: How a prompt is computed: on which device, and how its experts are read.
+      --prefill-device D  EXPERIMENTAL: Run wide prefill graphs on this ggml device (e.g. HTP0,
+                          MTL0) while decode stays on the CPU. With streaming the experts reach it
+                          through a two-layer arena. Not with row streaming; with speculation, a
+                          verify narrower than --prefill-min-tokens. Empty is off. (default )
+      --prefill-best-effort
+                          EXPERIMENTAL: If the prefill device cannot be set up, run the prefill on
+                          the CPU instead of failing the load. --auto sets it when it chose the
+                          device itself.
+      --prefill-verify | --no-prefill-verify
+                          EXPERIMENTAL: Before keeping a prefill device, prefill a short fixed text
+                          on the CPU and on the device and keep the device only if it picks the same
+                          next token in nearly every position. Costs three short prefills at load.
+      --prefill-min-tokens N
+                          EXPERIMENTAL: Narrowest prefill piece sent to the prefill device; a
+                          shorter tail runs on the CPU. (default 32)
+      --prefill-slots N   EXPERIMENTAL: Layers of streamed experts the prefill device holds at once.
+                          2 reads a layer while the previous one computes; 1 waits for each layer
+                          and needs a layer less of memory. (default 2)
+      --prefill-slots-on-demand
+                          EXPERIMENTAL: Hold the prefill device's expert slots only during a prefill
+                          and give their memory to the expert cache the rest of the time. The cache
+                          keeps its full budget for decode; each prefill evicts what the slots need
+                          and sets them up again.
+      --prefill-loaders N
+                          EXPERIMENTAL: Threads that fill the prefill device's layer slots from
+                          flash, with streaming. Decode read lanes stay on the read-lane setting.
+                          (default 8)
+      --prefill-routed | --no-prefill-routed
+                          EXPERIMENTAL: With a prefill device and streaming: read only the experts
+                          each graph routes to (predicted from the previous graph and completed at
+                          each routing node) instead of every expert of every layer. Output is
+                          identical either way.
+      --prefill-routed-full F
+                          EXPERIMENTAL: A layer routing more than this fraction of its experts gets
+                          the next layer read whole. In (0, 1]. (default 0.85)
+
+  Expert cache: The memory that keeps experts once read, so the next token need not read them again.
+      --device-cache-mb N
+                          EXPERIMENTAL: EXPERIMENTAL: Compute the streamed experts on the device the
+                          layers are on, from a cache of this many MiB in its memory. 0 is off.
+                          Needs the layers on that device and the experts kept on the host. (default
+                          0)
+      --expert-host-buffer DEVICE
+                          EXPERIMENTAL: EXPERIMENTAL: With a device expert cache over resident
+                          experts, keep a copy of the experts in this device's own host memory (its
+                          backend's), which it uploads from faster where it can lock it. Takes the
+                          experts' size in RAM again. Empty is off. (default )
+      --cache-mb N|auto   LRU expert cache budget in MiB, or auto to size it from the free RAM once
+                          at load. 0 turns the cache off. A budget below 1500 MiB is smaller than
+                          one token's working set and thrashes. (default 0)
+      --cache-floor-mb N  With the cache on auto: RAM to leave free for the rest of the system.
+                          (default 1536)
+      --cache-ceil-mb N   With the cache on auto: upper bound on the budget (0 = no cap). (default
+                          0)
+      --routing-record N  Keep the experts this model routes for its first N tokens, so the next
+                          --auto plan sizes the cache on the hit rate this model really gets.
+                          Changes no output. 0 is off. (default 256)
+      --record-unstreamed
+                          Also record the routing of a run that does not stream, at one barrier per
+                          MoE layer per token until the record is full. --auto sets it where a
+                          choice waits on that record.
+      --no-cache-pin      Turns off (on by default): Keep cached experts in RAM where the platform
+                          allows it, so the kernel cannot swap or compress them. Pinned memory is
+                          taken from everything else on the machine.
+      --no-cache-brake    Turns off (on by default): Halve the expert cache when the system starts
+                          taking it back mid-run: a stalled token, confirmed by cache pages no
+                          longer in RAM. It only shrinks, never under one token's working set, and
+                          does nothing where memory is not under pressure.
+      --cache-pin-fit     When the platform stops pinning the cache part way, shrink the budget to
+                          what it pinned instead of holding the rest as ordinary memory. Worth it
+                          where memory pressure compresses; --auto sets it when it sized the cache
+                          that way.
+
+  Memory and residency: Where the weights that are not experts live, and which devices hold layers.
+      --dense-weights mmap|warm|anon|pinned
+                          How the dense (non-expert) weights stay resident. mmap leaves them to the
+                          kernel; warm page-caches them at load (best when the model fits); anon
+                          reads them into our own buffers so a reclaim hits zram, not flash; pinned
+                          is anon in memory the kernel may not reclaim at all, where the platform
+                          has such a store (ahwb, its former name, is still accepted). (default
+                          anon) Deprecated alias: --no-warm-dense = mmap. Deprecated alias:
+                          --dense-odirect = anon.
+      --ubatch N          Widest graph computed at once (0 = as wide as the context). Compute
+                          buffers are reserved for it, so a smaller value hands RAM back to the
+                          expert cache at the cost of prefill speed; decode is unaffected. (default
+                          0)
+      --ctx-checkpoints N
+                          Copies of the context state that cannot be cut anywhere (a recurrent
+                          state, a sliding window), kept as llama.cpp's server keeps them. A
+                          follow-up whose prompt differs from the cached one inside that state
+                          restarts from the newest copy before the difference instead of from the
+                          beginning. Each takes memory; a model whose context cuts anywhere keeps
+                          none. 0 = off. (default 8)
+      --checkpoint-min-step N
+                          debug: Least distance between two context checkpoints inside one prompt
+                          prefilled in pieces. The end of every prompt gets one regardless. 0 = no
+                          minimum. (default 8192)
+      --row-stream        Serve dense tables the graph only gathers rows from (a token embedding)
+                          from flash instead of RAM. Which tables qualify comes from the graph, not
+                          a name list.
+      --row-stream-mb N   Resident window for row-streamed tables. (default 64)
+      --gpu-layers N      Layers stored on a compute device, counted from the top as llama.cpp fills
+                          them: their experts are resident there, not streamed. 0 keeps everything
+                          on the host. The hardware planner sets it from llama.cpp's own capacity
+                          fitter. (default 0)
+      --dense-on-device   EXPERIMENTAL: Put the dense weights on an accelerator that shares this
+                          host's memory, leaving the experts to the streamer. Measured to lose on a
+                          phone GPU; kept as a named lever.
+      --dense-mapped NAMES
+                          debug: Dense tensors left memory-mapped whatever --dense-weights says, by
+                          name, separated by ';': the tables the graph only gathers rows from, which
+                          the hardware planner priced as not worth a resident copy. Set by the
+                          planner; empty leaves the dense set whole. (default )
+      --tensor-overrides PATTERNS
+                          debug: The per-tensor placement llama.cpp's capacity fitter wrote: regex
+                          patterns over tensor names, separated by ';', each kept on the host. Set
+                          by the hardware planner; empty leaves every tensor where the layer count
+                          puts it. (default )
+      --device-split NAME:N,...
+                          debug: How many of the layers on devices each device takes, as NAME:LAYERS
+                          pairs separated by ',', in the order llama.cpp's capacity fitter listed
+                          the devices. Set by the hardware planner; empty leaves the split to
+                          llama.cpp, which divides by free memory. (default )
+      --device-list NAMES
+                          The devices llama.cpp may use, by name, separated by ','. Where two
+                          backends drive one card (CUDA and Vulkan, HIP and Vulkan), --auto lists
+                          the one it measured faster; empty leaves the choice to llama.cpp, which
+                          keeps the first registered. (default )
+      --devices auto|all|cpu
+                          Which compute devices llama.cpp may use. auto gives it all of them when a
+                          layer is placed on one and the CPU alone otherwise: a device left
+                          registered but unused still takes graph nodes, each one a boundary
+                          crossing. The prefill device is named separately and is not affected.
+                          (default auto)
+
+  Prefetch: Reading experts before a token asks for them.
+      --prefetch K        Speculatively read the experts the previous token routed at the next K
+                          layers. Needs the cache. 0 is off. (default 0)
+      --predict-prefetch  EXPERIMENTAL: Read the experts the next layer's gate predicts on this
+                          layer's input, and protect predicted residents from eviction. Needs the
+                          cache; excludes temporal prefetch.
+      --predict-spec-max N
+                          EXPERIMENTAL: Predicted misses per layer the predictive prefetch may read
+                          (0 = retention only). (default 2)
+
+  Speculative decoding: Drafting tokens and verifying them in one decode; greedy verification keeps the output identical.
+      --mtp | --ngram     Draft a continuation, then verify it in one wider decode. mtp uses the
+                          model's own prediction head (needs the nextn block); ngram looks the
+                          recent tokens up in the prompt and the answer. Needs greedy decoding.
+      --draft N           Tokens drafted per verify batch. (default 3)
+      --mtp-head PATH     MTP only: a GGUF holding the model's MTP head on its own (llama.cpp's
+                          converter writes one with --mtp), for a model file that ships without it.
+                          Empty uses the head inside the model. (default )
+      --mtp-head-on-devices
+                          MTP with a head file: load the head on the devices the model's layers are
+                          on, instead of the host. Set by the hardware planner where the device
+                          computes the experts faster and the head fits beside the expert cache,
+                          whose bytes it takes.
+      --mtp-p-min F       MTP only: stop drafting when the head's best candidate falls below this
+                          probability (0 = always draft the full width). (default 0)
+      --ngram-min-match N
+                          N-gram only: shortest run of matching tokens allowed to draft. (default 3)
+      --ngram-max-match N
+                          N-gram only: longest suffix considered when looking for a match. (default
+                          12)
+
+  Quality trades: Faster at the cost of a different reply: each of these changes the output.
+  -ctk, --cache-type-k TYPE
+                          LOSSY: Element type of the attention keys kept for the context, as
+                          llama.cpp's flag of the same name. q8_0, the default, halves the memory a
+                          long context takes against llama.cpp's f16, and q4_0 quarters it, at a
+                          cost in quality that grows as the bits shrink. That memory goes to the
+                          expert cache. f16 is lossless. (default q8_0)
+  -ctv, --cache-type-v TYPE
+                          LOSSY: Element type of the attention values kept for the context, as
+                          llama.cpp's flag of the same name. A quantized type needs flash attention,
+                          which llama.cpp uses where the backend has it; where it has not, the run
+                          falls back to f16. (default q8_0)
+      --n-expert-used N   LOSSY: Override the experts routed per token (top-k). Lower is faster but
+                          changes the output. 0 = the model's own value. (default 0)
+      --drop-cold-experts F
+                          LOSSY: Skip a routed expert that is a cache miss and carries less than F x
+                          (1/top-k) of the routing's weight. Cache-dependent: changes the output,
+                          not reproducibly. Needs the cache. 0 is off. (default 0)
+      --drop-no-renorm    debug: Turns off (on by default): Rescale the surviving weights after a
+                          drop so the routing keeps its mass.
+      --drop-in-prefill   debug: Drop during prefill too. Off by default: the cold cache makes it
+                          expensive.
+      --expert-substitute L
+                          EXPERIMENTAL: LOSSY: Before committing a decode routing, raise every
+                          resident expert's score by L x the token's score range and re-rank:
+                          near-ties resolve toward RAM. Needs the cache. 0 is off. (default 0)
+      --route-ahead N     EXPERIMENTAL: LOSSY: Commit decode routing to the prediction made N layers
+                          earlier in the same forward pass, so a prefetch can never miss. Changes
+                          the output. Excludes the prefetchers and speculation. 0 is off. (default
+                          0)
+      --gate-mirror auto|on|off
+                          EXPERIMENTAL: With route-ahead: score the prediction against an int8 copy
+                          of the router gates (a quarter of the bytes) instead of their own weights.
+                          auto times both on this machine at load and keeps the faster. (default
+                          auto)
+
+  Diagnostics: Tests, probes and A/B baselines; never a speed setting.
+      --decide-probe PATH
+                          EXPERIMENTAL: With decide: append per decision the experts each layer
+                          routed and the answer read at every layer's exit (JSONL).
+      --predict-log       debug: Measure how much of each layer's routing could be known a layer
+                          early. Changes nothing that is read, but costs a GEMV per layer: not a
+                          benchmark run.
+      --llama-debug       debug: Let llama.cpp's own DEBUG log lines through to stderr. Off, they
+                          are dropped: about 1200 lines per model load. For debugging llama.cpp, not
+                          the engine.
+      --load-all          debug: Read ALL experts each token: the full-sweep A/B baseline.
+      --force-cache       debug: Allow a cache budget in the pathological band below one token's
+                          working set.
+      --prefetch-sync     debug: Tests only: complete each speculative read on the eval thread
+                          before returning.
+
+  With --moe-stream and no --cache-mb, the cache is sized automatically (--cache-mb auto).
+  Env overrides (flag wins): BMOE_CACHE_MB, BMOE_IO_THREADS, BMOE_PROGRESS, BMOE_OVERLAP, BMOE_PREFETCH,
+  BMOE_N_EXPERT_USED, BMOE_PREDICT_LOG, BMOE_PREDICT_PREFETCH

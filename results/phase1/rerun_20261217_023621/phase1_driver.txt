@@ -1,0 +1,23 @@
+=== Phase 1 run 20261217_023621 ===
+CONFIGS=[stream0] PROMPTS=[en_story] RUNS=1 MAX_TEMP=36.0 DRY=0
+
+Checklist (phone): airplane mode ON, baaki apps band, screen unlocked/stay-awake, phone thanda.
+
+[1/1] stream0__en_story__r1  (n=64, timeout=900s, cache=0 MiB, need 1223 MiB free)
+  generation: 64 tokens, 2.614 s/token (0.383 tok/s)
+  EXIT=0
+  wall 219s, temp 30.8C -> 31.1C
+
+=== Done. Summary: python3 ~/moe/phase1_summary.py ~/moe/results/phase1_20261217_023621 ===
+| config | prompt | runs | ok | tok/s | hit % | flash I/O s/tok | compute s/tok | MiB/tok read | TTFT s | load s | peak RSS MiB | temp after C |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| stream0 | en_story | 1 | 1 | 0.38 | - | 2.404 | 0.210 | 520.8 | 45.8 | 29.2 | 2986 | 31.1 |
+
+**Config median (saare prompts):**
+
+| config | runs | tok/s | hit % | flash I/O s/tok | TTFT s |
+|---|---|---|---|---|---|
+| stream0 | 1 | 0.38 | - | 2.404 | 45.8 |
+
+-> ~/moe/results/phase1_20261217_023621/results.csv
+-> ~/moe/results/phase1_20261217_023621/summary.md

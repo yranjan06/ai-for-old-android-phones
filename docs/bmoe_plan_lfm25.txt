@@ -1,0 +1,53 @@
+load_backend: loaded CPU backend from /data/local/tmp/bmoe/libggml-cpu-android_armv8.2_2.so
+bmoe: memory: phase=auto-probe-begin process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=35.809 compressed_or_swap_mib=0.000 system_available_mib=3087.480
+bmoe: memory: phase=auto-hardware process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=35.809 compressed_or_swap_mib=0.000 system_available_mib=3087.480
+bmoe: memory: phase=auto-device-support process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=36.281 compressed_or_swap_mib=0.000 system_available_mib=3084.758
+bmoe: memory: phase=auto-bandwidth process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=37.012 compressed_or_swap_mib=0.000 system_available_mib=3068.691
+bmoe: memory: phase=auto-device-costs process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=37.012 compressed_or_swap_mib=0.000 system_available_mib=3068.691
+bmoe: memory: phase=auto-storage process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=37.211 compressed_or_swap_mib=0.000 system_available_mib=3080.625
+bmoe: memory: phase=auto-headroom process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=37.211 compressed_or_swap_mib=0.000 system_available_mib=3080.625
+bmoe: memory: phase=auto-probe-end process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=40.531 compressed_or_swap_mib=0.000 system_available_mib=3079.699
+plan: machine 8 cores, 3087 MiB available of 5591 MiB, 7 GiB/s on this model's matmul
+plan: storage: uncached reads in effect; 504 KiB: 1 lane 132 MiB/s 2 lanes 187 MiB/s 4 lanes 215 MiB/s; 2016 KiB: 1 lane 189 MiB/s 2 lanes 232 MiB/s 4 lanes 234 MiB/s; 8064 KiB: 1 lane 242 MiB/s 2 lanes 211 MiB/s 4 lanes 258 MiB/s; refault 10 MiB/s
+plan: device CPU (host): one token 7 GiB/s (same result), 128 tokens wide 9 GiB/s (same result); this model's layer: experts 6.0, dense 6.3 GiB/s; crossing 0 us
+plan: model lfm2moe, 32 experts top-4 over 22 of 24 blocks
+plan:   embedding      205 MiB,     205 MiB/token
+plan:   attention       33 MiB,      33 MiB/token
+plan:   dense-ffn       52 MiB,      52 MiB/token
+plan:   experts       4158 MiB,     519 MiB/token  (streamable)
+plan:   other          162 MiB,     162 MiB/token
+plan: regime experts-stream
+plan:   token cycle 519 MiB
+plan:   ubatch         0          [derived] a graph as wide as the context reserves 256 MiB of compute buffers, inside 10% of the 3087 MiB this process may hold: a prompt is computed in one pass
+plan:   placement      0 layers on devices [measured] the capacity fitter found a placement that is projected to fit; 22 of 22 MoE layers keep their experts on the host, host-resident 723 MiB, on devices 0 MiB, context 2048 (fitter's host breakdown: model 211, context 13, compute 256 MiB; file 4612, experts 4158)
+plan:   ctx-size       2048       [policy] the value this run was given, not a choice: the capacity fitter only picks a context when it is handed a zero and this planner always pins it, so nothing has weighed this number against what the memory it reserves would buy as expert cache
+plan:   regime         experts-stream [derived] on the host 4881 MiB (dense 723) against 2778 MiB usable, which is the 3087 MiB this process may hold (as reported available, unmeasured) less a 308 MiB margin (reclaimed into compressed RAM)
+plan:   extra-offload  none       [measured] 1 backends were registered and none of them offered a compute device beyond the host CPU, so there was nothing to consider past what the fitter placed
+plan:   experts        host       [derived] a streamed expert must live in a host buffer whose pointer we may rebind onto the file's native layout
+plan:   prefill-device off        [measured] no compute device beyond the host CPU was enumerated, so the prefill runs where the decode does
+plan:   dense-weights  pinned     [derived] anonymous memory here is reclaimed into compressed RAM, and the 454 MiB dense set fits whole in the 2831 MiB this process may hold reclaim-exempt (up to 2047 MiB per buffer)
+plan:   memory-ledger  2830 MiB   [derived] held 2830 of 2831 MiB holdable, of which locked 2561 MiB of 2831 MiB lockable: context and compute 269, dense 454 locked, expert cache 2107 locked
+plan:   storage-rate   234 MiB/s  [derived] this model's expert slice is 2016 KiB and at that request size this storage gives 234 MiB/s over 4 lanes: the expert lane is priced there, not at the storage's peak
+plan:   cache-floor    519 MiB    [derived] the engine's fixed cache guard (1500 MiB) is above this model's token cycle (519 MiB), so a budget between the two returns hits and needs force-cache to be accepted; the floor enforced here is the model's
+plan:   shared-memory  -          [derived] every device here reads the host's own memory, so moving a weight onto one frees nothing: the capacity tier is inert and only bandwidth was left to compare
+plan:   moe-stream     on         [derived] the experts do not fit but the dense set does
+plan:   cache-mb       2107       [derived] what the cache is worth out of 2778 MiB usable, ranked against the resident groups by seconds saved per byte of RAM, with what none of them wanted added: 2561 MiB committed in total, of which 2107 MiB is cache, over a floor of 519 MiB
+plan:   kv-budget      13 MiB     [measured] the context reserves 13 MiB on the host at K/V q8_0/q8_0 and its compute buffers another 256, against 2107 MiB left for the expert cache: the two come out of the same memory, and a shorter context is the caller's cheapest way to buy cache. The cache type is set by --cache-type-k / --cache-type-v, never by this plan: f16 is lossless, q8_0 (the default) halves the bytes
+plan:   io-threads     4          [measured] the highest measured rate for this model's 2016 KiB expert slice on this storage
+plan:   o-direct       on         [measured] uncached reads return correct bytes on this path
+plan:   release-mmap   off        [derived] this run keeps a live pointer into the mapping (a tied head, a draft block, or a dense policy that stays mapped), so the mapping cannot be released whatever the storage does
+plan:   lossy          off        [policy] no quality budget was given, and a policy that changes the output must never arm itself
+plan:   overlap        off        [unprobed] hiding compute behind the reads changes no output and has measured faster, but one machine is not a rule and nothing here predicts where it stops paying: pass --overlap
+plan:   cost 1249.1 ms/token predicted, 96934.6 ms/token with nothing resident
+plan:     embedding  pinned            205 MiB held,   31.87 ms/token  pinned: read whole, every token
+plan:     attention  pinned             33 MiB held,    5.27 ms/token  pinned: read whole, every token
+plan:     dense-ffn  pinned             52 MiB held,    8.23 ms/token  pinned: read whole, every token
+plan:     experts    expert-stream    2107 MiB held, 1178.46 ms/token  streamed with a 2107 MiB cache, 51% of the expert set; credited hit rate 51%, which is conservative on purpose and is the coefficient a run's own counters correct
+plan:     other      pinned            162 MiB held,   25.24 ms/token  pinned: read whole, every token
+plan:   memory held 2830 of 2831 MiB holdable, locked 2561 of 2831 MiB lockable
+plan:     context and compute     269 MiB  ordinary
+plan:     dense                   454 MiB  locked
+plan:     expert cache           2107 MiB  locked
+plan: reproduce with
+  bmoe-cli -m LFM2.5-8B-A1B-Q4_0.gguf --threads 2 --moe-stream --cache-mb 2107 --dense-weights pinned --cache-pin-fit
+EXIT=0

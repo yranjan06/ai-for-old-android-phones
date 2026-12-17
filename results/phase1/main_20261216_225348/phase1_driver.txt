@@ -1,0 +1,250 @@
+=== Phase 1 run 20261216_225348 ===
+CONFIGS=[stream1500 stream1000 stream0] PROMPTS=[en_fridge en_story hi_monsoon hinglish_budget code_palindrome] RUNS=3 MAX_TEMP=36.0 DRY=0
+
+Checklist (phone): airplane mode ON, baaki apps band, screen unlocked/stay-awake, phone thanda.
+
+[1/45] stream1500__en_fridge__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.996 s/token (1.004 tok/s)
+  moe-cache: 72.3% hit, resident 1494.3 MiB
+  EXIT=0
+  wall 317s, temp 34.7C -> 34.6C
+[2/45] stream1500__en_story__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.947 s/token (1.055 tok/s)
+  moe-cache: 72.9% hit, resident 1494.3 MiB
+  EXIT=0
+  wall 289s, temp 34.6C -> 34.3C
+[3/45] stream1500__hi_monsoon__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.698 s/token (1.432 tok/s)
+  moe-cache: 80.5% hit, resident 1494.3 MiB
+  EXIT=0
+  wall 230s, temp 34.3C -> 34.3C
+[4/45] stream1500__hinglish_budget__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.727 s/token (1.376 tok/s)
+  moe-cache: 79.9% hit, resident 1494.3 MiB
+  EXIT=0
+  wall 236s, temp 34.3C -> 34.7C
+[5/45] stream1500__code_palindrome__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 1.142 s/token (0.876 tok/s)
+  moe-cache: 71.9% hit, resident 1494.3 MiB
+  EXIT=0
+  wall 339s, temp 34.7C -> 36.4C
+[6/45] stream1000__en_fridge__r1  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)
+  cooldown: 36.4C > 36.0C, 30s wait...
+  cooldown: 36.7C > 36.0C, 30s wait...
+  cooldown: 36.7C > 36.0C, 30s wait...
+  cooldown: 36.4C > 36.0C, 30s wait...
+  cooldown: 36.4C > 36.0C, 30s wait...
+  [warn] per-token CSV pull nahi hua
+  wall 245s, temp 35.7C -> C
+[7/45] stream1000__en_story__r1  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)
+  memory gate: Free RAM  MiB < 2223 MiB, 30s wait... (phone pe apps band karo)
+  generation: 256 tokens, 1.507 s/token (0.664 tok/s)
+  moe-cache: 55.7% hit, resident 998.2 MiB
+  EXIT=0
+  wall 433s, temp 36.3C -> 33.9C
+[8/45] stream1000__hi_monsoon__r1  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)
+  generation: 256 tokens, 1.002 s/token (0.998 tok/s)
+  moe-cache: 70.8% hit, resident 998.2 MiB
+  EXIT=0
+  wall 308s, temp 33.9C -> 33.7C
+[9/45] stream1000__hinglish_budget__r1  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)
+  generation: 256 tokens, 1.044 s/token (0.958 tok/s)
+  moe-cache: 69.1% hit, resident 998.2 MiB
+  EXIT=0
+  wall 319s, temp 33.7C -> 33.6C
+[10/45] stream1000__code_palindrome__r1  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)
+  generation: 256 tokens, 1.443 s/token (0.693 tok/s)
+  moe-cache: 56.9% hit, resident 998.2 MiB
+  EXIT=0
+  wall 423s, temp 33.6C -> 32.6C
+[11/45] stream0__en_fridge__r1  (n=64, timeout=900s, cache=0 MiB, need 1223 MiB free)
+  generation: 64 tokens, 2.625 s/token (0.381 tok/s)
+  EXIT=0
+  wall 213s, temp 32.6C -> 32.8C
+[12/45] stream0__en_story__r1  (n=64, timeout=900s, cache=0 MiB, need 1223 MiB free)
+  [warn] per-token CSV pull nahi hua
+  wall 161s, temp 32.8C -> C
+[13/45] stream0__hi_monsoon__r1  (n=64, timeout=900s, cache=0 MiB, need 1223 MiB free)
+  memory gate: Free RAM  MiB < 1223 MiB, 30s wait... (phone pe apps band karo)
+  generation: 64 tokens, 2.526 s/token (0.396 tok/s)
+  EXIT=0
+  wall 209s, temp 33.0C -> 32.5C
+[14/45] stream0__hinglish_budget__r1  (n=64, timeout=900s, cache=0 MiB, need 1223 MiB free)
+  generation: 64 tokens, 2.524 s/token (0.396 tok/s)
+  EXIT=0
+  wall 211s, temp 32.5C -> 32.9C
+[15/45] stream0__code_palindrome__r1  (n=64, timeout=900s, cache=0 MiB, need 1223 MiB free)
+  generation: 64 tokens, 2.679 s/token (0.373 tok/s)
+  EXIT=0
+  wall 218s, temp 32.9C -> 32.9C
+[16/45] stream1500__en_fridge__r2  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.962 s/token (1.040 tok/s)
+  moe-cache: 72.3% hit, resident 1494.3 MiB
+  EXIT=0
+  wall 297s, temp 32.9C -> 32.7C
+[17/45] stream1500__en_story__r2  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.975 s/token (1.026 tok/s)
+  moe-cache: 72.9% hit, resident 1494.3 MiB
+  EXIT=0
+  wall 297s, temp 32.7C -> 33.0C
+[18/45] stream1500__hi_monsoon__r2  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.711 s/token (1.407 tok/s)
+  moe-cache: 80.5% hit, resident 1494.3 MiB
+  EXIT=0
+  wall 231s, temp 33.0C -> 32.8C
+[19/45] stream1500__hinglish_budget__r2  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.704 s/token (1.421 tok/s)
+  moe-cache: 79.9% hit, resident 1494.3 MiB
+  EXIT=0
+  wall 234s, temp 32.8C -> 32.6C
+[20/45] stream1500__code_palindrome__r2  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.977 s/token (1.024 tok/s)
+  moe-cache: 71.9% hit, resident 1494.3 MiB
+  EXIT=0
+  wall 299s, temp 32.6C -> 32.5C
+[21/45] stream1000__en_fridge__r2  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)
+  generation: 256 tokens, 1.493 s/token (0.670 tok/s)
+  moe-cache: 54.9% hit, resident 998.2 MiB
+  EXIT=0
+  wall 429s, temp 32.5C -> 32.0C
+[22/45] stream1000__en_story__r2  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)
+  generation: 256 tokens, 1.553 s/token (0.644 tok/s)
+  moe-cache: 55.7% hit, resident 998.2 MiB
+  EXIT=0
+  wall 449s, temp 32.0C -> 32.9C
+[23/45] stream1000__hi_monsoon__r2  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)
+  generation: 256 tokens, 0.981 s/token (1.019 tok/s)
+  moe-cache: 70.8% hit, resident 998.2 MiB
+  EXIT=0
+  wall 304s, temp 32.9C -> 32.5C
+[24/45] stream1000__hinglish_budget__r2  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)
+  generation: 256 tokens, 1.047 s/token (0.956 tok/s)
+  moe-cache: 69.1% hit, resident 998.2 MiB
+  EXIT=0
+  wall 319s, temp 32.5C -> 32.2C
+[25/45] stream1000__code_palindrome__r2  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)
+  generation: 256 tokens, 1.430 s/token (0.699 tok/s)
+  moe-cache: 56.9% hit, resident 998.2 MiB
+  EXIT=0
+  wall 420s, temp 32.2C -> 32.3C
+[26/45] stream0__en_fridge__r2  (n=64, timeout=900s, cache=0 MiB, need 1223 MiB free)
+  generation: 64 tokens, 2.568 s/token (0.389 tok/s)
+  EXIT=0
+  wall 207s, temp 32.3C -> 32.1C
+[27/45] stream0__en_story__r2  (n=64, timeout=900s, cache=0 MiB, need 1223 MiB free)
+  generation: 64 tokens, 2.561 s/token (0.391 tok/s)
+  EXIT=0
+  wall 211s, temp 32.1C -> 32.1C
+[28/45] stream0__hi_monsoon__r2  (n=64, timeout=900s, cache=0 MiB, need 1223 MiB free)
+  generation: 64 tokens, 2.475 s/token (0.404 tok/s)
+  EXIT=0
+  wall 204s, temp 32.1C -> 32.1C
+[29/45] stream0__hinglish_budget__r2  (n=64, timeout=900s, cache=0 MiB, need 1223 MiB free)
+  generation: 64 tokens, 2.552 s/token (0.392 tok/s)
+  EXIT=0
+  wall 208s, temp 32.1C -> 32.1C
+[30/45] stream0__code_palindrome__r2  (n=64, timeout=900s, cache=0 MiB, need 1223 MiB free)
+  generation: 64 tokens, 2.882 s/token (0.347 tok/s)
+  EXIT=0
+  wall 237s, temp 32.1C -> 32.0C
+[31/45] stream1500__en_fridge__r3  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 1.005 s/token (0.995 tok/s)
+  moe-cache: 72.3% hit, resident 1494.3 MiB
+  EXIT=0
+  wall 305s, temp 32.0C -> 31.9C
+[32/45] stream1500__en_story__r3  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.929 s/token (1.076 tok/s)
+  moe-cache: 72.9% hit, resident 1494.3 MiB
+  EXIT=0
+  wall 284s, temp 31.9C -> 31.8C
+[33/45] stream1500__hi_monsoon__r3  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.711 s/token (1.407 tok/s)
+  moe-cache: 80.5% hit, resident 1494.3 MiB
+  EXIT=0
+  wall 228s, temp 31.8C -> 32.1C
+[34/45] stream1500__hinglish_budget__r3  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.722 s/token (1.385 tok/s)
+  moe-cache: 79.9% hit, resident 1494.3 MiB
+  EXIT=0
+  wall 235s, temp 32.1C -> 32.1C
+[35/45] stream1500__code_palindrome__r3  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.970 s/token (1.031 tok/s)
+  moe-cache: 71.9% hit, resident 1494.3 MiB
+  EXIT=0
+  wall 302s, temp 32.1C -> 32.0C
+[36/45] stream1000__en_fridge__r3  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)
+  [warn] per-token CSV pull nahi hua
+  wall 370s, temp 32.0C -> C
+[37/45] stream1000__en_story__r3  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)
+  memory gate: Free RAM  MiB < 2223 MiB, 30s wait... (phone pe apps band karo)
+  generation: 256 tokens, 1.474 s/token (0.678 tok/s)
+  moe-cache: 55.7% hit, resident 998.2 MiB
+  EXIT=0
+  wall 425s, temp 31.7C -> 31.1C
+[38/45] stream1000__hi_monsoon__r3  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)
+  generation: 256 tokens, 1.080 s/token (0.926 tok/s)
+  moe-cache: 70.8% hit, resident 998.2 MiB
+  EXIT=0
+  wall 325s, temp 31.1C -> 31.7C
+[39/45] stream1000__hinglish_budget__r3  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)
+  generation: 256 tokens, 1.026 s/token (0.975 tok/s)
+  moe-cache: 69.1% hit, resident 998.2 MiB
+  EXIT=0
+  wall 310s, temp 31.7C -> 31.9C
+[40/45] stream1000__code_palindrome__r3  (n=256, timeout=1200s, cache=1000 MiB, need 2223 MiB free)
+  generation: 256 tokens, 1.439 s/token (0.695 tok/s)
+  moe-cache: 56.9% hit, resident 998.2 MiB
+  EXIT=0
+  wall 415s, temp 31.9C -> 31.7C
+[41/45] stream0__en_fridge__r3  (n=64, timeout=900s, cache=0 MiB, need 1223 MiB free)
+  generation: 64 tokens, 2.537 s/token (0.394 tok/s)
+  EXIT=0
+  wall 204s, temp 31.7C -> 31.6C
+[42/45] stream0__en_story__r3  (n=64, timeout=900s, cache=0 MiB, need 1223 MiB free)
+  generation: 64 tokens, 2.490 s/token (0.402 tok/s)
+  EXIT=0
+  wall 205s, temp 31.6C -> 31.5C
+[43/45] stream0__hi_monsoon__r3  (n=64, timeout=900s, cache=0 MiB, need 1223 MiB free)
+  generation: 64 tokens, 2.564 s/token (0.390 tok/s)
+  EXIT=0
+  wall 207s, temp 31.5C -> 31.5C
+[44/45] stream0__hinglish_budget__r3  (n=64, timeout=900s, cache=0 MiB, need 1223 MiB free)
+  generation: 64 tokens, 2.518 s/token (0.397 tok/s)
+  EXIT=0
+  wall 209s, temp 31.5C -> 31.4C
+[45/45] stream0__code_palindrome__r3  (n=64, timeout=900s, cache=0 MiB, need 1223 MiB free)
+  generation: 64 tokens, 2.541 s/token (0.393 tok/s)
+  EXIT=0
+  wall 211s, temp 31.4C -> 31.4C
+
+=== Done. Summary: python3 ~/moe/phase1_summary.py ~/moe/results/phase1_20261216_225348 ===
+| config | prompt | runs | ok | tok/s | hit % | flash I/O s/tok | compute s/tok | MiB/tok read | TTFT s | load s | peak RSS MiB | temp after C |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| stream0 | code_palindrome | 3 | 3 | 0.37 | - | 2.478 | 0.201 | 520.8 | 47.8 | 29.0 | 3158 | 32.0 |
+| stream0 | en_fridge | 3 | 3 | 0.39 | - | 2.366 | 0.194 | 520.8 | 42.3 | 26.5 | 3128 | 32.1 |
+| stream0 | en_story | 3 | 2 | 0.40 | - | 2.322 | 0.204 | 520.8 | 45.3 | 29.3 | 3033 | 31.8 |
+| stream0 | hi_monsoon | 3 | 3 | 0.40 | - | 2.340 | 0.192 | 520.8 | 44.7 | 27.7 | 2984 | 32.1 |
+| stream0 | hinglish_budget | 3 | 3 | 0.40 | - | 2.337 | 0.194 | 520.8 | 47.2 | 29.2 | 3233 | 32.1 |
+| stream1000 | code_palindrome | 3 | 3 | 0.69 | 56.9 | 1.036 | 0.195 | 217.6 | 51.4 | 30.9 | 3119 | 32.3 |
+| stream1000 | en_fridge | 3 | 1 | 0.67 | 54.9 | 1.086 | 0.197 | 228.6 | 45.0 | 26.5 | 3219 | 32.0 |
+| stream1000 | en_story | 3 | 3 | 0.66 | 55.7 | 1.094 | 0.208 | 224.3 | 46.9 | 27.3 | 3064 | 32.9 |
+| stream1000 | hi_monsoon | 3 | 3 | 1.00 | 70.8 | 0.660 | 0.199 | 143.7 | 49.9 | 30.8 | 2966 | 32.5 |
+| stream1000 | hinglish_budget | 3 | 3 | 0.96 | 69.1 | 0.699 | 0.198 | 152.2 | 49.8 | 26.0 | 3090 | 32.2 |
+| stream1500 | code_palindrome | 3 | 3 | 1.02 | 71.9 | 0.652 | 0.200 | 137.8 | 46.6 | 27.4 | 3061 | 32.5 |
+| stream1500 | en_fridge | 3 | 3 | 1.00 | 72.3 | 0.653 | 0.198 | 136.0 | 49.5 | 30.8 | 2994 | 32.7 |
+| stream1500 | en_story | 3 | 3 | 1.05 | 72.9 | 0.626 | 0.200 | 132.8 | 44.8 | 25.8 | 3235 | 33.0 |
+| stream1500 | hi_monsoon | 3 | 3 | 1.41 | 80.5 | 0.428 | 0.197 | 92.0 | 47.8 | 26.2 | 3163 | 32.8 |
+| stream1500 | hinglish_budget | 3 | 3 | 1.39 | 79.9 | 0.437 | 0.200 | 94.5 | 49.1 | 28.4 | 3117 | 32.6 |
+
+**Config median (saare prompts):**
+
+| config | runs | tok/s | hit % | flash I/O s/tok | TTFT s |
+|---|---|---|---|---|---|
+| stream0 | 15 | 0.39 | - | 2.347 | 44.9 |
+| stream1000 | 15 | 0.70 | 56.9 | 1.032 | 49.8 |
+| stream1500 | 15 | 1.05 | 72.9 | 0.626 | 47.8 |
+
+**Fail / timeout / crash (3):** stream0__en_story__r1.log, stream1000__en_fridge__r1.log, stream1000__en_fridge__r3.log
+
+-> ~/moe/results/phase1_20261216_225348/results.csv
+-> ~/moe/results/phase1_20261216_225348/summary.md

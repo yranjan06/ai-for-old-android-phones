@@ -1,0 +1,43 @@
+=== Phase 1 run 20261216_144257 ===
+CONFIGS=[stream1500] PROMPTS=[hi_monsoon] RUNS=1 MAX_TEMP=36.0 DRY=0
+
+Checklist (phone): airplane mode ON, baaki apps band, screen unlocked/stay-awake, phone thanda.
+
+[1/1] stream1500__hi_monsoon__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  memory gate: MemAvailable 2092 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2056 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2128 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2077 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2115 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2115 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2152 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2086 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2104 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2087 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 1998 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2050 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2014 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 1907 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2004 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 1940 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2345 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2375 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2383 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2442 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  [SKIP] 600s baad bhi MemAvailable 2572 MiB < 2723 MiB
+
+=== Done. Summary: python3 ~/moe/phase1_summary.py ~/moe/results/phase1_20261216_144257 ===
+| config | prompt | runs | ok | tok/s | hit % | flash I/O s/tok | compute s/tok | MiB/tok read | TTFT s | load s | peak RSS MiB | temp after C |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| stream1500 | hi_monsoon | 1 | 0 | - | - | - | - | - | - | - | - | - |
+
+**Config median (saare prompts):**
+
+| config | runs | tok/s | hit % | flash I/O s/tok | TTFT s |
+|---|---|---|---|---|---|
+| stream1500 | 1 | - | - | - | - |
+
+**Skipped, memory kam thi (1):** stream1500__hi_monsoon__r1.log
+
+-> ~/moe/results/phase1_20261216_144257/results.csv
+-> ~/moe/results/phase1_20261216_144257/summary.md

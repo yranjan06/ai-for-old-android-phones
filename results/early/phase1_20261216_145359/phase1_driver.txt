@@ -1,0 +1,15 @@
+=== Phase 1 run 20261216_145359 ===
+CONFIGS=[stream1500] PROMPTS=[hi_monsoon] RUNS=1 MAX_TEMP=36.0 DRY=0
+
+Checklist (phone): airplane mode ON, baaki apps band, screen unlocked/stay-awake, phone thanda.
+
+[1/1] stream1500__hi_monsoon__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  memory gate: MemAvailable 2564 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2346 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2245 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2300 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2340 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2343 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2190 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2198 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)
+  memory gate: MemAvailable 2250 MiB < 2723 MiB, 30s wait... (phone pe apps band karo)

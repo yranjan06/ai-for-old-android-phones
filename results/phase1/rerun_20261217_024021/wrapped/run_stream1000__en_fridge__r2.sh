@@ -1,0 +1,5 @@
+cd /data/local/tmp/bmoe || exit 1
+pr="$(cat p1/en_fridge.txt; echo x)"; pr="${pr%x}"
+LD_LIBRARY_PATH=. taskset c0 timeout 1200 ./bmoe-cli -m LFM2.5-8B-A1B-Q4_0.gguf --threads 2 --moe-stream --cache-mb 1000 --force-cache --dense-weights pinned --cache-pin-fit -n 256 --csv p1/20261217_024021_stream1000__en_fridge__r2.csv -p "$pr" > p1/20261217_024021_stream1000__en_fridge__r2.out 2>&1
+echo EXIT=$? >> p1/20261217_024021_stream1000__en_fridge__r2.out
+echo done > p1/20261217_024021_stream1000__en_fridge__r2.done

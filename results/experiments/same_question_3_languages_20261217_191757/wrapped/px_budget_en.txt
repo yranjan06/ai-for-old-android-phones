@@ -1,0 +1,5 @@
+<|im_start|>user
+I want to make a simple budget plan on a monthly salary of 20,000 rupees. Explain step by step for rent, food, travel and savings.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>

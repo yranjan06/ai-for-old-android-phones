@@ -1,0 +1,40 @@
+{"id": "hi01", "lang": "hi", "cat": "gk", "q": "भारत की राजधानी क्या है?", "choices": {"A": "मुंबई", "B": "नई दिल्ली", "C": "कोलकाता", "D": "चेन्नई"}, "answer": "B"}
+{"id": "hi02", "lang": "hi", "cat": "basic", "q": "एक सप्ताह में कितने दिन होते हैं?", "choices": {"A": "पाँच", "B": "छह", "C": "सात", "D": "आठ"}, "answer": "C"}
+{"id": "hi03", "lang": "hi", "cat": "science", "q": "पानी का रासायनिक सूत्र क्या है?", "choices": {"A": "H2O", "B": "CO2", "C": "O2", "D": "NaCl"}, "answer": "A"}
+{"id": "hi04", "lang": "hi", "cat": "science", "q": "सूर्य किस दिशा में उगता है?", "choices": {"A": "पश्चिम", "B": "उत्तर", "C": "दक्षिण", "D": "पूर्व"}, "answer": "D"}
+{"id": "hi05", "lang": "hi", "cat": "math", "q": "15 + 27 कितना होता है?", "choices": {"A": "42", "B": "32", "C": "52", "D": "41"}, "answer": "A"}
+{"id": "hi06", "lang": "hi", "cat": "gk", "q": "भारत का राष्ट्रीय पशु कौन सा है?", "choices": {"A": "शेर", "B": "हाथी", "C": "बाघ", "D": "मोर"}, "answer": "C"}
+{"id": "hi07", "lang": "hi", "cat": "language", "q": "\"पुस्तक\" का पर्यायवाची शब्द क्या है?", "choices": {"A": "किताब", "B": "कलम", "C": "कागज़", "D": "मेज़"}, "answer": "A"}
+{"id": "hi08", "lang": "hi", "cat": "science", "q": "पृथ्वी सूर्य का एक चक्कर लगभग कितने दिनों में लगाती है?", "choices": {"A": "30", "B": "100", "C": "24", "D": "365"}, "answer": "D"}
+{"id": "hi09", "lang": "hi", "cat": "language", "q": "\"गर्म\" का विलोम शब्द क्या है?", "choices": {"A": "तेज़", "B": "ठंडा", "C": "बड़ा", "D": "मीठा"}, "answer": "B"}
+{"id": "hi10", "lang": "hi", "cat": "science", "q": "मनुष्य के शरीर में रक्त को पंप करने वाला अंग कौन सा है?", "choices": {"A": "फेफड़े", "B": "यकृत", "C": "गुर्दा", "D": "हृदय"}, "answer": "D"}
+{"id": "hi11", "lang": "hi", "cat": "math", "q": "1 किलोग्राम में कितने ग्राम होते हैं?", "choices": {"A": "100", "B": "10", "C": "1000", "D": "10000"}, "answer": "C"}
+{"id": "hi12", "lang": "hi", "cat": "gk", "q": "ताजमहल किस शहर में स्थित है?", "choices": {"A": "आगरा", "B": "जयपुर", "C": "दिल्ली", "D": "लखनऊ"}, "answer": "A"}
+{"id": "hi13", "lang": "hi", "cat": "science", "q": "पौधे भोजन बनाने के लिए किस प्रक्रिया का उपयोग करते हैं?", "choices": {"A": "वाष्पीकरण", "B": "प्रकाश संश्लेषण", "C": "श्वसन", "D": "पाचन"}, "answer": "B"}
+{"id": "hi14", "lang": "hi", "cat": "reasoning", "q": "अगर आज सोमवार है, तो दो दिन बाद कौन सा दिन होगा?", "choices": {"A": "मंगलवार", "B": "गुरुवार", "C": "बुधवार", "D": "शुक्रवार"}, "answer": "C"}
+{"id": "hi15", "lang": "hi", "cat": "gk", "q": "भारत का राष्ट्रगान \"जन गण मन\" किसने लिखा?", "choices": {"A": "बंकिम चंद्र चट्टोपाध्याय", "B": "सुभाष चंद्र बोस", "C": "महात्मा गांधी", "D": "रवींद्रनाथ टैगोर"}, "answer": "D"}
+{"id": "hi16", "lang": "hi", "cat": "math", "q": "9 × 8 कितना होता है?", "choices": {"A": "64", "B": "72", "C": "81", "D": "63"}, "answer": "B"}
+{"id": "hi17", "lang": "hi", "cat": "science", "q": "इंद्रधनुष में कितने रंग होते हैं?", "choices": {"A": "सात", "B": "पाँच", "C": "छह", "D": "नौ"}, "answer": "A"}
+{"id": "hi18", "lang": "hi", "cat": "language", "q": "\"आसमान से गिरा, खजूर में अटका\" मुहावरे का अर्थ क्या है?", "choices": {"A": "बहुत खुश होना", "B": "एक मुसीबत से निकलकर दूसरी में फँसना", "C": "ऊँचाई से डरना", "D": "पेड़ पर चढ़ना"}, "answer": "B"}
+{"id": "hi19", "lang": "hi", "cat": "gk", "q": "भारत में सबसे लंबी नदी कौन सी मानी जाती है?", "choices": {"A": "यमुना", "B": "गोदावरी", "C": "गंगा", "D": "नर्मदा"}, "answer": "C"}
+{"id": "hi20", "lang": "hi", "cat": "basic", "q": "एक घंटे में कितने मिनट होते हैं?", "choices": {"A": "100", "B": "30", "C": "24", "D": "60"}, "answer": "D"}
+{"id": "hg01", "lang": "hinglish", "cat": "math", "q": "Agar ek shirt 500 rupaye ki hai aur us par 20% discount hai, toh price kitna hoga?", "choices": {"A": "400 rupaye", "B": "450 rupaye", "C": "480 rupaye", "D": "300 rupaye"}, "answer": "A"}
+{"id": "hg02", "lang": "hinglish", "cat": "math", "q": "Ek train 60 km/h ki speed se 3 ghante chalti hai. Woh kitni doori tay karegi?", "choices": {"A": "120 km", "B": "200 km", "C": "180 km", "D": "63 km"}, "answer": "C"}
+{"id": "hg03", "lang": "hinglish", "cat": "science", "q": "Kaunsa vitamin dhoop (sunlight) se milta hai?", "choices": {"A": "Vitamin C", "B": "Vitamin D", "C": "Vitamin A", "D": "Vitamin B12"}, "answer": "B"}
+{"id": "hg04", "lang": "hinglish", "cat": "daily", "q": "Phone ki battery jaldi khatam ho rahi ho toh sabse sahi kya hai?", "choices": {"A": "Phone ko fridge mein rakhna", "B": "Phone ko paani se saaf karna", "C": "Charger hamesha laga rehne dena", "D": "Brightness kam karna aur background apps band karna"}, "answer": "D"}
+{"id": "hg05", "lang": "hinglish", "cat": "safety", "q": "UPI payment ka PIN kisko batana chahiye?", "choices": {"A": "Bank se call karne wale ko", "B": "Dost ko", "C": "Kisi ko nahi", "D": "Delivery boy ko"}, "answer": "C"}
+{"id": "hg06", "lang": "hinglish", "cat": "basic", "q": "Ek dozen mein kitne items hote hain?", "choices": {"A": "10", "B": "20", "C": "6", "D": "12"}, "answer": "D"}
+{"id": "hg07", "lang": "hinglish", "cat": "health", "q": "Agar bukhaar 104°F ho aur 3 din se na utre, toh kya karna chahiye?", "choices": {"A": "Doctor ko dikhana", "B": "Kuch nahi karna", "C": "Sirf thanda paani peena", "D": "Gym jaana"}, "answer": "A"}
+{"id": "hg08", "lang": "hinglish", "cat": "gk", "q": "Diwali aam taur par kis mahine ke aas-paas aati hai?", "choices": {"A": "January–February", "B": "October–November", "C": "June–July", "D": "March–April"}, "answer": "B"}
+{"id": "hg09", "lang": "hinglish", "cat": "math", "q": "Tumhare paas 1000 rupaye hain aur tum 350 rupaye kharch karte ho. Kitne bache?", "choices": {"A": "750", "B": "550", "C": "650", "D": "600"}, "answer": "C"}
+{"id": "hg10", "lang": "hinglish", "cat": "gk", "q": "Cricket mein ek over mein kitni legal balls hoti hain?", "choices": {"A": "6", "B": "5", "C": "8", "D": "10"}, "answer": "A"}
+{"id": "hg11", "lang": "hinglish", "cat": "safety", "q": "Khana banane ke baad gas ka regulator band karna kyun zaroori hai?", "choices": {"A": "Khana garam rehta hai", "B": "Gas leak aur aag ka khatra kam hota hai", "C": "Bill zyada aata hai", "D": "Bartan saaf rehte hain"}, "answer": "B"}
+{"id": "hg12", "lang": "hinglish", "cat": "reasoning", "q": "Agar aaj 28 February 2027 hai, toh kal kaunsi date hogi?", "choices": {"A": "29 February", "B": "30 February", "C": "31 February", "D": "1 March"}, "answer": "D"}
+{"id": "en01", "lang": "en", "cat": "science", "q": "Which planet is known as the Red Planet?", "choices": {"A": "Venus", "B": "Mars", "C": "Jupiter", "D": "Saturn"}, "answer": "B"}
+{"id": "en02", "lang": "en", "cat": "math", "q": "What is 12 × 12?", "choices": {"A": "124", "B": "144", "C": "132", "D": "154"}, "answer": "B"}
+{"id": "en03", "lang": "en", "cat": "science", "q": "Which gas do humans need to breathe in to survive?", "choices": {"A": "Oxygen", "B": "Nitrogen", "C": "Carbon dioxide", "D": "Helium"}, "answer": "A"}
+{"id": "en04", "lang": "en", "cat": "gk", "q": "Which is the largest ocean on Earth?", "choices": {"A": "Atlantic", "B": "Indian", "C": "Arctic", "D": "Pacific"}, "answer": "D"}
+{"id": "en05", "lang": "en", "cat": "reasoning", "q": "All cats are animals. Tom is a cat. Therefore, Tom is:", "choices": {"A": "a plant", "B": "not an animal", "C": "an animal", "D": "a bird"}, "answer": "C"}
+{"id": "en06", "lang": "en", "cat": "gk", "q": "How many continents are there on Earth?", "choices": {"A": "5", "B": "6", "C": "8", "D": "7"}, "answer": "D"}
+{"id": "en07", "lang": "en", "cat": "science", "q": "What does a thermometer measure?", "choices": {"A": "Temperature", "B": "Weight", "C": "Speed", "D": "Time"}, "answer": "A"}
+{"id": "en08", "lang": "en", "cat": "math", "q": "Which of these numbers is prime?", "choices": {"A": "21", "B": "15", "C": "17", "D": "27"}, "answer": "C"}

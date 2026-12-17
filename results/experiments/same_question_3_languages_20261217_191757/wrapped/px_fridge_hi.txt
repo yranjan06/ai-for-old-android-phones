@@ -1,0 +1,5 @@
+<|im_start|>user
+फ्रिज खाने को ठंडा कैसे रखता है? सरल शब्दों में एक-एक कदम करके समझाइए।<|im_end|>
+<|im_start|>assistant
+<think>
+</think>

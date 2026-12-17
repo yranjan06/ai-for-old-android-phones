@@ -1,0 +1,13 @@
+# model files and the unpacked engine (download them, see README)
+models/
+engine/
+*.gguf
+*.apk
+# local notes and personal files, never committed
+local/
+CLAUDE.md
+.claude/
+setup_log.txt
+# generated
+__pycache__/
+*.pyc
