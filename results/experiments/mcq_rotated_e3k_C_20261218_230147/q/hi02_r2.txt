@@ -1,0 +1,13 @@
+<|im_start|>user
+एक सप्ताह में कितने दिन होते हैं?
+
+(A) सात
+(B) आठ
+(C) पाँच
+(D) छह
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

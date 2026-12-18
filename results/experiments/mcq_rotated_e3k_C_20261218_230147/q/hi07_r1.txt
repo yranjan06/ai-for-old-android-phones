@@ -1,0 +1,13 @@
+<|im_start|>user
+"पुस्तक" का पर्यायवाची शब्द क्या है?
+
+(A) कलम
+(B) कागज़
+(C) मेज़
+(D) किताब
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

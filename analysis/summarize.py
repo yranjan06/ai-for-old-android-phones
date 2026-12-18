@@ -180,7 +180,7 @@ def main(args):
     text = "\n".join(lines)
     (outdir / "summary.md").write_text(text + "\n")
     print(text)
-    print(f"\n-> {outdir / 'results.csv'}\n-> {outdir / 'summary.md'}")
+    print(f"\n-> {outdir.name}/results.csv\n-> {outdir.name}/summary.md")   # no absolute path in logs
     return 0
 
 

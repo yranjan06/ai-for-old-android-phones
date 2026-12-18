@@ -1,0 +1,13 @@
+<|im_start|>user
+How many continents are there on Earth?
+
+(A) 6
+(B) 8
+(C) 7
+(D) 5
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

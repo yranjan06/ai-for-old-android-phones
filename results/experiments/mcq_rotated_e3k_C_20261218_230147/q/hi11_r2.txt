@@ -1,0 +1,13 @@
+<|im_start|>user
+1 किलोग्राम में कितने ग्राम होते हैं?
+
+(A) 1000
+(B) 10000
+(C) 100
+(D) 10
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

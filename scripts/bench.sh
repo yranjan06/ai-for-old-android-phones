@@ -31,6 +31,7 @@ FIXED_MIB="${FIXED_MIB:-723}"     # always-resident weights + context, from bmoe
 MARGIN_MIB="${MARGIN_MIB:-500}"   # RAM to leave for Android
 DRY="${DRY:-0}"
 TRACE="${TRACE:-0}"               # 1 = write bmoe-cli's routing trace (slows decode a little)
+IOTRACE="${IOTRACE:-0}"           # 1 = write bmoe-cli's --io-trace (one row per expert read: size, latency)
 
 # config -> "tokens|timeout_s|cache_mib|flags|core mask"
 # Core mask c0 = the two Cortex-A76 cores (6, 7) on a Helio G95. ff = all eight.
@@ -42,6 +43,7 @@ cfg() {
     stream0)        echo "64|900|0|$base --cache-mb 0|c0" ;;                                       # no cache: every expert from flash
     stream2107)     echo "256|900|2107|$base --cache-mb 2107 --cache-pin-fit|c0" ;;                # what --plan suggests; often too big
     stream1500ov)   echo "256|900|1500|$base --cache-mb 1500 --cache-pin-fit --overlap|c0" ;;
+    stream1500pp)   echo "256|900|1500|$base --cache-mb 1500 --cache-pin-fit --predict-prefetch|c0" ;;
     stream1500ff)   echo "256|900|1500|$base --cache-mb 1500 --cache-pin-fit|ff" ;;
     stream1500ovff) echo "256|900|1500|$base --cache-mb 1500 --cache-pin-fit --overlap|ff" ;;
     mmap)           echo "16|1200|0||c0" ;;                                                        # plain llama.cpp mmap
@@ -167,6 +169,7 @@ for r in $(seq 1 "$RUNS"); do      # repeat index outermost, so slow drift (heat
       # Small runner script for the phone. "$(cat f; echo x)" + "${pr%x}" keeps the prompt's trailing newline.
       rid="${STAMP}_${tag}"
       TFLAG=""; [ "$TRACE" = 1 ] && TFLAG="--route-trace p1/$rid.trace.csv"
+      [ "$IOTRACE" = 1 ] && TFLAG="$TFLAG --io-trace p1/$rid.io.csv"
       {
         echo "cd $PDIR || exit 1"
         echo "pr=\"\$(cat p1/$p.txt; echo x)\"; pr=\"\${pr%x}\""
@@ -191,6 +194,10 @@ for r in $(seq 1 "$RUNS"); do      # repeat index outermost, so slow drift (heat
       if [ "$TRACE" = 1 ]; then
         mkdir -p "$OUT/trace"
         pull_retry "$PDIR/p1/$rid.trace.csv" "$OUT/trace/$tag.csv" || echo "  [warn] routing trace not pulled"
+      fi
+      if [ "$IOTRACE" = 1 ]; then
+        mkdir -p "$OUT/iotrace"
+        pull_retry "$PDIR/p1/$rid.io.csv" "$OUT/iotrace/$tag.csv" || echo "  [warn] io trace not pulled"
       fi
       grep -E '^generation:|^moe-cache: [0-9.]+% hit|^EXIT=' "$OUT/logs/$tag.log" | sed 's/^/  /'
       echo "  wall ${wall}s, temp ${t0}C -> ${t1}C"

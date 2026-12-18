@@ -1,0 +1,13 @@
+<|im_start|>user
+भारत का राष्ट्रगान "जन गण मन" किसने लिखा?
+
+(A) बंकिम चंद्र चट्टोपाध्याय
+(B) सुभाष चंद्र बोस
+(C) महात्मा गांधी
+(D) रवींद्रनाथ टैगोर
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

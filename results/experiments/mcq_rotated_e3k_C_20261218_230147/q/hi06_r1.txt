@@ -1,0 +1,13 @@
+<|im_start|>user
+भारत का राष्ट्रीय पशु कौन सा है?
+
+(A) हाथी
+(B) बाघ
+(C) मोर
+(D) शेर
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

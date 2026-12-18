@@ -1,0 +1,13 @@
+<|im_start|>user
+Phone ki battery jaldi khatam ho rahi ho toh sabse sahi kya hai?
+
+(A) Charger hamesha laga rehne dena
+(B) Brightness kam karna aur background apps band karna
+(C) Phone ko fridge mein rakhna
+(D) Phone ko paani se saaf karna
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

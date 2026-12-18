@@ -1,0 +1,13 @@
+<|im_start|>user
+ताजमहल किस शहर में स्थित है?
+
+(A) जयपुर
+(B) दिल्ली
+(C) लखनऊ
+(D) आगरा
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

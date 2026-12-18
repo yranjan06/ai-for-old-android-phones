@@ -1,0 +1,43 @@
+=== Benchmark run 20261218_235941 ===
+CONFIGS=[stream1500 stream1500pp] PROMPTS=[en_fridge hi_monsoon] RUNS=1 MAX_TEMP=34 DRY=0
+Phone: airplane mode on, other apps closed, screen kept awake, phone cool.
+
+[1/4] stream1500__en_fridge__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  cooldown: 34.2C > 34C, waiting 30s
+  generation: 256 tokens, 0.471 s/token (2.122 tok/s)
+  moe-cache: 81.6% hit, resident 1497.9 MiB
+  EXIT=0
+  wall 152s, temp 33.8C -> 33.5C
+[2/4] stream1500__hi_monsoon__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.397 s/token (2.517 tok/s)
+  moe-cache: 85.3% hit, resident 1497.9 MiB
+  EXIT=0
+  wall 132s, temp 33.5C -> 33.7C
+[3/4] stream1500pp__en_fridge__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.541 s/token (1.849 tok/s)
+  moe-cache: 81.7% hit, resident 1497.9 MiB
+  EXIT=0
+  wall 165s, temp 33.7C -> 33.9C
+[4/4] stream1500pp__hi_monsoon__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.467 s/token (2.142 tok/s)
+  moe-cache: 85.3% hit, resident 1497.9 MiB
+  EXIT=0
+  wall 149s, temp 33.9C -> 33.9C
+
+=== Done. Summary: python3 analysis/summarize.py results/run_20261218_235941 ===
+| config | prompt | runs | ok | tok/s | words/s | tok/word | Devanagari % | hit % | flash wait s/tok | compute s/tok | MiB read/tok | TTFT s | load s | peak RSS MiB | temp after C |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| stream1500 | en_fridge | 1 | 1 | 2.12 | 1.39 | 1.52 | 0 | 81.6 | 0.198 | 0.209 | 73.1 | 29.7 | 18.8 | 2693 | 33.5 |
+| stream1500 | hi_monsoon | 1 | 1 | 2.52 | 1.07 | 2.35 | 87 | 85.3 | 0.152 | 0.198 | 56.2 | 28.3 | 16.2 | 3075 | 33.7 |
+| stream1500pp | en_fridge | 1 | 1 | 1.85 | 1.21 | 1.52 | 0 | 81.7 | 0.200 | 0.233 | 97.6 | 25.1 | 14.6 | 3219 | 33.9 |
+| stream1500pp | hi_monsoon | 1 | 1 | 2.14 | 0.91 | 2.35 | 87 | 85.3 | 0.147 | 0.228 | 83.3 | 27.8 | 15.6 | 3196 | 33.9 |
+
+**Median per config, all prompts:**
+
+| config | runs | tok/s | hit % | flash wait s/tok | TTFT s |
+|---|---|---|---|---|---|
+| stream1500 | 2 | 2.32 | 83.4 | 0.175 | 29.0 |
+| stream1500pp | 2 | 2.00 | 83.5 | 0.173 | 26.4 |
+
+-> results.csv
+-> summary.md

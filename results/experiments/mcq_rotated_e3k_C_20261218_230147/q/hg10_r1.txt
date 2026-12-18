@@ -1,0 +1,13 @@
+<|im_start|>user
+Cricket mein ek over mein kitni legal balls hoti hain?
+
+(A) 5
+(B) 8
+(C) 10
+(D) 6
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

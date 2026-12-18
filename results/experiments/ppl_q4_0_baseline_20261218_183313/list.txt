@@ -1,0 +1,9 @@
+p1/ppl_20261218_183313/en_1_cooker.txt
+p1/ppl_20261218_183313/en_2_station.txt
+p1/ppl_20261218_183313/en_3_dairy.txt
+p1/ppl_20261218_183313/hg_1_cooker.txt
+p1/ppl_20261218_183313/hg_2_station.txt
+p1/ppl_20261218_183313/hg_3_dairy.txt
+p1/ppl_20261218_183313/hi_1_cooker.txt
+p1/ppl_20261218_183313/hi_2_station.txt
+p1/ppl_20261218_183313/hi_3_dairy.txt

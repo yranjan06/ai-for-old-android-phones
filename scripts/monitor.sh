@@ -26,12 +26,18 @@ phone_snapshot() {
     echo "f_little=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq)"
     echo "f_big=$(cat /sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq)"
     dumpsys battery | awk -F": " "/ level:/{print \"bat=\" \$2} /temperature/{print \"temp=\" \$2/10}"
-    m=$(ls -td '"$PDIR"'/mcq_* 2>/dev/null | head -1)
+    m=$(ls -td '"$PDIR"'/mcq_* '"$PDIR"'/ppl_* 2>/dev/null | head -1)
     if [ -n "$m" ]; then
-      echo "mcq_dir=${m##*/}"; echo "mcq_done=$(grep -c "^ppl-choices" $m/out.txt 2>/dev/null)"
+      case ${m##*/} in ppl_*) pat="^ppl:";; *) pat="^ppl-choices";; esac
+      echo "mcq_dir=${m##*/}"; echo "mcq_done=$(grep -c "$pat" $m/out.txt 2>/dev/null)"
       echo "mcq_total=$(wc -l < $m/list.txt 2>/dev/null)"; [ -f $m/done ] && echo "mcq_finished=1"
+      case ${m##*/} in ppl_*)
+        sed "s#.*/#pplname=#" $m/list.txt
+        grep "^ppl:" $m/out.txt 2>/dev/null | sed "s/^/pplline=/";;
+      esac
     fi
     o=$(ls -t '"$PDIR"'/*.out 2>/dev/null | head -1); echo "outfile=${o##*/}"
+    [ -n "$o" ] && [ -n "$m" ] && [ "$o" -nt "$m" ] && echo "out_newer=1"
     echo "@@TAIL@@"
     [ -n "$o" ] && tail -c 4000 $o
   ' 2>/dev/null | tr -d '\r'
@@ -72,7 +78,16 @@ while :; do
     md="$(get mcq_done)"; mt="$(get mcq_total)"
     if [ -n "$(get mcq_finished)" ]; then mst="finished"; else mst="running"; fi
     echo
-    echo "quality ${mst}: $(get mcq_dir)  ${md:-0}/${mt:-?} prompts scored  (~32 s each)"
+    dir="$(get mcq_dir)"
+    if [ "${dir#ppl_}" != "$dir" ]; then
+      # scripts/eval_ppl.sh: one "ppl:" line per text, in the order of list.txt
+      echo "perplexity ${mst}: $dir  ${md:-0}/${mt:-?} texts scored  (~1.5 min per English text, Hindi longer)"
+      paste <(printf '%s\n' "$KV" | sed -n 's/^pplname=//p') <(printf '%s\n' "$KV" | sed -n 's/^pplline=//p') \
+        | awk -F'\t' '{ if ($2 == "") { if (!w) { printf "  %-18s ...\n", $1; w = 1 } next }
+                        split($2, f, " +"); printf "  %-18s ppl %8s  nll %7s  top-1 %s %s  %s s\n", $1, f[2], f[4], f[7], f[8], f[9] }'
+    else
+      echo "quality ${mst}: $dir  ${md:-0}/${mt:-?} prompts scored  (~20-32 s each, faster on the low-bit file)"
+    fi
   fi
 
   # laptop: llama.cpp build progress, if a build log is there
@@ -83,7 +98,7 @@ while :; do
   fi
 
   of="$(get outfile)"
-  if [ -n "$of" ] && [ -z "$(get mcq_dir)" -o -n "$(get mcq_finished)" ]; then
+  if [ -n "$of" ] && [ -z "$(get mcq_dir)" -o -n "$(get out_newer)" ]; then
     stage="loading model"
     printf '%s\n' "$TAIL" | grep -q '^bmoe: expert' && stage="prefill / generating"
     printf '%s\n' "$TAIL" | grep -q '^generation:' && stage="finished"

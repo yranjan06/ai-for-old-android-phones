@@ -1,0 +1,13 @@
+<|im_start|>user
+पृथ्वी सूर्य का एक चक्कर लगभग कितने दिनों में लगाती है?
+
+(A) 365
+(B) 30
+(C) 100
+(D) 24
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

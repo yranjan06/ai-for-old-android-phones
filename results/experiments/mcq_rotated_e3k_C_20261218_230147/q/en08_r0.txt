@@ -1,0 +1,13 @@
+<|im_start|>user
+Which of these numbers is prime?
+
+(A) 21
+(B) 15
+(C) 17
+(D) 27
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

@@ -1,0 +1,13 @@
+<|im_start|>user
+All cats are animals. Tom is a cat. Therefore, Tom is:
+
+(A) a bird
+(B) a plant
+(C) not an animal
+(D) an animal
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(
