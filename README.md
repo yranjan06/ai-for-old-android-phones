@@ -257,12 +257,11 @@ tells the quantizer which weights matter most):
 - Hinglish is the one that suffers from fewer bits, as the quality baseline suggested, and
   calibrating on Hindi and Hinglish text protects it: C has the smallest loss on each of the three
   Hinglish passages.
-- English looks like the price. C is worse than A on all three English passages (+7 to +9% each),
-  the same kind of consistency that makes the Hinglish result believable, so the mixed imatrix
-  seems to move protection from English to Hinglish. Odd part: B, calibrated on English, also does
-  worse on English than no imatrix at all. Maybe because the imatrix was computed on the Q4_0
-  model, or because wikitext reads nothing like these short stories. Three passages per language
-  is thin; more held-out English text would settle it.
+- English drops by about the same with either importance matrix (B +7.3%, C +8.4%, A +0.0%), so
+  it isn't the calibration language: the English-only matrix doesn't protect English either.
+  Either an imatrix computed on the Q4_0 model costs English here, or A was lucky (it beats the
+  4-bit model by 10% on one passage, which no real gain explains). Three passages per language is
+  thin; the larger held-out set will settle it.
 - B's calibration text came out shorter than C's (55 chunks against 67), so B vs C is not a
   perfectly even comparison.
 
