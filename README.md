@@ -206,6 +206,8 @@ experts in fewer bits and left everything else as it was
 | **File size** | 4612 MiB | **3958 MiB (−14%)** |
 | One expert | 5.9 MiB | 5.0 MiB, so the 1500 MiB cache holds 301 instead of 254 |
 
+![Low-bit experts vs the official 4-bit file](docs/img/lowbit-speed.png)
+
 **Speed** (same five prompts, 256 tokens, 1500 MiB cache; old numbers are the Phase 1 medians,
 [new run](results/experiments/speed_e3k_B_20261218_221502) on file B below; A, B and C have the
 same size and formats, so the same speed):
