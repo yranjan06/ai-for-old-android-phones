@@ -1,0 +1,13 @@
+<|im_start|>user
+Ek train 60 km/h ki speed se 3 ghante chalti hai. Woh kitni doori tay karegi?
+
+(A) 63 km
+(B) 120 km
+(C) 200 km
+(D) 180 km
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

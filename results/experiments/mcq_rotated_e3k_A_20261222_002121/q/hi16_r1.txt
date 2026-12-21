@@ -1,0 +1,13 @@
+<|im_start|>user
+9 × 8 कितना होता है?
+
+(A) 72
+(B) 81
+(C) 63
+(D) 64
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

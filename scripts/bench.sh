@@ -32,9 +32,13 @@ MARGIN_MIB="${MARGIN_MIB:-500}"   # RAM to leave for Android
 DRY="${DRY:-0}"
 TRACE="${TRACE:-0}"               # 1 = write bmoe-cli's routing trace (slows decode a little)
 IOTRACE="${IOTRACE:-0}"           # 1 = write bmoe-cli's --io-trace (one row per expert read: size, latency)
+MASK="${MASK:-c0}"                # big cores (hex taskset mask); c0 = cores 6,7 = the two Cortex-A76 on a Helio G95
+THREADS="${THREADS:-2}"           # compute threads, one per big core
+OUT_PREFIX="${OUT_PREFIX:-run}"   # results/<prefix>_<timestamp>/
+TEMPLATE="${TEMPLATE:-lfm}"       # chat format (scripts/templates.py); engine = bmoe-cli --chatml, the model's own
 
 # config -> "tokens|timeout_s|cache_mib|flags|core mask"
-# Core mask c0 = the two Cortex-A76 cores (6, 7) on a Helio G95. ff = all eight.
+# Core mask: big = $MASK (phone-moe check finds the big cores), ff = all eight.
 cfg() {
   local base="--moe-stream --dense-weights pinned"
   case "$1" in
@@ -47,12 +51,15 @@ cfg() {
     stream1500ff)   echo "256|900|1500|$base --cache-mb 1500 --cache-pin-fit|ff" ;;
     stream1500ovff) echo "256|900|1500|$base --cache-mb 1500 --cache-pin-fit --overlap|ff" ;;
     mmap)           echo "16|1200|0||c0" ;;                                                        # plain llama.cpp mmap
+    stream[0-9]*)   local n="${1#stream}"; [[ "$n" =~ ^[0-9]+$ ]] || return 1                      # any cache size, e.g. stream1800
+                    local f=""; [ "$n" -lt 1500 ] && f="--force-cache"
+                    echo "256|1200|$n|$base --cache-mb $n $f --cache-pin-fit|c0" ;;
     *) return 1 ;;
   esac
 }
 
 STAMP="$(date +%Y%m%d_%H%M%S)"
-OUT="$ROOT/results/run_$STAMP"
+OUT="${OUT_DIR:-$ROOT/results/${OUT_PREFIX}_$STAMP}"   # OUT_DIR: tests write elsewhere
 mkdir -p "$OUT/logs" "$OUT/csv" "$OUT/wrapped"
 exec > >(tee -a "$OUT/phase1_driver.txt") 2>&1
 
@@ -135,12 +142,14 @@ fi
 for c in $CONFIGS; do cfg "$c" >/dev/null || { echo "[STOP] unknown config: $c"; exit 1; }; done
 
 # LFM2.5's chat template has no switch to turn thinking off, so the prompt is
-# written by hand with an empty think block already in place.
+# written by hand with an empty think block already in place (scripts/templates.py,
+# other families too). TEMPLATE=engine sends the raw question with --chatml instead.
+CHATML=""; [ "$TEMPLATE" = engine ] && CHATML="--chatml"
 adbq shell mkdir -p "$PDIR/p1"
 for p in $PROMPTS; do
   src="$ROOT/prompts/$p.txt"
   [ -f "$src" ] || { echo "[STOP] prompt not found: $src"; exit 1; }
-  { printf '<|im_start|>user\n'; cat "$src"; printf '<|im_end|>\n<|im_start|>assistant\n<think>\n</think>\n'; } > "$OUT/wrapped/$p.txt"
+  python3 "$ROOT/scripts/templates.py" "$TEMPLATE" < "$src" > "$OUT/wrapped/$p.txt" || { echo "[STOP] unknown TEMPLATE=$TEMPLATE"; exit 1; }
   adbq push "$OUT/wrapped/$p.txt" "$PDIR/p1/$p.txt" >/dev/null
 done
 
@@ -148,7 +157,8 @@ total=0; for c in $CONFIGS; do for p in $PROMPTS; do total=$((total + RUNS)); do
 i=0
 for r in $(seq 1 "$RUNS"); do      # repeat index outermost, so slow drift (heat) hits every config equally
   for c in $CONFIGS; do
-    IFS='|' read -r N TO CACHE FLAGS MASK <<< "$(cfg "$c")"
+    IFS='|' read -r N TO CACHE FLAGS CMASK <<< "$(cfg "$c")"
+    [ "$CMASK" = c0 ] && CMASK="$MASK"
     NEED=$((CACHE + FIXED_MIB + MARGIN_MIB))
     for p in $PROMPTS; do
       i=$((i + 1))
@@ -173,7 +183,7 @@ for r in $(seq 1 "$RUNS"); do      # repeat index outermost, so slow drift (heat
       {
         echo "cd $PDIR || exit 1"
         echo "pr=\"\$(cat p1/$p.txt; echo x)\"; pr=\"\${pr%x}\""
-        echo "LD_LIBRARY_PATH=. taskset $MASK timeout $TO ./bmoe-cli -m $MODEL --threads 2 $FLAGS $TFLAG -n $N --csv p1/$rid.csv -p \"\$pr\" > p1/$rid.out 2>&1"
+        echo "LD_LIBRARY_PATH=. taskset $CMASK timeout $TO ./bmoe-cli -m $MODEL --threads $THREADS $FLAGS $CHATML $TFLAG -n $N --csv p1/$rid.csv -p \"\$pr\" > p1/$rid.out 2>&1"
         echo "echo EXIT=\$? >> p1/$rid.out"
         echo "echo done > p1/$rid.done"
       } > "$OUT/wrapped/run_$tag.sh"

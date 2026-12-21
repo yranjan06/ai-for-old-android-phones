@@ -1,0 +1,13 @@
+<|im_start|>user
+Which planet is known as the Red Planet?
+
+(A) Mars
+(B) Jupiter
+(C) Saturn
+(D) Venus
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

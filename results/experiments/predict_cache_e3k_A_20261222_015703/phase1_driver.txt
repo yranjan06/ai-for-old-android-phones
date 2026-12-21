@@ -1,0 +1,29 @@
+=== Benchmark run 20261222_015703 ===
+CONFIGS=[stream1500] PROMPTS=[px_monsoon_en px_monsoon_hi] RUNS=1 MAX_TEMP=36.0 DRY=0
+Phone: airplane mode on, other apps closed, screen kept awake, phone cool.
+
+[1/2] stream1500__px_monsoon_en__r1  (n=256, timeout=900s, cache=1500 MiB, need 2708 MiB free)
+  generation: 256 tokens, 0.742 s/token (1.347 tok/s)
+  moe-cache: 79.4% hit, resident 1497.9 MiB
+  EXIT=0
+  wall 223s, temp 29.1C -> 30.4C
+[2/2] stream1500__px_monsoon_hi__r1  (n=256, timeout=900s, cache=1500 MiB, need 2708 MiB free)
+  generation: 256 tokens, 0.548 s/token (1.826 tok/s)
+  moe-cache: 86.7% hit, resident 1497.9 MiB
+  EXIT=0
+  wall 180s, temp 30.4C -> 32.1C
+
+=== Done. Summary: python3 analysis/summarize.py results/predict_20261222_015703 ===
+| config | prompt | runs | ok | tok/s | words/s | tok/word | Devanagari % | hit % | flash wait s/tok | compute s/tok | MiB read/tok | TTFT s | load s | peak RSS MiB | temp after C |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| stream1500 | px_monsoon_en | 1 | 1 | 1.35 | 0.93 | 1.45 | 0 | 79.4 | 0.289 | 0.375 | 82.5 | 31.2 | 17.8 | 2503 | 30.4 |
+| stream1500 | px_monsoon_hi | 1 | 1 | 1.83 | 0.66 | 2.78 | 95 | 86.7 | 0.186 | 0.318 | 49.8 | 38.3 | 23.4 | 2720 | 32.1 |
+
+**Median per config, all prompts:**
+
+| config | runs | tok/s | hit % | flash wait s/tok | TTFT s |
+|---|---|---|---|---|---|
+| stream1500 | 2 | 1.59 | 83.1 | 0.237 | 34.7 |
+
+-> predict_20261222_015703/results.csv
+-> predict_20261222_015703/summary.md

@@ -1,0 +1,13 @@
+<|im_start|>user
+Ek dozen mein kitne items hote hain?
+
+(A) 6
+(B) 12
+(C) 10
+(D) 20
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

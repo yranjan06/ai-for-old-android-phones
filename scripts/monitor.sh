@@ -97,6 +97,22 @@ while :; do
     echo "laptop  llama-quantize build: ${pct:-starting}"
   fi
 
+  # laptop: newest scripts/eval_ppl_laptop.sh run (model x language, chunks done so far)
+  pb="$(ls -d "$ROOT"/results/ppl_big_* 2>/dev/null | sort | tail -1)"
+  if [ -n "$pb" ] && [ -f "$pb/run.log" ]; then
+    jobs_total=$(( $(grep -c '^model ' "$pb/config.txt") * $(sed -n 's/^langs=\([^=]*\) chunks=.*/\1/p' "$pb/config.txt" | wc -w) ))
+    jobs_done=$(grep -c ' done ' "$pb/run.log")
+    cur="$(tail -1 "$pb/run.log")"
+    if [ "${cur#*all done}" != "$cur" ]; then
+      echo "laptop  perplexity ${pb##*/}: finished ($jobs_done/$jobs_total) -> python3 analysis/score_ppl_big.py results/${pb##*/}"
+    else
+      set -- $cur; clog="$pb/${3}__${4}.log"
+      cn="$(grep -oE '\[[0-9]+\]' "$clog" 2>/dev/null | tail -1 | tr -d '[]')"
+      ct="$(sed -n 's/.*calculating perplexity over \([0-9]*\) chunks.*/\1/p' "$clog" 2>/dev/null)"
+      echo "laptop  perplexity ${pb##*/}: job $((jobs_done + 1))/$jobs_total  ${3#LFM2.5-8B-A1B-} $4  chunk ${cn:-0}/${ct:-loading}  (~75 s per chunk)"
+    fi
+  fi
+
   of="$(get outfile)"
   if [ -n "$of" ] && [ -z "$(get mcq_dir)" -o -n "$(get out_newer)" ]; then
     stage="loading model"

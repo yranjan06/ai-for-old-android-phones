@@ -1,0 +1,5 @@
+<|im_start|>user
+Write a Python function that checks whether a string is a palindrome, ignoring spaces and case. Add comments and two example calls.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>

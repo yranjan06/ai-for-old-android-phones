@@ -5,9 +5,10 @@ So I took an 8-billion-parameter model and ran it on a 2021 Redmi Note 10S with 
 The model file is 4.84 GB. After Android takes its share, the phone has about 3 GB free.
 
 It runs. With the official 4-bit file, about 1 token per second in English and 1.4 in Hindi. With
-the experts rebuilt in fewer bits ([section 9](#9-lower-bit-experts-about-twice-as-fast)), about 2
-in English and 2.5 in Hindi. This repo has the scripts, every raw log, and what I learned about
-*why* it runs at that speed.
+the experts rebuilt in fewer bits ([section 9](#9-lower-bit-experts-about-16-faster-with-no-measurable-loss)),
+about 1.6 in English and 2.3 in Hindi, with no measurable loss in perplexity, and up to 2 and 2.5 when
+the phone's flash happens to read fast. This repo has the scripts, every raw log, and what I learned
+about *why* it runs at that speed.
 
 | | |
 |---|---|
@@ -15,7 +16,7 @@ in English and 2.5 in Hindi. This repo has the scripts, every raw log, and what 
 | **Model** | [LFM2.5-8B-A1B](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF) by Liquid AI, Q4_0, 4.84 GB |
 | **Engine** | [BigMoeOnEdge](https://github.com/Helldez/BigMoeOnEdge) `bmoe-cli` v0.38.0 (built on llama.cpp) |
 | **Speed** | Q4_0: 1.05 tokens/s (English) · 1.40 tokens/s (Hindi) · 1.5 GB expert cache |
-| | Low-bit experts (3958 MiB): 1.9–2.1 tokens/s (English) · 2.5 tokens/s (Hindi) |
+| | Low-bit experts (3958 MiB): 1.5–2.1 tokens/s (English) · 2.3–2.5 tokens/s (Hindi), depending on the flash speed that day |
 
 ## How a model bigger than RAM can run
 
@@ -111,7 +112,8 @@ engine can't do yet.
 ### 5. The storage can do more than the engine gets from it
 
 A plain sequential read of the model file runs at up to 493 MB/s. The engine's scattered 2 MB expert
-reads get about 214 MB/s, and four scattered streams at once drop to 139 MB/s.
+reads get about 214 MB/s, and four scattered streams at once drop to 139 MB/s. Later runs showed
+that the scattered speed also swings by up to 2× from one run to the next (section 9).
 Details in [`flash_read_probe.md`](results/experiments/flash_read_probe.md).
 
 ### 6. What the routing trace shows
@@ -191,7 +193,7 @@ recommended as the best quality for its size, but here it would cost more comput
 flash reads. The K formats keep their speed: Q3_K loses 16%, Q2_K only 7%. So the low-bit experts
 for this phone will be Q3_K (and maybe Q2_K for experts that are rarely used), not IQ.
 
-### 9. Lower-bit experts: about twice as fast
+### 9. Lower-bit experts: about 1.6× faster, with no measurable loss
 
 The routing trace said a smaller expert would buy more cache hits. So I rebuilt the model with the
 experts in fewer bits and left everything else as it was
@@ -206,83 +208,80 @@ experts in fewer bits and left everything else as it was
 | **File size** | 4612 MiB | **3958 MiB (−14%)** |
 | One expert | 5.9 MiB | 5.0 MiB, so the 1500 MiB cache holds 301 instead of 254 |
 
+I built three versions that differ only in the importance matrix (the calibration text that tells the
+quantizer which weights matter most): **A** with none, **B** with an English one, **C** with a mixed
+Hindi + Hinglish + English one.
+
 ![Low-bit experts vs the official 4-bit file](docs/img/lowbit-speed.png)
 
-**Speed** (same five prompts, 256 tokens, 1500 MiB cache; old numbers are the Phase 1 medians,
-[new run](results/experiments/speed_e3k_B_20261218_221502) on file B below; A, B and C have the
-same size and formats, so the same speed):
+**Speed.** Same five prompts, 256 tokens, 1500 MiB cache. Q4_0 numbers are the Phase 1 medians.
+File A was run on 22 Dec ([run](results/experiments/speed_e3k_A_20261222_000538)), file B on 18 Dec
+([run](results/experiments/speed_e3k_B_20261218_221502)). A and B have the same size and formats.
 
-| Prompt | Q4_0 tok/s | **New tok/s** | | Cache hit | Time to first token |
-|---|---|---|---|---|---|
-| en_fridge | 1.00 | **2.12** | 2.1× | 72% → 81% | 50 s → 25 s |
-| en_story | 1.05 | **1.94** | 1.8× | 73% → 80% | 45 s → 27 s |
-| code_palindrome | 1.02 | **1.86** | 1.8× | 72% → 78% | 47 s → 28 s |
-| hi_monsoon | 1.41 | **2.51** | 1.8× | 81% → 86% | 48 s → 28 s |
-| hinglish_budget | 1.39 | **1.84** | 1.3× | 80% → 78% | 49 s → 27 s |
+| Prompt | Q4_0 tok/s | **File A** | A vs Q4_0 | File B (18 Dec) | Cache hit, Q4_0 → A | Time to first token |
+|---|---|---|---|---|---|---|
+| en_fridge | 1.00 | **1.53** | 1.5× | 2.12 | 72% → 81% | 50 s → 32 s |
+| en_story | 1.05 | **1.71** | 1.6× | 1.94 | 73% → 79% | 45 s → 30 s |
+| code_palindrome | 1.02 | **1.67** | 1.6× | 1.86 | 72% → 79% | 47 s → 31 s |
+| hi_monsoon | 1.41 | **2.31** | 1.6× | 2.51 | 81% → 87% | 48 s → 31 s |
+| hinglish_budget | 1.39 | **1.58** | 1.1× | 1.84 | 80% → 76% | 49 s → 32 s |
 
-The cache simulator predicted the hit rates almost exactly (81% English, 87% Hindi), and with them
-about 1.5×. The rest came from somewhere I didn't expect: the flash reads themselves got faster.
-The engine reported 214 MiB/s for the old file and 330–370 MiB/s for the new one.
+The cache simulator predicted these hit rates almost exactly (81% English, 87% Hindi), and with them
+about 1.5×. A and B hit the cache the same way; B was faster only because the flash read faster that
+evening (engine: about 370 MiB/s for B, 213–290 MiB/s for A). The Hinglish prompt gains least because
+the low-bit model answers it in English, not in Devanagari, and English caches worse (section 2).
 
-Two things I checked before believing it:
+**The flash speed moves around.** For a while it looked as if the new file itself read faster. It
+doesn't: the same file A, read the same way, came out at 269–325 MB/s at 01:38 and 385–415 MB/s at
+01:56 (four scattered `dd` reads at once,
+[`flash_read_probe.md`](results/experiments/flash_read_probe.md)). On 18 Dec a fresh copy of the
+Q4_0 file read at 186 MiB/s minutes after file B read at about 370. So on this phone the scattered
+read speed swings by up to 2× from one run to the next, whatever the file. What drives it (background
+storage maintenance, heat, how full the storage is) is still open. It matters: by the formula at the
+top, 213 vs 370 MiB/s is the difference between 1.5 and 2.1 tokens per second. The honest number for
+low-bit experts is **about 1.6× on the same day, up to about 2× when the flash is fast.**
 
-- **Is the old file just badly placed on the storage?** I copied the Q4_0 file to the phone again
-  and ran it straight away: 0.95 tok/s and 186 MiB/s
-  ([run](results/experiments/control_fresh_q4_0_20261218_223245)). Still slow, so it isn't a stale
-  or fragmented copy.
-- **Is it the read size?** With `--io-trace` every expert read is logged
-  ([Q4_0](results/experiments/iotrace_q4_0_20261218_224251),
-  [new](results/experiments/iotrace_e3k_C_20261218_225853),
-  [`analysis/io_summary.py`](analysis/io_summary.py)). The new file still has reads of the old size
-  (the 2 MiB down projections), and those are as fast as its small reads: 7.2 ms per MiB against
-  11 ms per MiB for the same-size reads in the old file. Fewer reads per layer explain part of it
-  (the old file slows down as more reads queue up), but even with the same number of reads in a
-  layer the new file is about 1.5× faster per MiB. Alignment is the same for both.
-  **The cause of this part is still open.**
+**Quality: perplexity.** Held-out text the calibration never saw: about 8,000 tokens per language
+(English: WikiText-2 test; Hindi: Wikipedia articles not used for calibration; Hinglish: CMU Hinglish
+DoG test), 512-token chunks, run on the laptop with llama.cpp
+([`scripts/fetch_eval.py`](scripts/fetch_eval.py), [`scripts/eval_ppl_laptop.sh`](scripts/eval_ppl_laptop.sh),
+[`analysis/score_ppl_big.py`](analysis/score_ppl_big.py),
+[results](results/ppl_big_20261219_004702/summary.md)). Change against the official Q4_0, paired by
+chunk, with a 90% bootstrap interval; lower is better:
 
-**Quality.** Perplexity on nine held-out passages (the same three texts written in English, Hindi
-and Hinglish, [`eval/ppl/`](eval/ppl), [`scripts/eval_ppl.sh`](scripts/eval_ppl.sh),
-[`analysis/score_ppl.py`](analysis/score_ppl.py)). Each value is the change against the official
-Q4_0 ([baseline](results/experiments/ppl_q4_0_baseline_20261218_183313)), lower is better. Three
-versions of the new file, which differ only in the importance matrix (the calibration text that
-tells the quantizer which weights matter most):
-
-| | [A: no imatrix](results/experiments/ppl_e3k_A_20261218_211150) | [B: English imatrix](results/experiments/ppl_e3k_B_20261218_215807) | [**C: Hindi + Hinglish + English imatrix**](results/experiments/ppl_e3k_C_20261218_213048) |
+| | English | Hindi | Hinglish |
 |---|---|---|---|
-| English | +0.0% | +7.3% | +8.4% |
-| Hindi | −0.4% | +0.8% | −0.2% |
-| Hinglish | +6.7% | +5.0% | **+1.6%** |
+| **A: no imatrix** | **+1.3%** [−2.2, +4.9] | **−0.9%** [−2.7, +1.0] | **+2.1%** [−1.7, +5.6] |
+| B: English imatrix | +8.5% [+4.2, +13.1] | +4.6% [+2.9, +6.3] | +6.0% [+0.8, +11.2] |
+| C: Hindi + Hinglish + English imatrix | +7.7% [+3.8, +11.4] | +4.9% [+2.8, +7.1] | −1.1% [−5.5, +3.1] |
 
-- Hindi doesn't care: all three are within 1% of the 4-bit model.
-- Hinglish is the one that suffers from fewer bits, as the quality baseline suggested, and
-  calibrating on Hindi and Hinglish text protects it: C has the smallest loss on each of the three
-  Hinglish passages.
-- English drops by about the same with either importance matrix (B +7.3%, C +8.4%, A +0.0%), so
-  it isn't the calibration language: the English-only matrix doesn't protect English either.
-  Either an imatrix computed on the Q4_0 model costs English here, or A was lucky (it beats the
-  4-bit model by 10% on one passage, which no real gain explains). Three passages per language is
-  thin; the larger held-out set will settle it.
-- B's calibration text came out shorter than C's (55 chunks against 67), so B vs C is not a
-  perfectly even comparison.
+- **A shows no measurable loss in any language**: every interval includes zero.
+- **Both importance matrices cost 5–8% in English and Hindi.** I computed them on the Q4_0 model
+  (the 8 GB laptop could not hold the Q8_0 or BF16 one), which is the first suspect; it is not settled.
+- **Given an imatrix, the calibration language matters for Hinglish.** C against B directly:
+  English −0.8% [−3.2, +1.7], Hindi +0.3% [−0.9, +1.4], **Hinglish −6.7% [−9.2, −4.2]**, C better
+  on 14 of 17 chunks ([C vs B](results/ppl_big_20261219_004702/summary_vs_B.md)). Calibrating on
+  Hindi and Hinglish protects Hinglish at no cost to the other two.
+- An earlier, smaller test on nine passages ([`eval/ppl/`](eval/ppl)) pointed the same way but had
+  about ±5% noise per language, too much to separate the files.
 
-The multiple-choice test (rotated, as in section 7) on file C
-([run](results/experiments/mcq_rotated_e3k_C_20261218_230147)):
+**Quality: multiple choice** (rotated, as in section 7;
+[A](results/experiments/mcq_rotated_e3k_A_20261222_002121),
+[C](results/experiments/mcq_rotated_e3k_C_20261218_230147)):
 
-| | Questions | Q4_0 | **File C** | Probability of the right letter |
-|---|---|---|---|---|
-| English | 8 | 8 | **8** | 0.97 → 0.94 |
-| Hindi | 20 | 14 | **14** (one lost, one gained) | 0.59 → 0.56 |
-| Hinglish | 12 | 9 | **6** | 0.34 → 0.31 |
-| All | 40 | 31 | **28** | 0.59 → 0.56 |
+| | Questions | Q4_0 | **File A** | File C | Probability of the right letter, Q4_0 → A |
+|---|---|---|---|---|---|
+| English | 8 | 8 | **8** | 8 | 0.97 → 0.95 |
+| Hindi | 20 | 14 | **14** | 14 | 0.59 → 0.57 |
+| Hinglish | 12 | 9 | **6** | 6 | 0.34 → 0.29 |
+| All | 40 | 31 | **28** | 28 | 0.59 → 0.56 |
 
-English and Hindi hold. Hinglish loses three questions, although the average probability of the
-right letter only drops from 0.34 to 0.31: these were near-ties in the 4-bit model already, and a
-small push flips them. Both tests point the same way: Hinglish is where fewer bits hurt first. With
-12 questions, a difference of three is not much more than noise, and I only ran this test on C, so
-it can't say whether C does better on it than A or B would.
+English and Hindi hold. Both low-bit files lose three Hinglish questions: these were near-ties in the
+4-bit model already (the right letter got 0.34 on average), and a small push flips them. With 12
+questions that is close to noise, but it agrees with section 7: Hinglish is where fewer bits show first.
 
-C is the one I'm keeping for now: it has the smallest Hinglish loss in perplexity, and it's as fast
-as the others (C ran en_fridge at 2.04–2.12 tok/s).
+**File A is the one I'm keeping and releasing**: no imatrix, no measurable perplexity loss, the same
+speed as the others.
 
 **Predictive prefetch doesn't help here.** bmoe-cli can guess the next layer's experts from the
 current layer's input and start reading them early (`--predict-prefetch`). On file C it made things
@@ -306,53 +305,58 @@ the same ones in the English-only run), so rarely used experts are rare, not dea
 - **A one-second USB glitch used to kill a run**, because the run lived inside the adb session.
   Runs now start detached on the phone and the laptop just collects the result.
 
-## Run it yourself
+## Measure your own phone
+
+[`phone-moe`](PHONE-MOE.md) wraps the scripts below into one command and a small web app: plug in a
+phone, pick a mixture-of-experts GGUF (from Hugging Face or your laptop), and it measures speed per
+language, predicts the speed at other cache sizes, checks quality, and shows it all on a dashboard.
+
+```bash
+./phone-moe setup && ./phone-moe ui        # or: ./phone-moe check / bench / predict / quality MODEL
+```
+
+Details, every command, and the test suite: [PHONE-MOE.md](PHONE-MOE.md).
+
+## Reproduce the results
 
 You need a Linux machine with `adb` and Python 3, and an arm64 Android phone with USB debugging on
-and about 5.5 GB free on internal storage (an SD card is far too slow for this).
+and room for the model on internal storage (an SD card is far too slow for this).
 
 ```bash
-git clone https://github.com/yranjan06/ai-for-old-android-phones
-cd ai-for-old-android-phones
-bash scripts/setup_check.sh        # phone info, gets bmoe-cli onto the phone
+git clone https://github.com/yranjan06/ai-for-old-android-phones && cd ai-for-old-android-phones
+./phone-moe setup                                                        # engine onto the phone
+./phone-moe download LiquidAI/LFM2.5-8B-A1B-GGUF LFM2.5-8B-A1B-Q4_0.gguf  # 4.5 GiB into models/
+./phone-moe push models/LFM2.5-8B-A1B-Q4_0.gguf
+MODEL=LFM2.5-8B-A1B-Q4_0.gguf RUNS=1 PROMPTS=en_fridge bash scripts/bench.sh   # a 5-minute check
+MODEL=LFM2.5-8B-A1B-Q4_0.gguf bash scripts/bench.sh                            # Phase 1, about 3.5 hours
+bash scripts/monitor.sh                                                  # live view, from a second terminal
 ```
 
-Then download the model and copy it to the phone:
+To build the low-bit-expert files (section 9) you also need `llama-quantize`, `llama-imatrix` and
+`llama-perplexity` from a [llama.cpp](https://github.com/ggml-org/llama.cpp) build in `llama.cpp/`,
+and the Q8_0 file (8.4 GiB) in `models/`:
 
 ```bash
-wget https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF/resolve/main/LFM2.5-8B-A1B-Q4_0.gguf
-adb push LFM2.5-8B-A1B-Q4_0.gguf /data/local/tmp/bmoe/
-```
-
-And run:
-
-```bash
-RUNS=1 PROMPTS=en_fridge bash scripts/bench.sh     # a 5-minute check
-bash scripts/bench.sh                              # the full benchmark, about 3.5 hours
-bash scripts/monitor.sh                            # live view, from a second terminal
-```
-
-To build the low-bit-expert file (section 9) you also need `llama-quantize` and `llama-imatrix`
-from a [llama.cpp](https://github.com/ggml-org/llama.cpp) build in `llama.cpp/`, and both the Q4_0
-and the Q8_0 file (9 GB) in `models/`:
-
-```bash
-python3 scripts/fetch_calib.py                     # calibration text -> local/calib/
+bash scripts/make_quant.sh A                                 # file A: no importance matrix (the one I keep)
+python3 scripts/fetch_calib.py                               # calibration text -> local/calib/ (for B and C)
 ./llama.cpp/build/bin/llama-imatrix -m models/LFM2.5-8B-A1B-Q4_0.gguf \
   -f local/calib/calib_mixed.txt -o local/imatrix/imatrix_mixed.gguf -c 512
 bash scripts/make_quant.sh C local/imatrix/imatrix_mixed.gguf
-MODEL=LFM2.5-8B-A1B-e3k-C-from-q8_0.gguf bash scripts/eval_ppl.sh   # after copying it to the phone
+python3 scripts/fetch_eval.py && bash scripts/eval_ppl_laptop.sh   # the held-out perplexity test, on the laptop
+python3 analysis/score_ppl_big.py results/ppl_big_<stamp>
 ```
 
-The core mask in `scripts/bench.sh` (`c0` = cores 6 and 7) is for the Helio G95.
-`setup_check.sh` prints which cores are the big ones on your phone.
+Run directly, the scripts default to the Helio G95's big cores (`MASK=c0`, `THREADS=2`);
+`phone-moe` finds and passes your phone's own.
 
 ## What's where
 
 | Folder | What's in it |
 |---|---|
-| [`scripts/`](scripts) | `setup_check.sh` checks the phone and installs the engine · `bench.sh` runs the benchmark (`TRACE=1` also records routing, `IOTRACE=1` every expert read) · `eval_mcq.sh` quality test (`ROTATE=1` cancels position bias) · `eval_ppl.sh` perplexity on held-out passages · `fetch_calib.py` builds the calibration text · `make_quant.sh` builds the low-bit-expert file · `format_speed.sh` speed of each quantization format · `monitor.sh` live view |
-| [`analysis/`](analysis) | `summarize.py` turns logs into tables · `cache_sim.py` replays a routing trace through LRU, LFU and Belady caches · `score_mcq.py` scores the quality test · `score_ppl.py` scores and compares perplexity runs · `io_summary.py` summarises expert-read traces |
+| [`phone-moe`](phone-moe) | one command and a web app to measure your own phone, see [PHONE-MOE.md](PHONE-MOE.md) |
+| [`tests/`](tests) | the test suite (`./phone-moe test`) |
+| [`scripts/`](scripts) | `setup_check.sh` checks the phone and installs the engine · `bench.sh` runs the benchmark (`TRACE=1` also records routing, `IOTRACE=1` every expert read) · `eval_mcq.sh` quality test (`ROTATE=1` cancels position bias) · `eval_ppl.sh` perplexity on held-out passages · `fetch_calib.py` builds the calibration text · `make_quant.sh` builds the low-bit-expert file · `format_speed.sh` speed of each quantization format · `monitor.sh` live view · `ui_server.py` + `ui_page.html` the browser UI · `hf_model.py` lists and downloads GGUF files from Hugging Face · `templates.py` chat formats per model family |
+| [`analysis/`](analysis) | `summarize.py` turns logs into tables · `by_language.py` speed per answer language · `dashboard.py` the HTML dashboard · `predict.py` tok/s at other cache sizes from one traced run · `cache_sim.py` replays a routing trace through LRU, LFU and Belady caches · `score_mcq.py` scores the quality test · `score_ppl.py` scores and compares perplexity runs · `io_summary.py` summarises expert-read traces |
 | [`prompts/`](prompts) | the test prompts, including the same five questions in English, Hindi and Hinglish |
 | [`eval/`](eval) | 40 multiple-choice and 15 open questions (Hindi, Hinglish, English) for checking answer quality · `ppl/` three passages written in English, Hindi and Hinglish for perplexity |
 | [`results/`](results) | every run: raw log, per-token CSV, summary. `phase1/` is the main benchmark, `experiments/` the follow-ups |
@@ -360,11 +364,12 @@ The core mask in `scripts/bench.sh` (`c0` = cores 6 and 7) is for the Helio G95.
 
 ## What's next
 
-- More held-out text per language, so the quality comparison can resolve a few percent
-- Find out why the new file reads faster from flash (same read size, same queue depth)
-- Fewer bits only for the experts a language rarely uses, which needs per-expert types in the file
+- Find out what makes the flash read speed swing by 2× on the same file
+- An importance matrix computed on the full-precision model, to see whether the 5–8% English and
+  Hindi cost goes away
 - Try a file layout that keeps a layer's experts together, to get closer to the sequential read speed
-- A small offline Hindi chat demo on a faster model
+- Release file A on Hugging Face, and an offline Android chat app that runs it
+- Results from other phones ([`phone-moe`](PHONE-MOE.md) measures yours)
 
 ## Credits
 

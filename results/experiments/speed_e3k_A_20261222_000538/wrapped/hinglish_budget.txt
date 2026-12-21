@@ -1,0 +1,5 @@
+<|im_start|>user
+Mujhe 20,000 rupaye monthly salary mein ek simple budget plan banana hai. Rent, khana, travel aur savings ke liye step by step batao.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>

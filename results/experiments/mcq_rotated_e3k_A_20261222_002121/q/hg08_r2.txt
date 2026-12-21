@@ -1,0 +1,13 @@
+<|im_start|>user
+Diwali aam taur par kis mahine ke aas-paas aati hai?
+
+(A) June–July
+(B) March–April
+(C) January–February
+(D) October–November
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

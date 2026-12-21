@@ -1,0 +1,13 @@
+<|im_start|>user
+भारत में सबसे लंबी नदी कौन सी मानी जाती है?
+
+(A) नर्मदा
+(B) यमुना
+(C) गोदावरी
+(D) गंगा
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

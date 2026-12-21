@@ -1,0 +1,13 @@
+<|im_start|>user
+मनुष्य के शरीर में रक्त को पंप करने वाला अंग कौन सा है?
+
+(A) हृदय
+(B) फेफड़े
+(C) यकृत
+(D) गुर्दा
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

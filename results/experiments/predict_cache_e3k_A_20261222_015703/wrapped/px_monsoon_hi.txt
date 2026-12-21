@@ -1,0 +1,5 @@
+<|im_start|>user
+भारत में मानसून कैसे आता है? सरल भाषा में विस्तार से समझाइए।<|im_end|>
+<|im_start|>assistant
+<think>
+</think>

@@ -1,0 +1,6 @@
+langs=en hi hg chunks=-1 threads=4 ctx=512
+model models/LFM2.5-8B-A1B-Q4_0.gguf
+model models/LFM2.5-8B-A1B-e3k-C-from-q8_0.gguf
+model models/LFM2.5-8B-A1B-e3k-A-from-q8_0.gguf
+model models/LFM2.5-8B-A1B-e3k-B-from-q8_0.gguf
+llama.cpp 3c7ab9a

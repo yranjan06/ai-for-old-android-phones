@@ -1,0 +1,13 @@
+<|im_start|>user
+UPI payment ka PIN kisko batana chahiye?
+
+(A) Kisi ko nahi
+(B) Delivery boy ko
+(C) Bank se call karne wale ko
+(D) Dost ko
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

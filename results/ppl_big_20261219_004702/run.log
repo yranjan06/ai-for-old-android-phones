@@ -1,0 +1,25 @@
+00:47:02 start LFM2.5-8B-A1B-Q4_0 en
+00:58:33 done  LFM2.5-8B-A1B-Q4_0 en exit=0 PPL = 33.4286
+00:58:33 start LFM2.5-8B-A1B-Q4_0 hi
+01:17:58 done  LFM2.5-8B-A1B-Q4_0 hi exit=0 PPL = 7.6014
+01:17:58 start LFM2.5-8B-A1B-Q4_0 hg
+01:34:31 done  LFM2.5-8B-A1B-Q4_0 hg exit=0 PPL = 232.0456
+01:34:31 start LFM2.5-8B-A1B-e3k-C-from-q8_0 en
+01:41:43 done  LFM2.5-8B-A1B-e3k-C-from-q8_0 en exit=0 PPL = 36.0005
+01:41:43 start LFM2.5-8B-A1B-e3k-C-from-q8_0 hi
+01:52:06 done  LFM2.5-8B-A1B-e3k-C-from-q8_0 hi exit=0 PPL = 7.9702
+01:52:06 start LFM2.5-8B-A1B-e3k-C-from-q8_0 hg
+02:01:13 done  LFM2.5-8B-A1B-e3k-C-from-q8_0 hg exit=0 PPL = 229.5250
+02:01:13 start LFM2.5-8B-A1B-e3k-A-from-q8_0 en
+02:07:56 done  LFM2.5-8B-A1B-e3k-A-from-q8_0 en exit=0 PPL = 33.8792
+02:07:56 start LFM2.5-8B-A1B-e3k-A-from-q8_0 hi
+02:19:45 done  LFM2.5-8B-A1B-e3k-A-from-q8_0 hi exit=0 PPL = 7.5321
+02:19:45 start LFM2.5-8B-A1B-e3k-A-from-q8_0 hg
+02:27:47 done  LFM2.5-8B-A1B-e3k-A-from-q8_0 hg exit=0 PPL = 236.8256
+02:27:47 start LFM2.5-8B-A1B-e3k-B-from-q8_0 en
+02:33:46 done  LFM2.5-8B-A1B-e3k-B-from-q8_0 en exit=0 PPL = 36.2846
+02:33:46 start LFM2.5-8B-A1B-e3k-B-from-q8_0 hi
+02:41:24 done  LFM2.5-8B-A1B-e3k-B-from-q8_0 hi exit=0 PPL = 7.9493
+02:41:24 start LFM2.5-8B-A1B-e3k-B-from-q8_0 hg
+02:48:49 done  LFM2.5-8B-A1B-e3k-B-from-q8_0 hg exit=0 PPL = 245.9998
+02:48:49 all done

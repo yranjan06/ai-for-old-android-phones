@@ -1,0 +1,13 @@
+<|im_start|>user
+सूर्य किस दिशा में उगता है?
+
+(A) पश्चिम
+(B) उत्तर
+(C) दक्षिण
+(D) पूर्व
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(

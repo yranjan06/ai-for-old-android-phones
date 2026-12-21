@@ -1,0 +1,5 @@
+<|im_start|>user
+Explain how a refrigerator keeps food cold, step by step, in simple words.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>

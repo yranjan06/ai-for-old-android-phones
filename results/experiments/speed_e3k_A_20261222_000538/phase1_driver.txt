@@ -1,0 +1,47 @@
+=== Benchmark run 20261222_000538 ===
+CONFIGS=[stream1500] PROMPTS=[en_fridge en_story hi_monsoon hinglish_budget code_palindrome] RUNS=1 MAX_TEMP=36.0 DRY=0
+Phone: airplane mode on, other apps closed, screen kept awake, phone cool.
+
+[1/5] stream1500__en_fridge__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.653 s/token (1.531 tok/s)
+  moe-cache: 81.1% hit, resident 1497.9 MiB
+  EXIT=0
+  wall 201s, temp 26.9C -> 28.0C
+[2/5] stream1500__en_story__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.584 s/token (1.712 tok/s)
+  moe-cache: 79.2% hit, resident 1497.9 MiB
+  EXIT=0
+  wall 181s, temp 28.0C -> 28.8C
+[3/5] stream1500__hi_monsoon__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.433 s/token (2.309 tok/s)
+  moe-cache: 86.7% hit, resident 1497.9 MiB
+  EXIT=0
+  wall 144s, temp 28.8C -> 29.2C
+[4/5] stream1500__hinglish_budget__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.634 s/token (1.577 tok/s)
+  moe-cache: 76.4% hit, resident 1497.9 MiB
+  EXIT=0
+  wall 197s, temp 29.2C -> 29.4C
+[5/5] stream1500__code_palindrome__r1  (n=256, timeout=900s, cache=1500 MiB, need 2723 MiB free)
+  generation: 256 tokens, 0.597 s/token (1.674 tok/s)
+  moe-cache: 79.0% hit, resident 1497.9 MiB
+  EXIT=0
+  wall 186s, temp 29.4C -> 29.6C
+
+=== Done. Summary: python3 analysis/summarize.py results/run_20261222_000538 ===
+| config | prompt | runs | ok | tok/s | words/s | tok/word | Devanagari % | hit % | flash wait s/tok | compute s/tok | MiB read/tok | TTFT s | load s | peak RSS MiB | temp after C |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| stream1500 | code_palindrome | 1 | 1 | 1.67 | 1.24 | 1.35 | 0 | 79.0 | 0.299 | 0.222 | 84.4 | 31.3 | 16.9 | 3250 | 29.6 |
+| stream1500 | en_fridge | 1 | 1 | 1.53 | 1.14 | 1.34 | 0 | 81.1 | 0.353 | 0.229 | 75.1 | 32.0 | 19.4 | 2464 | 28.0 |
+| stream1500 | en_story | 1 | 1 | 1.71 | 0.45 | 1.31 | 0 | 79.2 | 0.295 | 0.212 | 83.5 | 29.9 | 17.6 | 2965 | 28.8 |
+| stream1500 | hi_monsoon | 1 | 1 | 2.31 | 0.83 | 2.78 | 95 | 86.7 | 0.178 | 0.210 | 49.8 | 31.2 | 17.0 | 3039 | 29.2 |
+| stream1500 | hinglish_budget | 1 | 1 | 1.58 | 0.75 | 2.10 | 2 | 76.4 | 0.330 | 0.217 | 95.7 | 32.3 | 17.2 | 3094 | 29.4 |
+
+**Median per config, all prompts:**
+
+| config | runs | tok/s | hit % | flash wait s/tok | TTFT s |
+|---|---|---|---|---|---|
+| stream1500 | 5 | 1.67 | 79.2 | 0.299 | 31.3 |
+
+-> run_20261222_000538/results.csv
+-> run_20261222_000538/summary.md

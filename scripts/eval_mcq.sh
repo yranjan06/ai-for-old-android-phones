@@ -21,15 +21,22 @@ MODEL="${MODEL:-LFM2.5-8B-A1B-Q4_0.gguf}"
 LIMIT="${LIMIT:-0}"
 ROTATE="${ROTATE:-0}"
 EXTRA="${EXTRA:---cache-mb 1500 --cache-pin-fit}"
+MASK="${MASK:-c0}"                # big cores (taskset mask); c0 = the Helio G95's two Cortex-A76
+THREADS="${THREADS:-2}"
+TEMPLATE="${TEMPLATE:-lfm}"       # chat format, see scripts/templates.py
 STAMP="$(date +%Y%m%d_%H%M%S)"
 OUT="$ROOT/results/mcq_$STAMP"
 REMOTE="p1/mcq_$STAMP"
+[ "$TEMPLATE" = engine ] && { echo "[STOP] the multiple-choice test needs a hand-written chat format; this model family has none yet (perplexity still works)"; exit 2; }
 mkdir -p "$OUT/q"
+echo "$MODEL" > "$OUT/model.txt"
 
-python3 - "$ROOT/eval/mcq.jsonl" "$OUT/q" "$LIMIT" "$ROTATE" <<'PY'
+python3 - "$ROOT/eval/mcq.jsonl" "$OUT/q" "$LIMIT" "$ROTATE" "$TEMPLATE" "$ROOT/scripts" <<'PY'
 import json, sys
 from pathlib import Path
 src, out, limit, rotate = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3]), sys.argv[4] == "1"
+sys.path.insert(0, sys.argv[6])
+from templates import wrap
 qs = [json.loads(l) for l in open(src, encoding="utf-8") if l.strip()]
 if limit:
     qs = qs[:limit]
@@ -45,8 +52,7 @@ for q in qs:
         # Without that the model wants to open with something else ("**", "The answer"),
         # and the letter scores only measure a habit, not the answer.
         opts = "\n".join(f"({letters[i]}) {q['choices'][o]}" for i, o in enumerate(order))
-        text = (f"<|im_start|>user\n{q['q']}\n\n{opts}\n\nReply in the form (X), where X is the letter of the correct answer."
-                f"<|im_end|>\n<|im_start|>assistant\n<think>\n</think>\n(")
+        text = wrap(sys.argv[5], f"{q['q']}\n\n{opts}\n\nReply in the form (X), where X is the letter of the correct answer.", "(")
         (out / f"{name}.txt").write_text(text, encoding="utf-8")
 (out.parent / "mapping.json").write_text(json.dumps(mapping, indent=0))
 print(f"{len(qs)} questions, {len(mapping)} prompts written")
@@ -59,7 +65,7 @@ adb push "$OUT/q/." "$PDIR/$REMOTE/" >/dev/null
 adb push "$OUT/list.txt" "$PDIR/$REMOTE/list.txt" >/dev/null
 
 # Run detached on the phone, like bench.sh, so a USB drop does not kill it.
-adb shell "cd $PDIR && setsid nohup sh -c 'LD_LIBRARY_PATH=. taskset c0 ./bmoe-cli -m $MODEL --threads 2 --moe-stream --dense-weights pinned $EXTRA --ppl-list $REMOTE/list.txt --ppl-choices A,B,C,D > $REMOTE/out.txt 2>&1; echo EXIT=\$? >> $REMOTE/out.txt; echo done > $REMOTE/done' </dev/null >/dev/null 2>&1 &"
+adb shell "cd $PDIR && setsid nohup sh -c 'LD_LIBRARY_PATH=. taskset $MASK ./bmoe-cli -m $MODEL --threads $THREADS --moe-stream --dense-weights pinned $EXTRA --ppl-list $REMOTE/list.txt --ppl-choices A,B,C,D > $REMOTE/out.txt 2>&1; echo EXIT=\$? >> $REMOTE/out.txt; echo done > $REMOTE/done' </dev/null >/dev/null 2>&1 &"
 echo "running on the phone: $PDIR/$REMOTE/out.txt"
 until [ -n "$(adb shell "cat $PDIR/$REMOTE/done 2>/dev/null" 2>/dev/null | tr -d '\r')" ]; do sleep 15; done
 adb pull "$PDIR/$REMOTE/out.txt" "$OUT/out.txt" >/dev/null

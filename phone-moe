@@ -1,0 +1,269 @@
+#!/usr/bin/env bash
+# phone-moe: measure a mixture-of-experts GGUF on your own Android phone, over adb.
+#
+#   ./phone-moe setup                      put the engine (BigMoeOnEdge bmoe-cli) on the phone
+#   ./phone-moe models OWNER/REPO          list the GGUF files of a Hugging Face repo, with sizes
+#   ./phone-moe download OWNER/REPO X.gguf get one into models/ (sha256 checked against Hugging Face)
+#   ./phone-moe push   models/X.gguf       copy a model to the phone and check its sha256
+#   ./phone-moe check  X.gguf              phone + model: big cores, free RAM, flash speed, memory plan
+#   ./phone-moe bench  X.gguf [CACHE_MIB]  speed in English / Hindi / Hinglish: tok/s, words/s, cache hit, first token
+#   ./phone-moe predict X.gguf [CACHE_MIB] one traced run -> predicted tok/s at other cache sizes
+#   ./phone-moe quality X.gguf [CACHE_MIB] multiple-choice (options rotated) + perplexity
+#   ./phone-moe compare DIR_BEFORE DIR_AFTER   quality of two models, side by side
+#   ./phone-moe report                     newest check/bench/predict/quality -> one markdown report
+#   ./phone-moe dashboard                  the same as one HTML page with charts (opens in the browser)
+#   ./phone-moe ui                         all of the above with buttons, in the browser (this laptop only)
+#   ./phone-moe test                       run the test suite (no phone needed)
+#
+# X.gguf is the file name on the phone (in $PDIR). Everything runs on the phone detached
+# (a USB drop does not stop it); results land in results/ on the laptop. Nothing on the
+# phone is deleted. One model run at a time: close any app that runs a model first.
+#
+# Env: PDIR (phone folder, default /data/local/tmp/bmoe), PROMPTS (bench prompt names in
+# prompts/), TRACE_PROMPTS (predict), CACHES (predict sizes, MiB, comma-separated).
+
+set -u
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+export PDIR="${PDIR:-/data/local/tmp/bmoe}"
+RES="$ROOT/results"
+cmd="${1:-help}"; shift || true
+
+say()  { echo "[phone-moe] $*"; }
+die()  { echo "[STOP] $*" >&2; exit 1; }
+padb() {   # adb shell, waiting out short USB drops (the cable on the test phone reconnects often)
+  local i; for i in 1 2 3 4 5 6; do
+    if [ "$(adb get-state 2>/dev/null | tr -d '\r')" = device ]; then adb shell "$@" 2>/dev/null | tr -d '\r'; return; fi
+    sleep 3
+  done
+}
+need_phone() {   # waits up to ~20 s, so a cable that reconnects now and then does not stop a run
+  command -v adb >/dev/null || die "adb is not installed (Debian/Ubuntu: sudo apt install adb)"
+  local i; for i in 1 2 3 4 5 6 7; do
+    [ "$(adb get-state 2>/dev/null | tr -d '\r')" = device ] && return 0
+    sleep 3
+  done
+  die "no phone: turn on USB debugging, plug it in, accept the prompt"
+}
+need_engine() { padb "cd $PDIR && LD_LIBRARY_PATH=. ./bmoe-cli --version" | grep -q . || die "engine not on the phone: ./phone-moe setup"; }
+need_model()  { [ -n "${1:-}" ] || die "which model? e.g. ./phone-moe $cmd LFM2.5-8B-A1B-Q4_0.gguf"
+                padb "ls $PDIR/$1" | grep -q . || die "$PDIR/$1 not on the phone: ./phone-moe push models/$1"; }
+need_idle()   { padb "pidof bmoe-cli" | grep -q . && die "bmoe-cli is already running on the phone (one run at a time)"; return 0; }
+profile_of()  { echo "$RES/profile_$(basename "$1" .gguf).env"; }
+load_profile() {
+  local p; p="$(profile_of "$1")"
+  [ -f "$p" ] || { say "no profile for $1 yet, running check first"; "$0" check "$1" || exit 1; }
+  # shellcheck disable=SC1090
+  . "$p"
+}
+newest() { ls -d "$RES"/$1 2>/dev/null | sort | tail -1; }
+
+case "$cmd" in
+
+setup)
+  bash "$ROOT/scripts/setup_check.sh" ;;
+
+models)
+  [ -n "${1:-}" ] || die "usage: ./phone-moe models OWNER/REPO   (a Hugging Face GGUF repo)"
+  python3 "$ROOT/scripts/hf_model.py" list "$1" ;;
+
+download)
+  [ $# -eq 2 ] || die "usage: ./phone-moe download OWNER/REPO FILE.gguf   (see ./phone-moe models OWNER/REPO)"
+  python3 "$ROOT/scripts/hf_model.py" get "$1" "$2" ;;
+
+push)
+  need_phone; f="${1:-}"; [ -f "$f" ] || die "no such file: $f"
+  name="$(basename "$f")"
+  free=$(padb "df -k /data" | awk 'NR==2 {print int($4/1024)}'); size=$(( $(stat -c %s "$f") / 1048576 ))
+  [ "$free" -gt $((size + 300)) ] || die "phone has ${free} MiB free, the model needs ${size} MiB + room"
+  say "pushing $name ($size MiB) to $PDIR"
+  adb push "$f" "$PDIR/" || die "push failed"
+  say "sha256 on the laptop and on the phone"
+  a=$(sha256sum "$f" | cut -d' ' -f1); b=$(padb "sha256sum $PDIR/$name" | cut -d' ' -f1)
+  echo "  laptop $a"; echo "  phone  $b"
+  [ "$a" = "$b" ] && say "match" || die "MISMATCH: the copy on the phone is damaged, push again" ;;
+
+check)
+  need_phone; need_engine; need_model "${1:-}"; need_idle; M="$1"
+  out="$RES/check_$(date +%Y%m%d_%H%M%S)"; mkdir -p "$out"
+  # The plan (~20 s) and the flash probe run detached on the phone, like every other run here,
+  # so a USB drop does not cut them off; the phone times the reads itself.
+  say "memory plan + flash read speed, on the phone (reads only, ~2 min)"
+  size=$(padb "stat -c %s $PDIR/$M"); MiB=1048576; L=$((120*MiB))
+  shift_pct=$((RANDOM % 9))   # a different slice each run: a recent check leaves its slices in the page cache
+  offs() { local p; for p in "$@"; do echo $(( size / 100 * (p + shift_pct) / MiB * MiB )); done; }
+  rid="check_$(date +%Y%m%d_%H%M%S)"; four=""
+  for set in "A:30 45 60 75" "B:35 50 65 80" "C:30 45 60 75"; do
+    cmd=""; for o in $(offs ${set#*:}); do cmd+="dd if=$M of=/dev/null bs=2M iflag=skip_bytes,count_bytes skip=$o count=$L 2>/dev/null & "; done
+    four+="a=\$(date +%s%N); $cmd wait; b=\$(date +%s%N); echo four${set%%:*} \$a \$b >> p1/$rid/flash.txt"$'\n'
+  done
+  cat > "$out/run_check.sh" <<EOF
+cd $PDIR || exit 1
+mkdir -p p1/$rid
+{
+  echo "android \$(getprop ro.build.version.release) \$(getprop ro.build.version.sdk)"
+  echo "soc \$(getprop ro.board.platform)"
+  grep MemTotal /proc/meminfo
+  dumpsys meminfo | grep "Free RAM"
+  echo "df \$(df -k /data | tail -1)"
+  grep -m1 Features /proc/cpuinfo
+  for c in /sys/devices/system/cpu/cpu[0-9]*; do echo "cpu \${c##*cpu} \$(cat \$c/cpu_capacity 2>/dev/null || echo 0) \$(cat \$c/cpufreq/cpuinfo_max_freq 2>/dev/null || echo 0)"; done
+} > p1/$rid/facts.txt 2>/dev/null
+LD_LIBRARY_PATH=. ./bmoe-cli -m $M --plan > p1/$rid/plan.txt 2>&1
+a=\$(date +%s%N); dd if=$M of=/dev/null bs=4M iflag=skip_bytes,count_bytes skip=$(offs 10) count=$((512*MiB)) 2>/dev/null; b=\$(date +%s%N)
+echo one \$a \$b > p1/$rid/flash.txt
+$four
+echo done > p1/$rid/done
+EOF
+  adb push "$out/run_check.sh" "$PDIR/p1/run_$rid.sh" >/dev/null 2>&1 || die "could not copy the check script to the phone"
+  padb "cd $PDIR && setsid nohup sh p1/run_$rid.sh </dev/null >/dev/null 2>&1 &"
+  for i in $(seq 1 60); do [ -n "$(padb "cat $PDIR/p1/$rid/done 2>/dev/null")" ] && break; sleep 5; done
+  for f in facts.txt plan.txt flash.txt; do
+    for i in 1 2 3 4 5; do adb pull "$PDIR/p1/$rid/$f" "$out/$f" >/dev/null 2>&1 && break; sleep 3; done
+  done
+  [ -s "$out/plan.txt" ] || die "no plan came back from the phone (still on the phone: p1/$rid/)"
+  F="$out/facts.txt"
+  fact() { awk -v k="$1" '$1 == k {$1 = ""; sub(/^ /, ""); print; exit}' "$F"; }
+  feat=$(fact Features)
+  {
+    echo "# Phone check: $M"; echo
+    echo "| | |"; echo "|---|---|"
+    read -r av sdk <<< "$(fact android)"
+    echo "| Android | $av (SDK $sdk) |"
+    echo "| SoC | $(fact soc) |"
+    echo "| RAM total | $(awk '/MemTotal/ {print int($2/1024)}' "$F") MiB |"
+    echo "| Free RAM now | $(awk '/Free RAM:/ {gsub(/[,K]/,"",$3); print int($3/1024)}' "$F") MiB (Android's figure, counts killable cached apps) |"
+    echo "| Free storage /data | $(fact df | awk '{print int($4/1024)}') MiB |"
+    echo "| CPU features | dotprod $(echo "$feat" | grep -qw asimddp && echo yes || echo no), i8mm $(echo "$feat" | grep -qw i8mm && echo yes || echo no) |"
+  } > "$out/check.md"
+  # Big cores = within 80% of the fastest core. "Fastest" by the kernel's cpu_capacity (its own
+  # relative-speed figure); by top clock only where that is missing. Clock alone misleads on some
+  # chips: the Helio G95's little A55 cores run at 2.0 GHz, the big A76 at 2.05.
+  read -r BIG_MASK THREADS BIG_LIST <<< "$(awk '$1 == "cpu" && NF == 4 {cap[$2]=$3; f[$2]=$4; if ($3>mc) mc=$3; if ($4>mf) mf=$4}
+      END {mask=0; n=0; l=""; for (c in f) { v = (mc > 0 ? cap[c] >= 0.8*mc : f[c] >= 0.8*mf); if (v) {mask += 2^c; n++; l=l c ","} }
+           printf "%x %d %s\n", mask, n, l}' "$F")"
+  [ -n "$BIG_MASK" ] && [ "${THREADS:-0}" -gt 0 ] || { BIG_MASK=ff; THREADS=4; BIG_LIST="unknown"; }
+  BIG_LIST=$(echo "${BIG_LIST%,}" | tr ',' '\n' | sort -n | paste -sd, -)
+  echo "| Big cores | $BIG_LIST (mask $BIG_MASK, $THREADS threads) |" >> "$out/check.md"
+  eval "$(python3 - "$out/plan.txt" <<'PY'
+import re, sys
+t = open(sys.argv[1], errors="replace").read()
+m = re.search(r"(\d+) experts top-(\d+) over (\d+) of (\d+) blocks", t)
+e = re.search(r"experts\s+(\d+) MiB,\s+(\d+) MiB/token", t)
+if not (m and e):
+    print("echo '[STOP] could not read the memory plan (is this a MoE model?)'; exit 1")
+    sys.exit()
+n, k, blocks = int(m[1]), int(m[2]), int(m[3])
+other = sum(int(x) for x in re.findall(r"plan:\s+(?:embedding|attention|dense-ffn|other)\s+(\d+) MiB", t))
+buf = re.search(r"reserves (\d+) MiB of compute", t)
+arch = re.search(r"plan: model (\S+?),", t)
+print(f"ARCH={arch[1] if arch else 'unknown'}")
+print(f"EXPERT_TOTAL_MIB={e[1]} TOKEN_MIB={e[2]} N_EXPERTS={n} TOP_K={k} MOE_BLOCKS={blocks}")
+print(f"EXPERT_MIB={int(e[1]) / (blocks * n):.3f} FIXED_MIB={other + (int(buf[1]) if buf else 256)}")
+PY
+)"
+  TEMPLATE=$(python3 "$ROOT/scripts/templates.py" --family-of "$ARCH")
+  {
+    echo "| Model experts | $N_EXPERTS per layer, top-$TOP_K, $MOE_BLOCKS MoE layers, $EXPERT_TOTAL_MIB MiB ($EXPERT_MIB MiB each) |"
+    echo "| Expert bytes a token needs | $TOKEN_MIB MiB |"
+    echo "| Always in RAM (dense + buffers) | ~$FIXED_MIB MiB |"
+    echo "| Model family | $ARCH (prompt format: $TEMPLATE) |"
+  } >> "$out/check.md"
+
+  # Flash: one long read, then 4 scattered reads at once (what expert streaming looks like),
+  # then the same 4 again (now from the page cache, to show the first ones really hit flash).
+  read -r ONE FOUR_A FOUR_B FOUR_C <<< "$(awk '{mb = ($1 == "one" ? 512 : 480) * 1.048576; r[$1] = sprintf("%.0f", mb / (($3 - $2) / 1e9))}
+      END {print r["one"], r["fourA"], r["fourB"], r["fourC"]}' "$out/flash.txt")"
+  {
+    echo "| Flash, 1 long read | $ONE MB/s |"
+    echo "| Flash, 4 scattered reads at once | $FOUR_A and $FOUR_B MB/s (page cache: $FOUR_C) |"
+    if [ "${FOUR_A:-0}" -gt $(( ${ONE:-0} * 2 )) ] || [ "${FOUR_B:-0}" -gt $(( ${ONE:-0} * 2 )) ]; then
+      echo; echo "**Careful:** a scattered read came out far faster than the long read, so it was served from RAM"
+      echo "(something read that part of the file a moment ago), not from flash. Run check again later for a clean number."
+    fi
+    echo; echo "Expert streaming reads like the scattered case. Memory plan: plan.txt."
+  } >> "$out/check.md"
+  cat > "$(profile_of "$M")" <<EOF
+# written by phone-moe check, $(date '+%F %T')
+BIG_MASK=$BIG_MASK
+THREADS=$THREADS
+EXPERT_MIB=$EXPERT_MIB
+TOKEN_MIB=$TOKEN_MIB
+FIXED_MIB=$FIXED_MIB
+FLASH_SCATTERED_MBS=$(( FOUR_A < FOUR_B ? FOUR_A : FOUR_B ))
+ARCH=$ARCH
+TEMPLATE=$TEMPLATE
+EOF
+  cat "$out/check.md"; say "-> ${out#"$ROOT"/}" ;;
+
+bench)
+  need_phone; need_model "${1:-}"; M="$1"; C="${2:-1500}"; load_profile "$M"
+  MODEL="$M" CONFIGS="stream$C" RUNS="${RUNS:-1}" MASK="$BIG_MASK" THREADS="$THREADS" FIXED_MIB="$FIXED_MIB" OUT_PREFIX=bench TEMPLATE="${TEMPLATE:-lfm}" \
+    PROMPTS="${PROMPTS:-px_monsoon_en px_monsoon_hi px_monsoon_hg px_fridge_en px_fridge_hi px_fridge_hg}" \
+    bash "$ROOT/scripts/bench.sh" || exit 1
+  d="$(newest 'bench_*')"; python3 "$ROOT/analysis/by_language.py" "$d" ;;
+
+predict)
+  need_phone; need_model "${1:-}"; M="$1"; C="${2:-1500}"; load_profile "$M"
+  MODEL="$M" CONFIGS="stream$C" RUNS=1 TRACE=1 MASK="$BIG_MASK" THREADS="$THREADS" FIXED_MIB="$FIXED_MIB" OUT_PREFIX=predict TEMPLATE="${TEMPLATE:-lfm}" \
+    PROMPTS="${TRACE_PROMPTS:-px_monsoon_en px_monsoon_hi}" bash "$ROOT/scripts/bench.sh" || exit 1
+  d="$(newest 'predict_*')"
+  free=$(padb dumpsys meminfo | awk '/Free RAM:/ {gsub(/[,K]/,"",$3); print int($3/1024)}')
+  { echo "# Predicted speed at other cache sizes: $M"; echo
+    for tr in "$d"/trace/*.csv; do
+      tag="$(basename "$tr" .csv)"; echo "## ${tag#*__}"; echo
+      python3 "$ROOT/analysis/predict.py" --trace "$tr" --log "$d/logs/$tag.log" --expert-mib "$EXPERT_MIB" \
+        --token-mib "$TOKEN_MIB" --cache-mb "${CACHES:-500,1000,1500,2000,2500}" --free-mib "${free:-0}" --fixed-mib "$FIXED_MIB"
+      echo
+    done; } | tee "$d/predict.md" ;;
+
+quality)
+  need_phone; need_model "${1:-}"; M="$1"; C="${2:-1500}"; load_profile "$M"
+  extra="--cache-mb $C --cache-pin-fit"; [ "$C" -lt 1500 ] && extra="$extra --force-cache"
+  if [ "${TEMPLATE:-lfm}" = engine ]; then
+    say "no hand-written chat format for this model family ($ARCH): skipping multiple choice, running perplexity"
+  else
+    MODEL="$M" ROTATE=1 MASK="$BIG_MASK" THREADS="$THREADS" EXTRA="$extra" TEMPLATE="$TEMPLATE" bash "$ROOT/scripts/eval_mcq.sh" || exit 1
+    python3 "$ROOT/analysis/score_mcq.py" "$(newest 'mcq_*')"
+  fi
+  MODEL="$M" MASK="$BIG_MASK" THREADS="$THREADS" EXTRA="$extra" bash "$ROOT/scripts/eval_ppl.sh" || exit 1
+  python3 "$ROOT/analysis/score_ppl.py" "$(newest 'ppl_*')" ;;
+
+compare)
+  [ $# -eq 2 ] || die "usage: ./phone-moe compare results/<before> results/<after> (two mcq_* or two ppl_* folders)"
+  case "$(basename "$1")" in
+    mcq_*) python3 "$ROOT/analysis/score_mcq.py" "$1" "$2" ;;
+    ppl_*) python3 "$ROOT/analysis/score_ppl.py" "$1" "$2" ;;
+    *) die "give two mcq_* or two ppl_* folders" ;;
+  esac ;;
+
+report)
+  out="$RES/report_$(date +%Y%m%d_%H%M%S).md"
+  { echo "# phone-moe report, $(date '+%F %H:%M')"; echo
+    for kind in check bench predict mcq ppl; do
+      d="$(newest "${kind}_*")"; [ -n "$d" ] || continue
+      echo; echo "---"; echo "<!-- ${d#"$ROOT"/} -->"
+      case $kind in
+        check)   sed 's/^# /## /' "$d/check.md" ;;
+        bench)   echo "## Speed by language"; echo; cat "$d/by_language.md" 2>/dev/null || cat "$d/summary.md" ;;
+        predict) sed 's/^# /## /; s/^## /### /' "$d/predict.md" ;;
+        mcq)     echo "## Multiple choice"; echo; echo '```'; python3 "$ROOT/analysis/score_mcq.py" "$d"; echo '```' ;;
+        ppl)     echo "## Perplexity"; echo; sed 's/^# /### /' "$d/summary.md" 2>/dev/null ;;
+      esac
+    done; } > "$out"
+  cat "$out"; say "-> ${out#"$ROOT"/}" ;;
+
+ui)
+  port="${1:-8765}"
+  ( sleep 1; command -v xdg-open >/dev/null && xdg-open "http://127.0.0.1:$port" >/dev/null 2>&1 ) &
+  exec python3 "$ROOT/scripts/ui_server.py" --port "$port" ;;
+
+test)
+  cd "$ROOT" && exec python3 -m unittest discover -s tests "$@" ;;
+
+dashboard)
+  python3 "$ROOT/analysis/dashboard.py" "$@" || exit 1
+  command -v xdg-open >/dev/null && xdg-open "$RES/dashboard.html" >/dev/null 2>&1 & ;;
+
+help|-h|--help|*)
+  sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//' ;;
+esac

@@ -1,0 +1,10 @@
+0.18.683.697 I cmn          init: llama threadpool init, n_threads = 4
+0.19.659.231 I 
+0.19.659.484 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.19.659.733 I perplexity: tokenizing the input ..
+0.20.060.778 I perplexity: tokenization took 401.037 ms
+0.20.060.808 I perplexity: calculating perplexity over 17 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.43.661.175 I perplexity: 23.60 seconds per pass - ETA 6.68 minutes
+[1]135.1941,[2]270.1140,[3]219.0563,[4]250.5611,[5]235.5301,[6]222.3926,[7]220.8678,[8]219.5374,[9]204.7692,[10]217.9053,[11]237.0402,[12]249.8220,[13]264.7441,[14]281.0398,[15]258.2991,[16]256.2188,[17]245.9998,
+7.24.017.097 I Final estimate: PPL = 245.9998 +/- 14.32740
+

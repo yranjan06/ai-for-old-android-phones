@@ -1,0 +1,14 @@
+android 12 31
+soc mt6785
+MemTotal:        5725852 kB
+ Free RAM: 3,798,454K (1,175,234K cached pss + 2,271,752K cached kernel +   351,468K free)
+df /dev/block/dm-11  51091424 49088500   1903260  97% /data/user/0
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+cpu 0 435 2000000
+cpu 1 435 2000000
+cpu 2 435 2000000
+cpu 3 435 2000000
+cpu 4 435 2000000
+cpu 5 435 2000000
+cpu 6 1024 2050000
+cpu 7 1024 2050000

@@ -13,3 +13,10 @@ __pycache__/
 *.pyc
 # llama.cpp source + build, used only for llama-quantize
 llama.cpp/
+# BigMoeOnEdge source, read for the demo app (the app lives in its own fork)
+app/
+# phone-moe UI logs and the generated dashboard
+results/ui_logs/
+results/dashboard.html
+# per-model phone profile written by phone-moe check (regenerated on demand)
+results/profile_*.env

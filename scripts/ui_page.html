@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>phone-moe</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#ECE9E1; --surf:#F3F1EB; --ink:#111111; --muted:#5A5750; --line:#C9C5BB; --amber:#A86F00; --ok:#2F6B3A;
+          --mono:"IBM Plex Mono", ui-monospace, "DejaVu Sans Mono", monospace; --sans:Mukta, "Noto Sans", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 72px; }
+  body { background: var(--bg); color: var(--ink); margin: 0; font-family: var(--sans); line-height: 1.5; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+  /* top bar */
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1.5px solid var(--ink); }
+  .bar { max-width: 980px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 22px; min-height: 58px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 19px "Space Grotesk", var(--sans); letter-spacing: -.3px; }
+  nav { display: flex; gap: 2px; flex: 1; flex-wrap: wrap; }
+  nav a { text-decoration: none; font: 600 13px var(--mono); letter-spacing: 1px; text-transform: uppercase; padding: 7px 12px; border: 1.5px solid transparent; }
+  nav a:hover { border-color: var(--line); }
+  nav a[aria-current="page"] { background: var(--ink); color: var(--bg); }
+  .pill { display: flex; align-items: center; gap: 8px; font: 12px var(--mono); text-decoration: none; padding: 5px 10px; border: 1.5px solid var(--line); white-space: nowrap; }
+  .dot { width: 9px; height: 9px; border: 1.5px solid var(--ink); display: inline-block; flex: none; }
+  .dot.on { background: var(--ink); }
+  .dot.busy { background: var(--amber); border-color: var(--amber); animation: blink 1.2s steps(2, start) infinite; }
+  .dot.warn { background: var(--amber); border-color: var(--amber); }
+  @keyframes blink { to { visibility: hidden; } }
+
+  main { max-width: 980px; margin: 0 auto; padding: 26px 20px 64px; }
+  .page[hidden] { display: none; }
+  h1 { font: 700 26px "Space Grotesk", var(--sans); letter-spacing: -.4px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 22px; max-width: 62ch; }
+  h2 { font: 600 12px var(--mono); letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 12px; }
+  .card { border: 1.5px solid var(--ink); background: var(--surf); padding: 16px 18px; margin-bottom: 18px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .grid2.wide { grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); }
+  .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+
+  dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; font-size: 15px; }
+  dl.facts dt { color: var(--muted); font: 12px var(--mono); padding-top: 3px; }
+  dl.facts dd { margin: 0; font-weight: 600; }
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  ol.steps li { counter-increment: s; display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: flex-start; font-weight: 600; }
+  ol.steps li:last-child { border-bottom: 0; }
+  ol.steps li::before { content: counter(s); font: 600 12px var(--mono); width: 22px; height: 22px; border: 1.5px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  ol.steps li.done::before { content: "✓"; background: var(--ink); color: var(--bg); }
+  ol.steps small { color: var(--muted); display: block; font-weight: 400; font-size: 13px; }
+  .warn { border-color: var(--amber); color: var(--ink); background: #F5E9CF; }
+
+  label { font: 12px var(--mono); color: var(--muted); display: block; margin-bottom: 3px; }
+  select, input { font: 14px var(--mono); max-width: 300px; background: var(--bg); color: var(--ink); border: 1.5px solid var(--ink); padding: 7px 9px; border-radius: 0; max-width: 100%; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
+  button, .btn { font: 600 14px var(--sans); background: var(--ink); color: var(--bg); border: 1.5px solid var(--ink); padding: 8px 14px; cursor: pointer; border-radius: 0; text-decoration: none; display: inline-block; }
+  button.ghost, .btn.ghost { background: var(--bg); color: var(--ink); }
+  button:hover:not(:disabled) { background: var(--amber); border-color: var(--amber); color: var(--bg); }
+  button:disabled { opacity: .35; cursor: not-allowed; }
+  .job { text-align: left; background: var(--bg); color: var(--ink); padding: 14px; display: flex; flex-direction: column; gap: 4px; min-height: 132px; }
+  .job b { font: 700 17px "Space Grotesk", var(--sans); }
+  .job span { font-size: 13px; color: var(--muted); font-weight: 400; }
+  .job em { font: 12px var(--mono); font-style: normal; margin-top: auto; }
+  .job:hover:not(:disabled) span, .job:hover:not(:disabled) em { color: var(--bg); }
+
+  table { border-collapse: collapse; width: 100%; font: 13px var(--mono); }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; overflow-wrap: anywhere; }
+  th { border-bottom: 1.5px solid var(--ink); font-weight: 600; font-size: 12px; }
+  td.num { text-align: right; white-space: nowrap; }
+  tr.pick td { background: var(--ink); color: var(--bg); }
+  tbody.pickable tr { cursor: pointer; }
+  tbody.pickable tr:hover:not(.pick) td { background: var(--bg); }
+  .tag { font: 11px var(--mono); padding: 1px 6px; border: 1px solid currentColor; white-space: nowrap; }
+  .tag.no { color: var(--amber); }
+  .empty { color: var(--muted); font-style: italic; padding: 10px 0; }
+
+  .progress { height: 6px; background: var(--line); margin: 10px 0; overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .6s; }
+  pre { background: var(--bg); border: 1px solid var(--line); padding: 10px 12px; margin: 10px 0 0; max-height: 320px; overflow: auto;
+        font: 12px/1.5 var(--mono); white-space: pre-wrap; }
+  #toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--ink); color: var(--bg);
+           padding: 10px 16px; font-size: 14px; max-width: 90vw; display: none; z-index: 10; }
+  #toast.err { background: var(--amber); }
+  iframe { width: 100%; border: 1.5px solid var(--ink); height: 1400px; background: var(--bg); }
+  .muted { color: var(--muted); font-size: 13px; }
+  @media (max-width: 640px) { .bar { gap: 10px; padding: 8px 14px; } nav { order: 3; flex-basis: 100%; } .pill { margin-left: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#/phone" aria-label="phone-moe home"><img src="/logo.svg" width="26" height="26" alt="">phone-moe</a>
+    <nav aria-label="Pages">
+      <a href="#/phone">Phone</a><a href="#/models">Models</a><a href="#/run">Run</a><a href="#/results">Results</a>
+    </nav>
+    <a class="pill" href="#/run" id="pill" aria-live="polite"><span class="dot" id="pilldot"></span><span id="pilltext">looking for the phone…</span></a>
+  </div>
+</header>
+
+<main>
+  <!-- PHONE -->
+  <section class="page" id="page-phone" aria-labelledby="h-phone">
+    <h1 id="h-phone">Phone</h1>
+    <p class="lead">Plug in an Android phone with USB debugging on. Everything runs on the phone over USB; this page only lives on this laptop.</p>
+    <div id="usbwarn" class="card warn" hidden><b>The USB connection keeps dropping.</b> Runs keep going on the phone, but copying and checking need a steady cable: re-seat it, or try another cable or port.</div>
+    <div class="grid2">
+      <div class="card"><h2>Status</h2><dl class="facts" id="facts"><dt>phone</dt><dd>looking…</dd></dl></div>
+      <div class="card"><h2>Getting started</h2>
+        <ol class="steps" id="steps">
+          <li id="st-phone"><div>Connect the phone<small>Settings → Developer options → USB debugging, then accept the prompt on the phone.</small></div></li>
+          <li id="st-engine"><div>Put the engine on it<small><button class="ghost" data-kind="setup" style="margin-top:6px">Set up the engine</button></small></div></li>
+          <li id="st-model"><div>Put a model on it<small>A mixture-of-experts GGUF. <a href="#/models">Get one →</a></small></div></li>
+          <li id="st-run"><div>Measure it<small><a href="#/run">Run a check, then a bench →</a></small></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELS -->
+  <section class="page" id="page-models" aria-labelledby="h-models" hidden>
+    <h1 id="h-models">Models</h1>
+    <p class="lead">Mixture-of-experts models are what expert streaming is for (LFM2.5-8B-A1B, Qwen3-30B-A3B, OLMoE…). A dense model runs too, but has no experts to stream.</p>
+    <div class="grid2 wide">
+      <div class="card"><h2>On the phone</h2><table><thead><tr><th>file</th><th class="num">size</th></tr></thead><tbody id="phonemodels"></tbody></table></div>
+      <div class="card"><h2>On this laptop</h2><table><thead><tr><th>file</th><th class="num">size</th><th></th></tr></thead><tbody id="laptopmodels"></tbody></table>
+        <p class="muted">Copying checks the sha256 on the phone afterwards.</p></div>
+    </div>
+    <div class="card">
+      <h2>Get one from Hugging Face</h2>
+      <form class="row" id="hfform">
+        <div style="flex:1;min-width:260px"><label for="repo">GGUF repo</label><input id="repo" style="width:100%" value="LiquidAI/LFM2.5-8B-A1B-GGUF" placeholder="owner/name" autocomplete="off"></div>
+        <button type="submit" class="ghost">List files</button>
+      </form>
+      <table style="margin-top:12px"><thead><tr><th>file</th><th class="num">size</th><th>laptop</th><th>phone</th></tr></thead>
+        <tbody id="hffiles" class="pickable"><tr><td colspan="4" class="empty">Type a repo and list its files.</td></tr></tbody></table>
+      <div class="row" style="margin-top:12px"><button id="hfget" disabled>Download to this laptop</button><span class="muted" id="hfnote">The file goes to models/; its sha256 is checked against Hugging Face.</span></div>
+    </div>
+  </section>
+
+  <!-- RUN -->
+  <section class="page" id="page-run" aria-labelledby="h-run" hidden>
+    <h1 id="h-run">Run</h1>
+    <p class="lead">One job at a time. Close any app on the phone that runs a model before you start: two model runs can use up a 6 GB phone's RAM and make it power off.</p>
+    <div class="card">
+      <div class="row" style="margin-bottom:14px">
+        <div><label for="model">Model on the phone</label><select id="model"></select></div>
+        <div><label for="cache">Expert cache, MiB</label><input id="cache" value="1500" inputmode="numeric" size="6"></div>
+      </div>
+      <p class="muted" id="runhint" style="margin:0 0 10px"></p>
+      <div class="grid4">
+        <button class="job" data-kind="check"><b>Check</b><span>Big cores, free RAM, flash read speed, the model's memory plan.</span><em>~2 min · reads only</em></button>
+        <button class="job" data-kind="bench"><b>Bench</b><span>Two questions in English, Hindi and Hinglish: tok/s, words/s, cache hit, first token.</span><em>~25 min</em></button>
+        <button class="job" data-kind="predict"><b>Predict</b><span>One traced run, then tok/s at 500–2500 MiB of cache and what fits in RAM.</span><em>~10 min</em></button>
+        <button class="job" data-kind="quality"><b>Quality</b><span>40 multiple-choice questions, options rotated, plus perplexity on 9 passages.</span><em>~1.5 h</em></button>
+      </div>
+    </div>
+    <div class="card" aria-live="polite">
+      <h2>Job</h2>
+      <div id="jobline">Nothing running yet.</div>
+      <div class="progress" role="progressbar" aria-label="job progress" id="progress"><i></i></div>
+      <div class="row">
+        <button id="stop" class="ghost" disabled>Stop</button>
+        <button id="stopphone" class="ghost" disabled>Stop on the phone too</button>
+        <span class="muted">Stop ends this laptop's side; a run on the phone finishes by itself unless you stop it there too.</span>
+      </div>
+      <pre id="log" hidden></pre>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="page" id="page-results" aria-labelledby="h-results" hidden>
+    <h1 id="h-results">Results</h1>
+    <p class="lead">The newest check, bench and prediction, and the quality runs you pick. Pick a second quality run to compare two models.</p>
+    <div class="card">
+      <div class="row">
+        <div><label for="mcq">Multiple choice</label><select id="mcq"></select></div>
+        <div><label for="mcqb">compared with</label><select id="mcqb"></select></div>
+        <div><label for="ppl">Perplexity</label><select id="ppl"></select></div>
+        <div><label for="pplb">compared with</label><select id="pplb"></select></div>
+        <button id="show">Show</button>
+        <a class="btn ghost" id="export" href="/export.zip" download>Download results (.zip)</a>
+      </div>
+      <p class="muted" style="margin:10px 0 0">The zip holds this dashboard and the raw logs behind it, with the phone's serial number and your home folder taken out.</p>
+    </div>
+    <iframe id="dash" title="results dashboard" loading="lazy"></iframe>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const gib = b => b >= 2 ** 30 ? (b / 2 ** 30).toFixed(2) + " GiB" : (b / 2 ** 20).toFixed(0) + " MiB";
+const mins = s => s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s`;
+let st = null, wasRunning = false, hfPick = null, toastT;
+
+function toast(msg, err) {
+  const t = $("#toast"); t.textContent = msg; t.className = err ? "err" : ""; t.style.display = "block";
+  clearTimeout(toastT); toastT = setTimeout(() => t.style.display = "none", 4200);
+}
+
+// ---------------- router
+function route() {
+  const page = (location.hash.match(/^#\/(\w+)/) || [, "phone"])[1];
+  const known = ["phone", "models", "run", "results"].includes(page) ? page : "phone";
+  $$(".page").forEach(p => p.hidden = p.id !== "page-" + known);
+  $$("nav a").forEach(a => { if (a.getAttribute("href") === "#/" + known) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (known === "results" && !$("#dash").src) showDash();
+  if (known === "results") loadRuns();
+}
+window.addEventListener("hashchange", route);
+
+// ---------------- status
+async function tick() {
+  try { st = await (await fetch("/api/status")).json(); }
+  catch { $("#pilltext").textContent = "UI server stopped"; $("#pilldot").className = "dot warn"; return; }
+  const p = st.phone, j = st.job;
+  // top-bar pill: the job if one runs, else the phone
+  if (j.running) {
+    $("#pilldot").className = "dot busy";
+    $("#pilltext").textContent = `${j.kind} · ${mins(j.elapsed)}${j.progress ? " · " + j.progress.replace(/^run /, "") : ""}`;
+    document.title = `● ${j.kind} · phone-moe`;
+  } else {
+    $("#pilldot").className = p.connected ? (p.usb_unstable ? "dot warn" : "dot on") : "dot";
+    $("#pilltext").textContent = p.connected ? (p.engine_running ? "phone busy: a model is running" : `phone ready · ${p.soc || ""}`) : (p.loading ? "looking for the phone…" : "no phone");
+    document.title = "phone-moe";
+  }
+  $("#usbwarn").hidden = !p.usb_unstable;
+
+  // phone page
+  const f = p.connected ? [["phone", "connected"], ["chip", p.soc], ["Android", p.android], ["free RAM", p.free_ram_mib != null ? p.free_ram_mib + " MiB" : "?"],
+    ["free storage", p.free_storage_mib != null ? p.free_storage_mib + " MiB" : "?"], ["engine", p.engine ? "on the phone" : "not yet"],
+    ["models", (p.models || []).length], ["running now", p.engine_running ? "a model run" : "nothing"]] : [["phone", p.loading ? "looking…" : "not connected"]];
+  $("#facts").innerHTML = f.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+  $("#st-phone").classList.toggle("done", !!p.connected);
+  $("#st-engine").classList.toggle("done", !!p.engine);
+  $("#st-model").classList.toggle("done", (p.models || []).length > 0);
+  $("#st-run").classList.toggle("done", !!st.has_results);
+
+  // models page + run page selects
+  const pm = p.models || [], sizes = p.model_sizes || {};
+  $("#phonemodels").innerHTML = pm.length ? pm.map(m => `<tr><td>${esc(m)}</td><td class="num">${gib(sizes[m] || 0)}</td></tr>`).join("")
+    : `<tr><td colspan="2" class="empty">${p.connected ? "No models on the phone yet." : "Connect the phone to see its models."}</td></tr>`;
+  const lm = st.laptop_models || [];
+  $("#laptopmodels").innerHTML = lm.length ? lm.map(m => `<tr><td>${esc(m.path.replace(/^models\//, ""))}</td><td class="num">${gib(m.size)}</td>
+      <td class="num"><button class="ghost" data-push="${esc(m.path)}" ${busy() || pm.includes(m.path.replace(/^models\//, "")) ? "disabled" : ""}>${pm.includes(m.path.replace(/^models\//, "")) ? "on phone" : "Copy to phone"}</button></td></tr>`).join("")
+    : '<tr><td colspan="3" class="empty">No .gguf files in models/ yet.</td></tr>';
+  const cur = $("#model").value;
+  if ($("#model").dataset.list !== pm.join("|")) {
+    $("#model").innerHTML = pm.length ? pm.map(m => `<option>${esc(m)}</option>`).join("") : '<option value="">no model on the phone</option>';
+    if (pm.includes(cur)) $("#model").value = cur;
+    $("#model").dataset.list = pm.join("|");
+  }
+
+  // run page
+  $$("button[data-kind]").forEach(b => b.disabled = busy() || (b.dataset.kind !== "setup" && !pm.length));
+  $("#runhint").textContent = !p.connected ? "Connect the phone to start a run." : p.engine_running && !j.running ? "A model is already running on the phone: wait for it, or stop it below."
+    : !pm.length ? "Put a model on the phone first (Models page)." : j.running ? "A job is running; the buttons come back when it ends." : "";
+  $("#stop").disabled = !j.running;
+  $("#stopphone").disabled = !(j.running || p.engine_running);
+  if (j.kind) {
+    const est = j.estimate_min * 60, frac = j.running ? Math.min(0.95, j.elapsed / est) : 1;
+    $("#jobline").innerHTML = j.running
+      ? `<b>${esc(j.kind)}</b>${j.model ? " · " + esc(j.model.split("::").pop()) : ""} · running for ${mins(j.elapsed)} of about ${j.estimate_min} min${j.progress ? " · " + esc(j.progress) : ""}`
+      : `<b>${esc(j.kind)}</b> ${j.code === 0 ? "finished" : "stopped or failed"} after ${mins(j.elapsed)}${j.code === 0 ? ". <a href='#/results'>See the results →</a>" : " (exit " + j.code + "): the log below says why."}`;
+    $("#progress i").style.width = (100 * frac) + "%";
+    $("#progress").setAttribute("aria-valuenow", Math.round(100 * frac));
+    const log = $("#log"), atEnd = log.scrollTop + log.clientHeight >= log.scrollHeight - 8;
+    log.hidden = false; log.textContent = j.log;
+    if (atEnd) log.scrollTop = log.scrollHeight;
+  }
+  if (wasRunning && !j.running) {
+    toast(j.code === 0 ? `${j.kind} finished` : `${j.kind} stopped or failed`, j.code !== 0);
+    if (!$("#page-results").hidden) showDash();
+    loadRuns();
+  }
+  wasRunning = j.running;
+}
+function busy() { return !st || st.job.running || !st.phone.connected || st.phone.engine_running; }
+
+async function post(url, body) {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const d = await r.json();
+  if (!d.ok) toast(d.message, true); else if (url.endsWith("/run")) { location.hash = "#/run"; toast(`${body.kind} started`); }
+  tick();
+}
+
+// ---------------- actions
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-kind]");
+  if (b) {
+    const kind = b.dataset.kind, model = $("#model").value;
+    if (kind === "quality" && !confirm(`Quality takes about 1.5 hours and keeps the phone busy. Start it for ${model}?`)) return;
+    post("/api/run", { kind, model, cache: $("#cache").value });
+  }
+  const pb = e.target.closest("button[data-push]");
+  if (pb && confirm(`Copy ${pb.dataset.push} to the phone?`)) post("/api/run", { kind: "push", model: pb.dataset.push });
+});
+$("#stop").onclick = () => post("/api/stop", { on_phone: false });
+$("#stopphone").onclick = () => { if (confirm("Stop the model run on the phone? Its results so far stay on the phone.")) post("/api/stop", { on_phone: true }); };
+
+// Hugging Face
+$("#hfform").onsubmit = async e => {
+  e.preventDefault();
+  const repo = $("#repo").value.trim();
+  $("#hffiles").innerHTML = '<tr><td colspan="4" class="empty">Listing…</td></tr>'; hfPick = null; $("#hfget").disabled = true;
+  const r = await fetch("/api/hf?repo=" + encodeURIComponent(repo)), d = await r.json();
+  if (!r.ok || !d.files.length) { $("#hffiles").innerHTML = `<tr><td colspan="4" class="empty">${esc(d.error || "No .gguf files in this repo.")}</td></tr>`; return; }
+  const tag = (ok, yes, no) => ok === null ? "" : `<span class="tag ${ok ? "" : "no"}">${ok ? yes : no}</span>`;
+  $("#hffiles").innerHTML = d.files.map((f, i) => `<tr data-i="${i}" tabindex="0"><td>${esc(f.path)}</td><td class="num">${gib(f.size)}</td>
+    <td>${f.on_laptop ? '<span class="tag">already here</span>' : tag(f.fits_laptop, "fits", "too big")}</td><td>${tag(f.fits_phone, "fits", "too big")}</td></tr>`).join("");
+  $$("#hffiles tr").forEach(tr => {
+    const pick = () => {
+      $$("#hffiles tr").forEach(x => x.classList.remove("pick")); tr.classList.add("pick");
+      hfPick = d.files[+tr.dataset.i];
+      $("#hfget").disabled = hfPick.on_laptop || !hfPick.fits_laptop || busy();
+      $("#hfnote").textContent = hfPick.on_laptop ? "Already in models/." : !hfPick.fits_laptop ? "Not enough free space on this laptop." : `${hfPick.path}, ${gib(hfPick.size)}.`;
+    };
+    tr.onclick = pick; tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
+  });
+};
+$("#hfget").onclick = () => {
+  if (hfPick && confirm(`Download ${hfPick.path} (${gib(hfPick.size)}) from Hugging Face into models/?`))
+    post("/api/run", { kind: "download", model: $("#repo").value.trim() + "::" + hfPick.path });
+};
+
+// results
+async function loadRuns() {
+  const runs = await (await fetch("/api/runs")).json();
+  for (const [sel, kind, none] of [["#mcq", "mcq", "newest"], ["#mcqb", "mcq", "nothing"], ["#ppl", "ppl", "newest"], ["#pplb", "ppl", "nothing"]]) {
+    const cur = $(sel).value;
+    $(sel).innerHTML = `<option value="">${none}</option>` + runs.filter(r => r.kind === kind).map(r => `<option value="${esc(r.path)}">${esc(r.label)}</option>`).join("");
+    $(sel).value = cur;
+  }
+}
+function dashQuery() {
+  const q = new URLSearchParams();
+  for (const [k, sel] of [["mcq", "#mcq"], ["mcq_base", "#mcqb"], ["ppl", "#ppl"], ["ppl_base", "#pplb"]]) if ($(sel).value) q.set(k, $(sel).value);
+  return q.toString();
+}
+function showDash() { const q = dashQuery(); $("#dash").src = "/dashboard?embed=1&" + q + "&t=" + Date.now(); $("#export").href = "/export.zip?" + q; }
+$("#show").onclick = showDash;
+$("#dash").onload = () => { try { $("#dash").style.height = ($("#dash").contentDocument.documentElement.scrollHeight + 4) + "px"; } catch {} };
+
+route(); tick(); setInterval(tick, 3000);
+</script>
+</body>
+</html>

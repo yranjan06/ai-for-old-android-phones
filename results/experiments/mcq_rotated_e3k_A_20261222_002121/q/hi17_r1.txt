@@ -1,0 +1,13 @@
+<|im_start|>user
+इंद्रधनुष में कितने रंग होते हैं?
+
+(A) पाँच
+(B) छह
+(C) नौ
+(D) सात
+
+Reply in the form (X), where X is the letter of the correct answer.<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+(
