@@ -27,7 +27,6 @@ sys.path.insert(0, str(ROOT / "analysis"))
 import dashboard  # noqa: E402
 
 PDIR = os.environ.get("PDIR", "/data/local/tmp/bmoe")
-LOGS = ROOT / "results" / "ui_logs"
 JOBS = {  # kind -> (needs a model on the phone, takes a cache size, rough minutes)
     "download": (False, False, 15), "setup": (False, False, 2), "push": (False, False, 4), "check": (True, False, 2),
     "bench": (True, True, 25), "predict": (True, True, 10), "quality": (True, True, 90),
@@ -159,8 +158,9 @@ def start(kind, model, cache_mib):
             if not re.fullmatch(r"\d{2,5}", str(cache_mib or "")):
                 return 400, "cache size in MiB, e.g. 1500"
             args.append(str(cache_mib))
-    LOGS.mkdir(parents=True, exist_ok=True)
-    log = LOGS / f"{time.strftime('%Y%m%d_%H%M%S')}_{kind}.log"
+    logs = ROOT / "results" / "ui_logs"          # under ROOT at call time (the tests point ROOT elsewhere)
+    logs.mkdir(parents=True, exist_ok=True)
+    log = logs / f"{time.strftime('%Y%m%d_%H%M%S')}_{kind}.log"
     f = open(log, "w")
     f.write("$ " + " ".join(args) + "\n\n")
     f.flush()

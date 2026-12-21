@@ -241,6 +241,11 @@ storage maintenance, heat, how full the storage is) is still open. It matters: b
 top, 213 vs 370 MiB/s is the difference between 1.5 and 2.1 tokens per second. The honest number for
 low-bit experts is **about 1.6× on the same day, up to about 2× when the flash is fast.**
 
+![Same phone, same kind of reads, different speed](docs/img/flash-swing.png)
+
+All rows are four scattered reads with `dd`, except the fresh 4-bit copy on 18 Dec, which is the
+engine's own read rate during a benchmark run (the same kind of reads, measured inside `bmoe-cli`).
+
 **Quality: perplexity.** Held-out text the calibration never saw: about 8,000 tokens per language
 (English: WikiText-2 test; Hindi: Wikipedia articles not used for calibration; Hinglish: CMU Hinglish
 DoG test), 512-token chunks, run on the laptop with llama.cpp
@@ -254,6 +259,8 @@ chunk, with a 90% bootstrap interval; lower is better:
 | **A: no imatrix** | **+1.3%** [−2.2, +4.9] | **−0.9%** [−2.7, +1.0] | **+2.1%** [−1.7, +5.6] |
 | B: English imatrix | +8.5% [+4.2, +13.1] | +4.6% [+2.9, +6.3] | +6.0% [+0.8, +11.2] |
 | C: Hindi + Hinglish + English imatrix | +7.7% [+3.8, +11.4] | +4.9% [+2.8, +7.1] | −1.1% [−5.5, +3.1] |
+
+![What fewer bits cost in quality](docs/img/quality-ci.png)
 
 - **A shows no measurable loss in any language**: every interval includes zero.
 - **Both importance matrices cost 5–8% in English and Hindi.** I computed them on the Q4_0 model
