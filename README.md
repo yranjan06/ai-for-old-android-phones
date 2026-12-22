@@ -10,6 +10,11 @@ about 1.6 in English and 2.3 in Hindi, with no measurable loss in perplexity, an
 the phone's flash happens to read fast. This repo has the scripts, every raw log, and what I learned
 about *why* it runs at that speed.
 
+**Try it:** the low-bit file is on
+[Hugging Face](https://huggingface.co/imranjan/LFM2.5-8B-A1B-LowBitExperts-BudgetPhone-HindiTested-GGUF),
+and [NoNet Brain](https://github.com/yranjan06/nonet-brain) is an Android app that runs it on the
+phone (APK on its Releases page).
+
 | | |
 |---|---|
 | **Phone** | Redmi Note 10S · Helio G95 (2× Cortex-A76 + 6× Cortex-A55) · 6 GB RAM · UFS 2.2 · Android 12 |
@@ -239,7 +244,7 @@ Q4_0 file read at 186 MiB/s minutes after file B read at about 370. So on this p
 read speed swings by up to 2× from one run to the next, whatever the file. What drives it (background
 storage maintenance, heat, how full the storage is) is still open. It matters: by the formula at the
 top, 213 vs 370 MiB/s is the difference between 1.5 and 2.1 tokens per second. The honest number for
-low-bit experts is **about 1.6× on the same day, up to about 2× when the flash is fast.**
+low-bit experts is **about 1.5–1.6× at the flash's usual speed, up to about 2× when it reads fast.**
 
 ![Same phone, same kind of reads, different speed](docs/img/flash-swing.png)
 
@@ -375,7 +380,6 @@ Run directly, the scripts default to the Helio G95's big cores (`MASK=c0`, `THRE
 - An importance matrix computed on the full-precision model, to see whether the 5–8% English and
   Hindi cost goes away
 - Try a file layout that keeps a layer's experts together, to get closer to the sequential read speed
-- Release file A on Hugging Face, and an offline Android chat app that runs it
 - Results from other phones ([`phone-moe`](PHONE-MOE.md) measures yours)
 
 ## Credits
