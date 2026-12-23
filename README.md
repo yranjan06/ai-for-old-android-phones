@@ -382,6 +382,16 @@ Run directly, the scripts default to the Helio G95's big cores (`MASK=c0`, `THRE
 - Try a file layout that keeps a layer's experts together, to get closer to the sequential read speed
 - Results from other phones ([`phone-moe`](PHONE-MOE.md) measures yours)
 
+## How this was built
+
+I am building this project with the help of an AI coding agent. The agent wrote much of the code, ran
+many of the experiments on my phone over USB, and helped with the analysis and the writing. I chose the
+question, the phone, the languages and what to test next, and I decide what gets published.
+
+You don't have to trust either of us: the raw logs are in [`results/`](results), the scripts that
+produced them are in [`scripts/`](scripts) and [`analysis/`](analysis), and earlier claims that turned
+out wrong are corrected in the text. If you find a mistake, please open an issue.
+
 ## Credits
 
 The heavy lifting is done by [BigMoeOnEdge](https://github.com/Helldez/BigMoeOnEdge) (expert streaming
